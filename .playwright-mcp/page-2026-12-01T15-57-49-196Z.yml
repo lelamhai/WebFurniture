@@ -1,0 +1,82 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]: Giao hàng tận nhà · Tư vấn chọn nội thất theo không gian sống
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "WebFurniture - Trang chủ" [ref=e5] [cursor=pointer]:
+        - /url: /Home/Index
+        - generic [ref=e6]: W
+        - generic [ref=e7]:
+          - text: web
+          - generic [ref=e8]: furniture
+          - generic [ref=e9]: NỘI THẤT CHỌN LỌC
+      - navigation "Điều hướng chính" [ref=e10]:
+        - link "Không gian" [ref=e11] [cursor=pointer]:
+          - /url: /Home/Index#danh-muc
+        - link "Sản phẩm" [ref=e12] [cursor=pointer]:
+          - /url: /Home/Index#san-pham
+        - link "Câu chuyện" [ref=e13] [cursor=pointer]:
+          - /url: /Home/Index#cau-chuyen
+      - generic [ref=e14]:
+        - link "Tài khoản" [ref=e15] [cursor=pointer]:
+          - /url: /
+          - text: Tài khoản ↗
+        - link "Tạo tài khoản" [ref=e16] [cursor=pointer]:
+          - /url: /Account/Register
+  - main [ref=e17]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - link "← Trở về cửa hàng" [ref=e21] [cursor=pointer]:
+          - /url: /Home/Index
+        - paragraph [ref=e22]: CHÀO MỪNG BẠN TRỞ LẠI
+        - heading "Nhà vẫn còn một góc chờ bạn." [level=1] [ref=e23]:
+          - text: Nhà vẫn còn
+          - emphasis [ref=e24]: một góc chờ bạn.
+        - paragraph [ref=e25]: Đăng nhập để tiếp tục hành trình tìm những món đồ hợp với ngôi nhà của mình.
+        - generic [ref=e26]:
+          - generic [ref=e27]:
+            - generic [ref=e28]: Email
+            - textbox "Email" [ref=e29]:
+              - /placeholder: ban@email.com
+          - generic [ref=e30]:
+            - generic [ref=e31]: Mật khẩu
+            - textbox "Mật khẩu" [ref=e32]:
+              - /placeholder: Nhập mật khẩu
+          - button "Đăng nhập" [ref=e33] [cursor=pointer]:
+            - text: Đăng nhập
+            - generic [ref=e34]: ↗
+        - paragraph [ref=e35]:
+          - text: Bạn chưa có tài khoản?
+          - link "Tạo tài khoản mới" [ref=e36] [cursor=pointer]:
+            - /url: /Account/Register
+      - complementary [ref=e37]:
+        - img "Góc phòng khách ấm áp với nội thất gỗ" [ref=e38]
+        - generic [ref=e39]:
+          - text: “
+          - paragraph [ref=e40]: Một ngôi nhà không cần hoàn hảo. Chỉ cần là nơi bạn thấy mình thuộc về.
+          - text: WEBFURNITURE · CHỌN ĐIỀU VỪA ĐỦ
+  - contentinfo [ref=e41]:
+    - generic [ref=e42]:
+      - generic [ref=e43]:
+        - link "web furniture NỘI THẤT CHỌN LỌC" [ref=e44] [cursor=pointer]:
+          - /url: /Home/Index
+          - generic [ref=e45]: W
+          - generic [ref=e46]:
+            - text: web
+            - generic [ref=e47]: furniture
+            - generic [ref=e48]: NỘI THẤT CHỌN LỌC
+        - paragraph [ref=e49]: Chọn ít hơn, chọn kỹ hơn. Những món đồ tốt sẽ cùng bạn đi qua nhiều năm tháng.
+      - generic [ref=e50]:
+        - generic [ref=e51]: Khám phá
+        - link "Không gian sống" [ref=e52] [cursor=pointer]:
+          - /url: /Home/Index#danh-muc
+        - link "Sản phẩm nổi bật" [ref=e53] [cursor=pointer]:
+          - /url: /Home/Index#san-pham
+      - generic [ref=e54]:
+        - generic [ref=e55]: Tài khoản
+        - link "Đăng nhập" [ref=e56] [cursor=pointer]:
+          - /url: /
+        - link "Tạo tài khoản" [ref=e57] [cursor=pointer]:
+          - /url: /Account/Register
+    - generic [ref=e58]:
+      - generic [ref=e59]: © 2026 WebFurniture
+      - generic [ref=e60]: Đồ bền đẹp cho những ngày bình thường.

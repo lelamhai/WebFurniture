@@ -1,0 +1,185 @@
+@{
+	Layout = null;
+	ViewData["Title"] = "Dashboard quản trị - FurniVibe";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"]</title>
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+	<div class="admin-app" data-admin-page hidden>
+		<aside class="admin-sidebar" id="admin-sidebar" aria-label="Thanh điều hướng quản trị">
+			<a class="admin-brand" href="/" aria-label="FurniVibe - Trang chủ">
+				<span class="admin-brand__mark" aria-hidden="true">F</span>
+				<span class="admin-brand__text"><strong>FurniVibe</strong><small>Admin Panel</small></span>
+			</a>
+
+			<nav class="admin-nav" aria-label="Menu quản trị">
+				<a class="admin-nav__link is-active" href="#dashboard" aria-current="page"><span class="admin-nav__icon" aria-hidden="true">▦</span>Dashboard</a>
+				<a class="admin-nav__link" href="#orders"><span class="admin-nav__icon" aria-hidden="true">▤</span>Đơn hàng</a>
+				<a class="admin-nav__link" href="#products"><span class="admin-nav__icon" aria-hidden="true">◇</span>Sản phẩm</a>
+				<a class="admin-nav__link" href="#customers"><span class="admin-nav__icon" aria-hidden="true">♙</span>Khách hàng</a>
+				<a class="admin-nav__link" href="#categories"><span class="admin-nav__icon" aria-hidden="true">▧</span>Danh mục</a>
+				<a class="admin-nav__link" href="#revenue-panel"><span class="admin-nav__icon" aria-hidden="true">▥</span>Thống kê</a>
+				<a class="admin-nav__link" href="#low-stock"><span class="admin-nav__icon" aria-hidden="true">◇</span>Khuyến mãi</a>
+				<a class="admin-nav__link" href="#recent-activity"><span class="admin-nav__icon" aria-hidden="true">⚙</span>Cài đặt</a>
+			</nav>
+
+			<div class="admin-sidebar__bottom">
+				<span class="admin-sidebar__caption">ĐANG ĐĂNG NHẬP</span>
+				<div class="admin-sidebar-user">
+					<span class="admin-avatar admin-avatar--sidebar" aria-hidden="true">M</span>
+					<span><strong>Minh Anh</strong><small>Quản trị viên</small></span>
+					<span class="admin-sidebar-user__more" aria-hidden="true">···</span>
+				</div>
+				<a class="admin-store-link" href="/">← <span>Về cửa hàng</span></a>
+			</div>
+		</aside>
+
+		<div class="admin-main">
+			<header class="admin-topbar">
+				<button class="admin-menu-toggle" type="button" aria-label="Mở menu" aria-controls="admin-sidebar" aria-expanded="false" data-menu-toggle><span aria-hidden="true">☰</span></button>
+				<label class="admin-search">
+					<span aria-hidden="true">⌕</span>
+					<input type="search" placeholder="Tìm kiếm nhanh..." aria-label="Tìm kiếm đơn hàng" data-admin-search />
+					<kbd>⌘ K</kbd>
+				</label>
+				<div class="admin-topbar__actions">
+					<button class="admin-icon-button" type="button" aria-label="Thông báo"><span aria-hidden="true">♧</span><i></i></button>
+					<button class="admin-icon-button admin-icon-button--message" type="button" aria-label="Tin nhắn"><span aria-hidden="true">▱</span><i>2</i></button>
+					<button class="admin-profile" type="button" aria-label="Tài khoản Admin Minh Anh">
+						<span class="admin-avatar" aria-hidden="true">M</span>
+						<span><strong>Admin - Minh Anh</strong><small>Quản trị viên</small></span>
+						<span class="admin-profile__chevron" aria-hidden="true">⌄</span>
+					</button>
+				</div>
+			</header>
+
+			<main class="admin-content" id="dashboard">
+				<div class="admin-content__heading">
+					<div>
+						<span class="admin-page__eyebrow">THỨ NĂM, 12 THÁNG 12, 2024</span>
+						<h1>Tổng quan hệ thống</h1>
+					</div>
+					<div class="admin-date-filter" role="group" aria-label="Chọn khoảng thời gian">
+						<button class="is-active" type="button" data-range="today">Hôm nay</button>
+						<button type="button" data-range="week">7 ngày qua</button>
+						<button type="button" data-range="month">30 ngày qua</button>
+					</div>
+				</div>
+
+				<section class="admin-kpi-grid" aria-label="Chỉ số kinh doanh">
+					<article class="admin-kpi-card">
+						<div class="admin-kpi-card__top"><span>Doanh thu</span><span class="admin-kpi-card__icon admin-kpi-card__icon--gold" aria-hidden="true">₫</span></div>
+						<strong>128,450,000 <small>₫</small></strong>
+						<p><span class="admin-positive">↗ +12%</span> <span>so với tuần trước</span></p>
+						<svg class="admin-kpi-sparkline admin-kpi-sparkline--gold" viewBox="0 0 90 32" aria-hidden="true"><polyline points="1,25 12,20 22,24 33,18 44,20 55,9 66,13 77,7 89,10" /></svg>
+					</article>
+					<article class="admin-kpi-card">
+						<div class="admin-kpi-card__top"><span>Đơn đặt hàng</span><span class="admin-kpi-card__icon" aria-hidden="true">▤</span></div>
+						<strong>142 <small>đơn</small></strong>
+						<p><span class="admin-positive">↗ +8%</span> <span>so với tuần trước</span></p>
+						<svg class="admin-kpi-sparkline" viewBox="0 0 90 32" aria-hidden="true"><polyline points="1,25 12,23 22,25 33,17 44,21 55,11 66,15 77,8 89,5" /></svg>
+					</article>
+					<article class="admin-kpi-card">
+						<div class="admin-kpi-card__top"><span>Khách hàng mới</span><span class="admin-kpi-card__icon" aria-hidden="true">♙</span></div>
+						<strong>85 <small>người</small></strong>
+						<p><span class="admin-positive">↗ +5%</span> <span>so với tuần trước</span></p>
+						<svg class="admin-kpi-sparkline admin-kpi-sparkline--dark" viewBox="0 0 90 32" aria-hidden="true"><polyline points="1,24 12,22 22,24 33,19 44,20 55,13 66,16 77,8 89,7" /></svg>
+					</article>
+					<article class="admin-kpi-card">
+						<div class="admin-kpi-card__top"><span>Sản phẩm bán chạy</span><span class="admin-kpi-card__icon" aria-hidden="true">◇</span></div>
+						<strong>12 <small>mặt hàng</small></strong>
+						<p><span class="admin-positive">↗ +3%</span> <span>so với tuần trước</span></p>
+						<svg class="admin-kpi-sparkline admin-kpi-sparkline--dark" viewBox="0 0 90 32" aria-hidden="true"><polyline points="1,23 12,25 22,18 33,21 44,10 55,16 66,9 77,12 89,5" /></svg>
+					</article>
+				</section>
+
+				<section class="admin-analytics-grid" aria-label="Phân tích kinh doanh">
+					<article class="admin-panel admin-revenue-panel" id="revenue-panel">
+						<div class="admin-panel__heading">
+							<div><h2>Doanh thu &amp; Đơn hàng</h2><p>Hiệu suất kinh doanh theo thời gian</p></div>
+							<div class="admin-chart-legend"><span><i class="admin-legend-dot admin-legend-dot--gold"></i>Tháng</span><span><i class="admin-legend-dot admin-legend-dot--green"></i>Tuần</span></div>
+						</div>
+						<div class="admin-chart" role="img" aria-label="Biểu đồ doanh thu và đơn hàng từ tháng Một đến tháng Mười">
+							<div class="admin-chart__y-axis"><span>2,500</span><span>2,000</span><span>1,500</span><span>1,000</span><span>500</span><span>0</span></div>
+							<div class="admin-chart__plot">
+								<div class="admin-chart__gridlines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+								<svg class="admin-chart__line" viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true"><polyline points="8,142 62,86 116,119 170,72 224,108 278,83 332,50 386,91 440,45 494,78 548,89 592,55" /></svg>
+								<div class="admin-chart__bars">
+									<div class="admin-chart__column"><i style="--bar:32%"></i><i style="--bar:20%"></i><span>Jan</span></div>
+									<div class="admin-chart__column"><i style="--bar:48%"></i><i style="--bar:31%"></i><span>Feb</span></div>
+									<div class="admin-chart__column"><i style="--bar:36%"></i><i style="--bar:22%"></i><span>Mar</span></div>
+									<div class="admin-chart__column"><i style="--bar:83%"></i><i style="--bar:46%"></i><span>Apr</span></div>
+									<div class="admin-chart__column"><i style="--bar:61%"></i><i style="--bar:35%"></i><span>May</span></div>
+									<div class="admin-chart__column"><i style="--bar:43%"></i><i style="--bar:28%"></i><span>Jun</span></div>
+									<div class="admin-chart__column"><i style="--bar:74%"></i><i style="--bar:52%"></i><span>Jul</span></div>
+									<div class="admin-chart__column"><i style="--bar:56%"></i><i style="--bar:39%"></i><span>Aug</span></div>
+									<div class="admin-chart__column"><i style="--bar:40%"></i><i style="--bar:26%"></i><span>Sep</span></div>
+									<div class="admin-chart__column"><i style="--bar:68%"></i><i style="--bar:44%"></i><span>Oct</span></div>
+									<div class="admin-chart__column"><i style="--bar:82%"></i><i style="--bar:55%"></i><span>Nov</span></div>
+									<div class="admin-chart__column"><i style="--bar:58%"></i><i style="--bar:42%"></i><span>Dec</span></div>
+								</div>
+							</div>
+							<div class="admin-chart__right-axis"><span>1,000</span><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span></div>
+						</div>
+					</article>
+
+					<article class="admin-panel admin-category-panel" id="categories">
+						<div class="admin-panel__heading"><div><h2>Tỷ lệ danh mục</h2><p>Phân bổ sản phẩm đã bán</p></div><button class="admin-more-button" type="button" aria-label="Tùy chọn biểu đồ">···</button></div>
+						<div class="admin-donut-wrap"><div class="admin-donut" role="img" aria-label="Tỷ lệ danh mục: Bàn 35%, Ghế 28%, Giường 20%, Tủ 10%, Trang trí 7%"><div><strong>142</strong><span>SẢN PHẨM</span></div></div></div>
+						<div class="admin-category-legend"><span><i class="admin-legend-dot admin-legend-dot--forest"></i>Bàn</span><span><i class="admin-legend-dot admin-legend-dot--gold"></i>Ghế</span><span><i class="admin-legend-dot admin-legend-dot--sand"></i>Giường</span><span><i class="admin-legend-dot admin-legend-dot--sage"></i>Tủ</span><span><i class="admin-legend-dot admin-legend-dot--gray"></i>Trang trí</span></div>
+					</article>
+				</section>
+
+				<section class="admin-lower-grid">
+					<article class="admin-panel admin-orders-panel" id="orders">
+						<div class="admin-panel__heading"><div><h2>Đơn hàng mới nhất</h2><p>Cập nhật các đơn hàng gần đây</p></div><a class="admin-panel__link" href="#orders">Xem tất cả <span aria-hidden="true">→</span></a></div>
+						<div class="admin-table-wrap">
+							<table class="admin-table">
+								<thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>SẢN PHẨM</th><th>NGÀY ĐẶT</th><th>TỔNG TIỀN</th><th>TRẠNG THÁI</th></tr></thead>
+								<tbody data-order-rows>
+									<tr id="customers"><td class="admin-order-id">8028830</td><td>Minh Anh</td><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--sofa" aria-hidden="true">▰</span><span>Ghế Sofa Velvet<small>120 Sofa</small></span></span></td><td>10/12/2023</td><td class="admin-order-total">128.000 ₫</td><td><span class="admin-status admin-status--shipping">Đang xử lý</span></td></tr>
+									<tr><td class="admin-order-id">8028269</td><td>Nguyễn Hoàng</td><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--table" aria-hidden="true">▰</span><span>Bàn ăn gỗ sồi<small>300 bàn</small></span></span></td><td>12/12/2023</td><td class="admin-order-total">144.000 ₫</td><td><span class="admin-status admin-status--transit">Đã giao</span></td></tr>
+									<tr><td class="admin-order-id">8026567</td><td>Minh Anh</td><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--sofa" aria-hidden="true">▰</span><span>Ghế Sofa Velvet<small>250 Sofa</small></span></span></td><td>12/12/2023</td><td class="admin-order-total">158.000 ₫</td><td><span class="admin-status admin-status--cancelled">Chờ duyệt</span></td></tr>
+									<tr><td class="admin-order-id">8026012</td><td>Thanh Hà</td><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--lamp" aria-hidden="true">▰</span><span>Đèn bàn An Nhiên<small>80 đèn</small></span></span></td><td>11/12/2023</td><td class="admin-order-total">98.000 ₫</td><td><span class="admin-status admin-status--complete">Hoàn tất</span></td></tr>
+								</tbody>
+							</table>
+						</div>
+						<p class="admin-sample-note">Dữ liệu đơn hàng đang hiển thị là dữ liệu mẫu.</p>
+					</article>
+
+					<div class="admin-side-panels">
+						<article class="admin-panel admin-stock-panel" id="low-stock">
+							<div class="admin-panel__heading"><div><h2>Sản phẩm sắp hết hàng</h2><p>Cần bổ sung hàng trong kho</p></div><a class="admin-panel__link" href="#products">Tất cả</a></div>
+							<ul class="admin-stock-list" id="products">
+								<li><span class="admin-product-thumb admin-product-thumb--sofa" aria-hidden="true">▰</span><span class="admin-stock-list__info"><strong>Ghế Sofa Velvet</strong><small>1,550 hàng</small></span><span class="admin-stock-count">05</span></li>
+								<li><span class="admin-product-thumb admin-product-thumb--table" aria-hidden="true">▰</span><span class="admin-stock-list__info"><strong>Bàn ăn gỗ sồi</strong><small>Gỗ tự nhiên</small></span><span class="admin-stock-count">08</span></li>
+							</ul>
+							<a class="admin-stock-alert" href="#products"><span aria-hidden="true">!</span> 5 sản phẩm cần nhập thêm <span aria-hidden="true">→</span></a>
+						</article>
+
+						<article class="admin-panel admin-activity-panel" id="recent-activity">
+							<div class="admin-panel__heading"><div><h2>Hoạt động gần đây</h2><p>Cập nhật mới nhất từ cửa hàng</p></div><button class="admin-more-button" type="button" aria-label="Xem thêm hoạt động">···</button></div>
+							<ol class="admin-activity-list">
+								<li><span class="admin-activity-dot admin-activity-dot--green"></span><div><strong>Đơn hàng mới <b>#8028830</b></strong><small>Minh Anh vừa đặt một đơn hàng</small><time>5 phút trước</time></div></li>
+								<li><span class="admin-activity-dot admin-activity-dot--gold"></span><div><strong>Sắp hết hàng</strong><small>Ghế Sofa Velvet còn 5 sản phẩm</small><time>20 phút trước</time></div></li>
+								<li><span class="admin-activity-dot admin-activity-dot--blue"></span><div><strong>Đơn hàng đã giao</strong><small>Đơn #8028269 đã hoàn thành</small><time>1 giờ trước</time></div></li>
+							</ol>
+						</article>
+					</div>
+				</section>
+				<footer class="admin-content__footer"><span>© 2024 FurniVibe Admin</span><span>Dữ liệu trên trang là nội dung minh họa</span></footer>
+			</main>
+		</div>
+	</div>
+	<div class="admin-sidebar-overlay" data-sidebar-overlay></div>
+	<script src="~/js/auth-role.js" asp-append-version="true"></script>
+	<script src="~/js/admin.js" asp-append-version="true"></script>
+</body>
+</html>

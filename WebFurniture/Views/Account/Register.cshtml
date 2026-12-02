@@ -1,0 +1,45 @@
+@{
+	ViewData["Title"] = "Đăng ký";
+}
+
+<section class="account-page page-width">
+	<div class="account-panel">
+		<div class="account-panel__form">
+			<a class="account-back" asp-controller="Home" asp-action="Index">← Trở về cửa hàng</a>
+			<p class="eyebrow">BẮT ĐẦU TỪ MỘT GÓC NHỎ</p>
+			<h1>Tạo tài khoản<br /><em>cho căn nhà của bạn.</em></h1>
+			<p class="account-intro">Lưu lại hành trình chọn những món đồ làm cho nhà mình thêm dễ chịu.</p>
+
+			<div class="auth-message d-none" data-auth-message role="alert"></div>
+			<form class="auth-form" data-auth-form="register" novalidate>
+				<div class="form-field">
+					<label for="registerName">Họ và tên</label>
+					<input id="registerName" name="name" type="text" autocomplete="name" placeholder="Tên của bạn" required />
+				</div>
+				<div class="form-field">
+					<label for="registerEmail">Email</label>
+					<input id="registerEmail" name="email" type="email" autocomplete="email" placeholder="ban@email.com" required />
+				</div>
+				<div class="form-field">
+					<label for="registerPassword">Mật khẩu</label>
+					<input id="registerPassword" name="password" type="password" autocomplete="new-password" placeholder="Ít nhất 6 ký tự" required minlength="6" />
+				</div>
+				<div class="form-field">
+					<label for="confirmPassword">Xác nhận mật khẩu</label>
+					<input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required minlength="6" />
+				</div>
+				<button type="submit" class="button button--dark button--full">Tạo tài khoản <span aria-hidden="true">↗</span></button>
+			</form>
+
+			<p class="account-switch">Đã có tài khoản? <a asp-controller="Account" asp-action="Login">Đăng nhập</a></p>
+		</div>
+		<aside class="account-panel__aside account-panel__aside--register">
+			<img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Không gian sống tối giản với màu sắc tự nhiên" />
+			<div class="account-quote"><span>“</span><p>Chọn món đồ bạn muốn sống cùng, không phải món đồ chỉ muốn ngắm.</p><small>WEBFURNITURE · SỐNG CÙNG ĐỒ TỐT</small></div>
+		</aside>
+	</div>
+</section>
+
+@section Scripts {
+	<script src="~/js/auth.js" asp-append-version="true"></script>
+}

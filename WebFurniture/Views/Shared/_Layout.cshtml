@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WebFurniture</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebFurniture.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="announcement-bar">
+        Giao hàng tận nhà · Tư vấn chọn nội thất theo không gian sống
+    </div>
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="brand" asp-controller="Home" asp-action="Index" aria-label="WebFurniture - Trang chủ">
+                <span class="brand__mark" aria-hidden="true">W</span>
+                <span class="brand__wordmark">web<span>furniture</span><small>NỘI THẤT CHỌN LỌC</small></span>
+            </a>
+            <nav class="main-navigation" aria-label="Điều hướng chính">
+                <a asp-controller="Home" asp-action="Index" asp-fragment="danh-muc">Không gian</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="san-pham">Sản phẩm</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="cau-chuyen">Câu chuyện</a>
+            </nav>
+            <div class="header-actions">
+                <a class="header-admin" data-admin-link hidden asp-controller="Admin" asp-action="Index">Quản trị</a>
+                <a class="header-account" asp-controller="Account" asp-action="Login">Tài khoản <span aria-hidden="true">↗</span></a>
+                <a class="header-register" asp-controller="Account" asp-action="Register">Tạo tài khoản</a>
+            </div>
+        </div>
+    </header>
+    <main id="main-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="footer-brand">
+                <a class="brand brand--footer" asp-controller="Home" asp-action="Index">
+                    <span class="brand__mark" aria-hidden="true">W</span>
+                    <span class="brand__wordmark">web<span>furniture</span><small>NỘI THẤT CHỌN LỌC</small></span>
+                </a>
+                <p>Chọn ít hơn, chọn kỹ hơn. Những món đồ tốt sẽ cùng bạn đi qua nhiều năm tháng.</p>
+            </div>
+            <div class="footer-links">
+                <span class="footer-heading">Khám phá</span>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="danh-muc">Không gian sống</a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="san-pham">Sản phẩm nổi bật</a>
+            </div>
+            <div class="footer-links">
+                <span class="footer-heading">Tài khoản</span>
+                <a asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                <a asp-controller="Account" asp-action="Register">Tạo tài khoản</a>
+            </div>
+        </div>
+        <div class="site-footer__bottom">
+            <span>© @DateTime.Now.Year WebFurniture</span>
+            <span>Đồ bền đẹp cho những ngày bình thường.</span>
+        </div>
+    </footer>
+    <script src="~/js/auth-role.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
