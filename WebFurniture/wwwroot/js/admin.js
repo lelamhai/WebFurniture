@@ -62,12 +62,171 @@
     });
 
     const searchInput = document.querySelector("[data-admin-search]");
-    const orderRows = document.querySelectorAll("[data-order-rows] tr");
 
     searchInput?.addEventListener("input", () => {
         const searchTerm = searchInput.value.trim().toLocaleLowerCase("vi");
-        orderRows.forEach((row) => {
+        document.querySelectorAll("[data-order-rows] tr[data-order-id]").forEach((row) => {
             row.hidden = !row.textContent.toLocaleLowerCase("vi").includes(searchTerm);
         });
     });
+
+    loadOrders();
+
+    async function loadOrders() {
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            showOrdersError("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        try {
+            const response = await fetch(adminPage.dataset.ordersEndpoint || "/Admin/OrdersData", {
+                method: "GET",
+                headers: { Authorization: `Bearer ${token}` },
+                cache: "no-store"
+            });
+            const responseText = await response.text();
+            let result;
+
+            try {
+                result = responseText ? JSON.parse(responseText) : null;
+            } catch {
+                throw new Error("Orders API trả về dữ liệu JSON không hợp lệ.");
+            }
+
+            if (!response.ok) {
+                throw new Error(result?.message || result?.title || "Không thể tải đơn hàng từ Orders API.");
+            }
+
+            if (!result || !Array.isArray(result.orders)) {
+                throw new Error("Orders API không trả về danh sách đơn hàng hợp lệ.");
+            }
+
+            renderOrders(result.orders);
+            const totalCount = Number.isFinite(Number(result.totalCount)) ? Number(result.totalCount) : result.orders.length;
+            document.querySelectorAll("[data-orders-total], [data-total-orders]").forEach((element) => {
+                element.textContent = totalCount.toLocaleString("vi-VN");
+            });
+            document.querySelectorAll("[data-loaded-orders]").forEach((element) => {
+                element.textContent = `${result.orders.length.toLocaleString("vi-VN")} bản ghi được tải`;
+            });
+            document.querySelectorAll("[data-orders-total-label]").forEach((element) => {
+                element.textContent = `${totalCount.toLocaleString("vi-VN")} đơn`;
+            });
+            document.querySelectorAll("[data-orders-summary]").forEach((element) => {
+                element.textContent = `Đang hiển thị ${result.orders.length.toLocaleString("vi-VN")} đơn hàng được API trả về.`;
+            });
+        } catch (error) {
+            showOrdersError(error.message || "Không thể tải đơn hàng. Vui lòng thử lại.");
+        }
+    }
+
+    function renderOrders(orders) {
+        document.querySelectorAll("[data-order-rows]").forEach((tbody) => {
+            tbody.replaceChildren();
+            if (orders.length === 0) {
+                addMessageRow(tbody, "Chưa có đơn hàng nào.");
+                return;
+            }
+
+            orders.forEach((order) => {
+                const row = document.createElement("tr");
+                row.dataset.orderId = String(order.orderId ?? "");
+
+                const orderCell = document.createElement("td");
+                orderCell.className = "admin-order-id";
+                appendText(orderCell, "strong", `#${order.orderId ?? "—"}`);
+                appendText(orderCell, "small", order.shippingAddress || "—");
+                orderCell.lastElementChild.title = order.shippingAddress || "";
+                row.append(orderCell);
+
+                const dateCell = document.createElement("td");
+                dateCell.append(document.createTextNode(formatDate(order.createdAt)));
+                appendText(dateCell, "small", `${formatDate(order.deliveryDate)} · ${order.deliveryTimeSlot || "—"}`);
+                row.append(dateCell);
+
+                const itemCell = document.createElement("td");
+                itemCell.append(document.createTextNode(String(order.itemCount ?? 0)));
+                appendText(itemCell, "small", "sản phẩm");
+                row.append(itemCell);
+
+                const totalCell = document.createElement("td");
+                totalCell.className = "admin-order-total";
+                totalCell.textContent = `${Number(order.totalAmount || 0).toLocaleString("vi-VN")} ₫`;
+                row.append(totalCell);
+
+                const paymentCell = document.createElement("td");
+                paymentCell.append(document.createTextNode(order.paymentGateway || "—"));
+                appendText(paymentCell, "small", order.paymentStatus || "—");
+                row.append(paymentCell);
+
+                const statusCell = document.createElement("td");
+                const status = order.orderStatus || "Không rõ";
+                const statusLabel = document.createElement("span");
+                statusLabel.className = `admin-status ${getStatusClass(status)}`;
+                statusLabel.textContent = status;
+                statusCell.append(statusLabel);
+                row.append(statusCell);
+
+                tbody.append(row);
+            });
+        });
+
+        searchInput?.dispatchEvent(new Event("input"));
+    }
+
+    function getStatusClass(status) {
+        const normalized = String(status).toLocaleLowerCase("vi");
+        if (normalized.includes("pending") || normalized.includes("chờ")) {
+            return "admin-status--pending";
+        }
+        if (normalized.includes("completed") || normalized.includes("complete") || normalized.includes("hoàn")) {
+            return "admin-status--complete";
+        }
+        if (["shipping", "installing", "processing", "giao", "xử lý"].some((value) => normalized.includes(value))) {
+            return "admin-status--shipping";
+        }
+        return "admin-status--neutral";
+    }
+
+    function formatDate(value) {
+        if (!value) {
+            return "—";
+        }
+
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(value)
+            ? new Date(`${value}T00:00:00`)
+            : new Date(value);
+        return Number.isNaN(date.getTime()) ? "—" : new Intl.DateTimeFormat("vi-VN").format(date);
+    }
+
+    function appendText(parent, tagName, text) {
+        const element = document.createElement(tagName);
+        element.textContent = text;
+        parent.append(element);
+        return element;
+    }
+
+    function addMessageRow(tbody, message) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.className = "admin-table-message";
+        cell.colSpan = 6;
+        cell.textContent = message;
+        row.append(cell);
+        tbody.append(row);
+    }
+
+    function showOrdersError(message) {
+        document.querySelectorAll("[data-order-rows]").forEach((tbody) => {
+            tbody.replaceChildren();
+            addMessageRow(tbody, message);
+        });
+        document.querySelectorAll("[data-orders-summary], [data-loaded-orders]").forEach((element) => {
+            element.textContent = message;
+        });
+        document.querySelectorAll("[data-orders-total-label]").forEach((element) => {
+            element.textContent = "Lỗi API";
+        });
+    }
 })();

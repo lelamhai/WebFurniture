@@ -2,6 +2,7 @@
 	Layout = null;
 	ViewData["Title"] = "Dashboard quản trị - FurniVibe";
 }
+@model WebFurniture.Models.AdminDashboardViewModel
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -12,7 +13,7 @@
 	<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 </head>
 <body class="admin-body">
-	<div class="admin-app" data-admin-page hidden>
+	<div class="admin-app" data-admin-page data-orders-endpoint="/Admin/OrdersData" hidden>
 		<aside class="admin-sidebar" id="admin-sidebar" aria-label="Thanh điều hướng quản trị">
 			<a class="admin-brand" href="/" aria-label="FurniVibe - Trang chủ">
 				<span class="admin-brand__mark" aria-hidden="true">F</span>
@@ -21,7 +22,7 @@
 
 			<nav class="admin-nav" aria-label="Menu quản trị">
 				<a class="admin-nav__link is-active" href="#dashboard" aria-current="page"><span class="admin-nav__icon" aria-hidden="true">▦</span>Dashboard</a>
-				<a class="admin-nav__link" href="#orders"><span class="admin-nav__icon" aria-hidden="true">▤</span>Đơn hàng</a>
+				<a class="admin-nav__link" href="/Admin/Orders"><span class="admin-nav__icon" aria-hidden="true">▤</span>Đơn hàng</a>
 				<a class="admin-nav__link" href="#products"><span class="admin-nav__icon" aria-hidden="true">◇</span>Sản phẩm</a>
 				<a class="admin-nav__link" href="#customers"><span class="admin-nav__icon" aria-hidden="true">♙</span>Khách hàng</a>
 				<a class="admin-nav__link" href="#categories"><span class="admin-nav__icon" aria-hidden="true">▧</span>Danh mục</a>
@@ -82,8 +83,8 @@
 					</article>
 					<article class="admin-kpi-card">
 						<div class="admin-kpi-card__top"><span>Đơn đặt hàng</span><span class="admin-kpi-card__icon" aria-hidden="true">▤</span></div>
-						<strong>142 <small>đơn</small></strong>
-						<p><span class="admin-positive">↗ +8%</span> <span>so với tuần trước</span></p>
+						<strong><span data-orders-total>—</span> <small>đơn</small></strong>
+						<p data-orders-summary>Đang tải dữ liệu đơn hàng...</p>
 						<svg class="admin-kpi-sparkline" viewBox="0 0 90 32" aria-hidden="true"><polyline points="1,25 12,23 22,25 33,17 44,21 55,11 66,15 77,8 89,5" /></svg>
 					</article>
 					<article class="admin-kpi-card">
@@ -139,19 +140,14 @@
 
 				<section class="admin-lower-grid">
 					<article class="admin-panel admin-orders-panel" id="orders">
-						<div class="admin-panel__heading"><div><h2>Đơn hàng mới nhất</h2><p>Cập nhật các đơn hàng gần đây</p></div><a class="admin-panel__link" href="#orders">Xem tất cả <span aria-hidden="true">→</span></a></div>
+						<div class="admin-panel__heading"><div><h2>Đơn hàng mới nhất</h2><p>Dữ liệu được tải trực tiếp từ Orders API</p></div><span class="admin-api-count" data-orders-total-label>Đang tải...</span></div>
 						<div class="admin-table-wrap">
 							<table class="admin-table">
-								<thead><tr><th>MÃ ĐƠN</th><th>KHÁCH HÀNG</th><th>SẢN PHẨM</th><th>NGÀY ĐẶT</th><th>TỔNG TIỀN</th><th>TRẠNG THÁI</th></tr></thead>
-								<tbody data-order-rows>
-									<tr id="customers"><td class="admin-order-id">8028830</td><td>Minh Anh</td><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--sofa" aria-hidden="true">▰</span><span>Ghế Sofa Velvet<small>120 Sofa</small></span></span></td><td>10/12/2023</td><td class="admin-order-total">128.000 ₫</td><td><span class="admin-status admin-status--shipping">Đang xử lý</span></td></tr>
-									<tr><td class="admin-order-id">8028269</td><td>Nguyễn Hoàng</td><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--table" aria-hidden="true">▰</span><span>Bàn ăn gỗ sồi<small>300 bàn</small></span></span></td><td>12/12/2023</td><td class="admin-order-total">144.000 ₫</td><td><span class="admin-status admin-status--transit">Đã giao</span></td></tr>
-									<tr><td class="admin-order-id">8026567</td><td>Minh Anh</td><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--sofa" aria-hidden="true">▰</span><span>Ghế Sofa Velvet<small>250 Sofa</small></span></span></td><td>12/12/2023</td><td class="admin-order-total">158.000 ₫</td><td><span class="admin-status admin-status--cancelled">Chờ duyệt</span></td></tr>
-									<tr><td class="admin-order-id">8026012</td><td>Thanh Hà</td><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--lamp" aria-hidden="true">▰</span><span>Đèn bàn An Nhiên<small>80 đèn</small></span></span></td><td>11/12/2023</td><td class="admin-order-total">98.000 ₫</td><td><span class="admin-status admin-status--complete">Hoàn tất</span></td></tr>
-								</tbody>
+								<thead><tr><th>MÃ ĐƠN / ĐỊA CHỈ</th><th>NGÀY ĐẶT / GIAO</th><th>SỐ MÓN</th><th>TỔNG TIỀN</th><th>THANH TOÁN</th><th>TRẠNG THÁI</th></tr></thead>
+								<tbody data-order-rows><tr><td class="admin-table-message" colspan="6">Đang tải đơn hàng...</td></tr></tbody>
 							</table>
 						</div>
-						<p class="admin-sample-note">Dữ liệu đơn hàng đang hiển thị là dữ liệu mẫu.</p>
+						<p class="admin-sample-note" data-orders-summary>Đang tải dữ liệu đơn hàng...</p>
 					</article>
 
 					<div class="admin-side-panels">
