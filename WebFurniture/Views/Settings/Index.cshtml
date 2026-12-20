@@ -1,0 +1,51 @@
+@{
+	Layout = "~/Views/Shared/_AdminLayout.cshtml";
+	ViewData["Title"] = "Cài đặt - FurniVibe";
+	ViewData["AdminActive"] = "Settings";
+}
+<main class="admin-content admin-module-page">
+	<div class="admin-content__heading admin-module-heading">
+		<div>
+			<span class="admin-page__eyebrow">HỆ THỐNG / CÀI ĐẶT</span>
+			<h1>Cài đặt cửa hàng</h1>
+			<p>Quản lý thông tin cửa hàng và các tùy chọn vận hành.</p>
+		</div>
+		<button class="admin-module-primary" type="button"><span aria-hidden="true">✓</span> Lưu thay đổi</button>
+	</div>
+
+	<div class="admin-settings-grid">
+		<section class="admin-panel admin-settings-panel" aria-labelledby="store-info-title">
+			<div class="admin-panel__heading admin-module-list__heading">
+				<div><h2 id="store-info-title">Thông tin cửa hàng</h2><p>Thông tin hiển thị với khách hàng</p></div>
+			</div>
+			<div class="admin-settings-form">
+				<label class="admin-settings-field"><span>Tên cửa hàng</span><input type="text" value="FurniVibe" /></label>
+				<label class="admin-settings-field"><span>Email liên hệ</span><input type="email" value="hello@furnivibe.vn" /></label>
+				<label class="admin-settings-field"><span>Số điện thoại</span><input type="tel" value="1900 2688" /></label>
+				<label class="admin-settings-field"><span>Địa chỉ cửa hàng</span><input type="text" value="42 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh" /></label>
+			</div>
+		</section>
+
+		<section class="admin-panel admin-settings-panel" aria-labelledby="order-settings-title">
+			<div class="admin-panel__heading admin-module-list__heading">
+				<div><h2 id="order-settings-title">Đơn hàng &amp; giao hàng</h2><p>Tùy chọn xử lý đơn hàng mặc định</p></div>
+			</div>
+			<div class="admin-settings-form">
+				<label class="admin-settings-field"><span>Đơn tối thiểu</span><span class="admin-settings-input-wrap"><input type="number" value="500000" /><i>₫</i></span></label>
+				<label class="admin-settings-field"><span>Thời gian chuẩn bị</span><select><option>1–2 ngày làm việc</option><option>3–5 ngày làm việc</option></select></label>
+				<label class="admin-settings-field"><span>Phí giao hàng mặc định</span><span class="admin-settings-input-wrap"><input type="number" value="30000" /><i>₫</i></span></label>
+			</div>
+		</section>
+
+		<section class="admin-panel admin-settings-panel admin-settings-panel--wide" aria-labelledby="notification-settings-title">
+			<div class="admin-panel__heading admin-module-list__heading">
+				<div><h2 id="notification-settings-title">Thông báo</h2><p>Chọn các thông báo bạn muốn nhận</p></div>
+			</div>
+			<div class="admin-settings-options">
+				<label class="admin-settings-option"><span><strong>Đơn hàng mới</strong><small>Nhận thông báo khi có đơn hàng mới</small></span><input type="checkbox" checked /></label>
+				<label class="admin-settings-option"><span><strong>Sản phẩm sắp hết hàng</strong><small>Cảnh báo khi số lượng tồn kho dưới 5</small></span><input type="checkbox" checked /></label>
+				<label class="admin-settings-option"><span><strong>Báo cáo doanh thu hàng tuần</strong><small>Gửi bản tóm tắt vào email quản trị viên</small></span><input type="checkbox" /></label>
+			</div>
+		</section>
+	</div>
+</main>

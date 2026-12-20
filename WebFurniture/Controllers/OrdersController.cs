@@ -5,32 +5,26 @@ using WebFurniture.Models;
 
 namespace WebFurniture.Controllers;
 
-public class AdminController : Controller
+public class OrdersController : Controller
 {
     private readonly IHttpClientFactory _httpClientFactory;
     private readonly IConfiguration _configuration;
-    private readonly ILogger<AdminController> _logger;
+    private readonly ILogger<OrdersController> _logger;
 
-    public AdminController(
+    public OrdersController(
         IHttpClientFactory httpClientFactory,
         IConfiguration configuration,
-        ILogger<AdminController> logger)
+        ILogger<OrdersController> logger)
     {
         _httpClientFactory = httpClientFactory;
         _configuration = configuration;
         _logger = logger;
     }
 
-    [HttpGet("/Admin")]
+    [HttpGet("/Admin/Orders")]
     public IActionResult Index()
     {
-        return View(new AdminDashboardViewModel());
-    }
-
-    [HttpGet("/Admin/Orders")]
-    public IActionResult Orders()
-    {
-        return View(new AdminDashboardViewModel());
+        return View("~/Views/Admin/Orders.cshtml", new AdminDashboardViewModel());
     }
 
     [HttpGet("/Admin/OrdersData")]

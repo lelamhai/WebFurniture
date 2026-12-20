@@ -1,0 +1,56 @@
+@{
+	var activeSection = ViewData["AdminActive"]?.ToString() ?? string.Empty;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>@ViewData["Title"]</title>
+	<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+	<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+<body class="admin-body">
+	<div class="admin-app" data-admin-page data-section-page hidden>
+		<button class="admin-menu-toggle admin-menu-toggle--floating" type="button" aria-label="Mở menu" aria-controls="admin-sidebar" aria-expanded="false" data-menu-toggle><span aria-hidden="true">☰</span></button>
+		<aside class="admin-sidebar" id="admin-sidebar" aria-label="Thanh điều hướng quản trị">
+			<a class="admin-brand" href="/" aria-label="FurniVibe - Trang chủ">
+				<img class="admin-brand__mark" src="~/imgs/logo.png" alt="" aria-hidden="true" asp-append-version="true" />
+				<span class="admin-brand__text"><strong>FurniVibe</strong><small>Admin Panel</small></span>
+			</a>
+			<nav class="admin-nav" aria-label="Menu quản trị">
+				<a class="admin-nav__link @(activeSection == "Dashboard" ? "is-active" : "")" href="/Admin/Dashboard" aria-current="@(activeSection == "Dashboard" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">▦</span>Dashboard</a>
+				<a class="admin-nav__link @(activeSection == "Orders" ? "is-active" : "")" href="/Admin/Orders" aria-current="@(activeSection == "Orders" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">▤</span>Đơn hàng</a>
+				<a class="admin-nav__link @(activeSection == "Products" ? "is-active" : "")" href="/Admin/Products" aria-current="@(activeSection == "Products" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">◇</span>Sản phẩm</a>
+				<a class="admin-nav__link @(activeSection == "Customers" ? "is-active" : "")" href="/Admin/Customers" aria-current="@(activeSection == "Customers" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">♙</span>Khách hàng</a>
+				<a class="admin-nav__link @(activeSection == "Categories" ? "is-active" : "")" href="/Admin/Categories" aria-current="@(activeSection == "Categories" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">▧</span>Danh mục</a>
+				<a class="admin-nav__link @(activeSection == "Statistics" ? "is-active" : "")" href="/Admin/Statistics" aria-current="@(activeSection == "Statistics" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">▥</span>Thống kê</a>
+				<a class="admin-nav__link @(activeSection == "Promotions" ? "is-active" : "")" href="/Admin/Promotions" aria-current="@(activeSection == "Promotions" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">◇</span>Khuyến mãi</a>
+				<a class="admin-nav__link @(activeSection == "Settings" ? "is-active" : "")" href="/Admin/Settings" aria-current="@(activeSection == "Settings" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">⚙</span>Cài đặt</a>
+			</nav>
+			<div class="admin-sidebar__bottom">
+				<span class="admin-sidebar__caption">ĐANG ĐĂNG NHẬP</span>
+				<div class="admin-sidebar-user">
+					<span class="admin-avatar admin-avatar--sidebar" aria-hidden="true">M</span>
+					<span><strong>Minh Anh</strong><small>Quản trị viên</small></span>
+					<span class="admin-sidebar-user__more" aria-hidden="true">···</span>
+				</div>
+				<a class="admin-store-link" href="/">← <span>Về cửa hàng</span></a>
+			</div>
+		</aside>
+
+		<div class="admin-main">
+			<header class="admin-topbar">
+				<button class="admin-profile" type="button" aria-label="Tài khoản Admin Minh Anh">
+					<span class="admin-avatar" aria-hidden="true">M</span>
+					<span><strong>Admin - Minh Anh</strong><small>Quản trị viên</small></span>
+				</button>
+			</header>
+			@RenderBody()
+		</div>
+	</div>
+	<div class="admin-sidebar-overlay" data-sidebar-overlay></div>
+	<script src="~/js/auth-role.js" asp-append-version="true"></script>
+	<script src="~/js/admin.js" asp-append-version="true"></script>
+</body>
+</html>

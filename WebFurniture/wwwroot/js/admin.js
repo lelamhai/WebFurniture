@@ -62,15 +62,26 @@
     });
 
     const searchInput = document.querySelector("[data-admin-search]");
+    const categorySearchInput = document.querySelector("[data-category-search]");
+    const searchableRows = adminPage.hasAttribute("data-category-page")
+        ? document.querySelectorAll("[data-category-row]")
+        : adminPage.hasAttribute("data-section-page")
+            ? document.querySelectorAll("[data-admin-row]")
+            : document.querySelectorAll("[data-order-rows] tr[data-order-id]");
 
-    searchInput?.addEventListener("input", () => {
-        const searchTerm = searchInput.value.trim().toLocaleLowerCase("vi");
-        document.querySelectorAll("[data-order-rows] tr[data-order-id]").forEach((row) => {
+    function filterRows(input) {
+        const searchTerm = input.value.trim().toLocaleLowerCase("vi");
+        searchableRows.forEach((row) => {
             row.hidden = !row.textContent.toLocaleLowerCase("vi").includes(searchTerm);
         });
-    });
+    }
 
-    loadOrders();
+    searchInput?.addEventListener("input", () => filterRows(searchInput));
+    categorySearchInput?.addEventListener("input", () => filterRows(categorySearchInput));
+
+    if (adminPage.dataset.ordersEndpoint) {
+        loadOrders();
+    }
 
     async function loadOrders() {
         const token = localStorage.getItem("authToken");

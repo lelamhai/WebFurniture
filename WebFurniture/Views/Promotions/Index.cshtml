@@ -1,0 +1,40 @@
+@{
+	Layout = "~/Views/Shared/_AdminLayout.cshtml";
+	ViewData["Title"] = "Quản lý khuyến mãi - FurniVibe";
+	ViewData["AdminActive"] = "Promotions";
+}
+<main class="admin-content admin-module-page">
+	<div class="admin-content__heading admin-module-heading">
+		<div>
+			<span class="admin-page__eyebrow">QUẢN LÝ / KHUYẾN MÃI</span>
+			<h1>Chương trình khuyến mãi</h1>
+			<p>Tạo ưu đãi và theo dõi hiệu quả chiến dịch bán hàng.</p>
+		</div>
+		<button class="admin-module-primary" type="button"><span aria-hidden="true">＋</span> Tạo khuyến mãi</button>
+	</div>
+
+	<section class="admin-category-stats admin-module-stats" aria-label="Tổng quan khuyến mãi">
+		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--green" aria-hidden="true">◇</span><div><span>Tổng chiến dịch</span><strong>12</strong></div><small>Tất cả chương trình</small></article>
+		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--blue" aria-hidden="true">✓</span><div><span>Đang hoạt động</span><strong>3</strong></div><small>Đang áp dụng</small></article>
+		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--gold" aria-hidden="true">▤</span><div><span>Lượt sử dụng</span><strong>486</strong></div><small>Trong tháng này</small></article>
+	</section>
+
+	<section class="admin-panel admin-module-list" aria-labelledby="promotions-title">
+		<div class="admin-panel__heading admin-module-list__heading">
+			<div><h2 id="promotions-title">Danh sách khuyến mãi</h2><p>Mã ưu đãi và thời gian áp dụng</p></div>
+			<button class="admin-module-secondary" type="button"><span aria-hidden="true">☷</span> Bộ lọc</button>
+		</div>
+		<div class="admin-table-wrap">
+			<table class="admin-table admin-module-table">
+				<thead><tr><th>CHƯƠNG TRÌNH</th><th>MÃ ƯU ĐÃI</th><th>GIẢM GIÁ</th><th>THỜI GIAN</th><th>ĐÃ DÙNG</th><th>TRẠNG THÁI</th><th><span class="admin-visually-hidden">Thao tác</span></th></tr></thead>
+				<tbody>
+					<tr data-admin-row><td><span class="admin-promotion-name"><i class="admin-promotion-icon">✦</i><span><strong>Ưu đãi cuối năm</strong><small>Áp dụng cho đơn từ 5 triệu</small></span></span></td><td><span class="admin-category-code">YEAR END</span></td><td class="admin-module-emphasis">Giảm 15%</td><td>01/12 – 31/12/2024</td><td>186 lượt</td><td><span class="admin-category-status is-visible"><i></i>Đang chạy</span></td><td><button class="admin-category-more" type="button" aria-label="Thao tác Ưu đãi cuối năm">···</button></td></tr>
+					<tr data-admin-row><td><span class="admin-promotion-name"><i class="admin-promotion-icon admin-promotion-icon--gold">✧</i><span><strong>Khách hàng thân thiết</strong><small>Ưu đãi dành cho thành viên</small></span></span></td><td><span class="admin-category-code">LOYAL20</span></td><td class="admin-module-emphasis">Giảm 20%</td><td>15/11 – 15/01/2025</td><td>94 lượt</td><td><span class="admin-category-status is-visible"><i></i>Đang chạy</span></td><td><button class="admin-category-more" type="button" aria-label="Thao tác Khách hàng thân thiết">···</button></td></tr>
+					<tr data-admin-row><td><span class="admin-promotion-name"><i class="admin-promotion-icon admin-promotion-icon--blue">↗</i><span><strong>Miễn phí vận chuyển</strong><small>Đơn hàng trên 3 triệu</small></span></span></td><td><span class="admin-category-code">FREESHIP</span></td><td class="admin-module-emphasis">Miễn phí ship</td><td>01/12 – 31/12/2024</td><td>206 lượt</td><td><span class="admin-category-status is-visible"><i></i>Đang chạy</span></td><td><button class="admin-category-more" type="button" aria-label="Thao tác Miễn phí vận chuyển">···</button></td></tr>
+					<tr data-admin-row><td><span class="admin-promotion-name"><i class="admin-promotion-icon admin-promotion-icon--muted">◇</i><span><strong>Chào hè 2024</strong><small>Ưu đãi nội thất phòng ngủ</small></span></span></td><td><span class="admin-category-code">SUMMER24</span></td><td class="admin-module-emphasis">Giảm 10%</td><td>01/06 – 30/06/2024</td><td>312 lượt</td><td><span class="admin-category-status is-hidden"><i></i>Đã kết thúc</span></td><td><button class="admin-category-more" type="button" aria-label="Thao tác Chào hè 2024">···</button></td></tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="admin-category-list__footer"><span>Đang hiển thị <strong>4</strong> trên tổng số <strong>12</strong> chương trình</span><div class="admin-category-pagination"><button type="button" disabled aria-label="Trang trước">‹</button><button class="is-current" type="button" aria-current="page">1</button><button type="button" aria-label="Trang sau">›</button></div></div>
+	</section>
+</main>

@@ -1,0 +1,40 @@
+@{
+	Layout = "~/Views/Shared/_AdminLayout.cshtml";
+	ViewData["Title"] = "Quản lý khách hàng - FurniVibe";
+	ViewData["AdminActive"] = "Customers";
+}
+<main class="admin-content admin-module-page">
+	<div class="admin-content__heading admin-module-heading">
+		<div>
+			<span class="admin-page__eyebrow">QUẢN LÝ / KHÁCH HÀNG</span>
+			<h1>Khách hàng</h1>
+			<p>Theo dõi hồ sơ, đơn hàng và mức độ gắn bó của khách hàng.</p>
+		</div>
+		<button class="admin-module-secondary" type="button"><span aria-hidden="true">⇩</span> Xuất danh sách</button>
+	</div>
+
+	<section class="admin-category-stats admin-module-stats" aria-label="Tổng quan khách hàng">
+		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--green" aria-hidden="true">♙</span><div><span>Tổng khách hàng</span><strong>1.284</strong></div><small>Tài khoản đã đăng ký</small></article>
+		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--blue" aria-hidden="true">↗</span><div><span>Khách mới tháng này</span><strong>86</strong></div><small>Tăng 12% so với tháng trước</small></article>
+		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--gold" aria-hidden="true">★</span><div><span>Khách hàng thân thiết</span><strong>214</strong></div><small>Đã mua từ 3 đơn trở lên</small></article>
+	</section>
+
+	<section class="admin-panel admin-module-list" aria-labelledby="customers-title">
+		<div class="admin-panel__heading admin-module-list__heading">
+			<div><h2 id="customers-title">Danh sách khách hàng</h2><p>Thông tin và hoạt động mua sắm gần đây</p></div>
+			<button class="admin-module-secondary" type="button"><span aria-hidden="true">☷</span> Bộ lọc</button>
+		</div>
+		<div class="admin-table-wrap">
+			<table class="admin-table admin-module-table">
+				<thead><tr><th>KHÁCH HÀNG</th><th>SỐ ĐIỆN THOẠI</th><th>ĐƠN HÀNG</th><th>TỔNG CHI TIÊU</th><th>THAM GIA</th><th>TRẠNG THÁI</th></tr></thead>
+				<tbody>
+					<tr data-admin-row><td><span class="admin-module-person"><i>NA</i><span><strong>Nguyễn An</strong><small>an.nguyen@email.com</small></span></span></td><td>0903 245 118</td><td>12 đơn</td><td class="admin-module-emphasis">86.450.000 ₫</td><td>12/03/2024</td><td><span class="admin-category-status is-visible"><i></i>Thân thiết</span></td></tr>
+					<tr data-admin-row><td><span class="admin-module-person"><i class="admin-module-person--gold">TH</i><span><strong>Trần Hoài</strong><small>hoai.tran@email.com</small></span></span></td><td>0918 330 527</td><td>5 đơn</td><td class="admin-module-emphasis">42.800.000 ₫</td><td>28/05/2024</td><td><span class="admin-category-status is-visible"><i></i>Thân thiết</span></td></tr>
+					<tr data-admin-row><td><span class="admin-module-person"><i class="admin-module-person--blue">LM</i><span><strong>Lê Minh</strong><small>minh.le@email.com</small></span></span></td><td>0987 112 460</td><td>2 đơn</td><td class="admin-module-emphasis">18.250.000 ₫</td><td>06/09/2024</td><td><span class="admin-category-status is-hidden"><i></i>Mới</span></td></tr>
+					<tr data-admin-row><td><span class="admin-module-person"><i class="admin-module-person--rose">PH</i><span><strong>Phạm Hương</strong><small>huong.pham@email.com</small></span></span></td><td>0935 806 241</td><td>1 đơn</td><td class="admin-module-emphasis">9.600.000 ₫</td><td>19/10/2024</td><td><span class="admin-category-status is-hidden"><i></i>Mới</span></td></tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="admin-category-list__footer"><span>Đang hiển thị <strong>4</strong> trên tổng số <strong>1.284</strong> khách hàng</span><div class="admin-category-pagination"><button type="button" disabled aria-label="Trang trước">‹</button><button class="is-current" type="button" aria-current="page">1</button><button type="button" aria-label="Trang sau">›</button></div></div>
+	</section>
+</main>

@@ -14,21 +14,22 @@
 </head>
 <body class="admin-body">
 	<div class="admin-app" data-admin-page data-orders-endpoint="/Admin/OrdersData" hidden>
+		<button class="admin-menu-toggle admin-menu-toggle--floating" type="button" aria-label="Mở menu" aria-controls="admin-sidebar" aria-expanded="false" data-menu-toggle><span aria-hidden="true">☰</span></button>
 		<aside class="admin-sidebar" id="admin-sidebar" aria-label="Thanh điều hướng quản trị">
 			<a class="admin-brand" href="/" aria-label="FurniVibe - Trang chủ">
-				<span class="admin-brand__mark" aria-hidden="true">F</span>
+				<img class="admin-brand__mark" src="~/imgs/logo.png" alt="" aria-hidden="true" asp-append-version="true" />
 				<span class="admin-brand__text"><strong>FurniVibe</strong><small>Admin Panel</small></span>
 			</a>
 
 			<nav class="admin-nav" aria-label="Menu quản trị">
-				<a class="admin-nav__link" href="/Admin"><span class="admin-nav__icon" aria-hidden="true">▦</span>Dashboard</a>
+				<a class="admin-nav__link" href="/Admin/Dashboard"><span class="admin-nav__icon" aria-hidden="true">▦</span>Dashboard</a>
 				<a class="admin-nav__link is-active" href="/Admin/Orders" aria-current="page"><span class="admin-nav__icon" aria-hidden="true">▤</span>Đơn hàng</a>
-				<a class="admin-nav__link" href="/Admin/Orders#products"><span class="admin-nav__icon" aria-hidden="true">◇</span>Sản phẩm</a>
-				<a class="admin-nav__link" href="/Admin/Orders#customers"><span class="admin-nav__icon" aria-hidden="true">♙</span>Khách hàng</a>
-				<a class="admin-nav__link" href="/Admin/Orders#categories"><span class="admin-nav__icon" aria-hidden="true">▧</span>Danh mục</a>
-				<a class="admin-nav__link" href="/Admin/Orders#orders"><span class="admin-nav__icon" aria-hidden="true">▥</span>Thống kê</a>
-				<a class="admin-nav__link" href="/Admin/Orders#orders"><span class="admin-nav__icon" aria-hidden="true">◇</span>Khuyến mãi</a>
-				<a class="admin-nav__link" href="/Admin/Orders#orders"><span class="admin-nav__icon" aria-hidden="true">⚙</span>Cài đặt</a>
+				<a class="admin-nav__link" href="/Admin/Products"><span class="admin-nav__icon" aria-hidden="true">◇</span>Sản phẩm</a>
+				<a class="admin-nav__link" href="/Admin/Customers"><span class="admin-nav__icon" aria-hidden="true">♙</span>Khách hàng</a>
+				<a class="admin-nav__link" href="/Admin/Categories"><span class="admin-nav__icon" aria-hidden="true">▧</span>Danh mục</a>
+				<a class="admin-nav__link" href="/Admin/Statistics"><span class="admin-nav__icon" aria-hidden="true">▥</span>Thống kê</a>
+				<a class="admin-nav__link" href="/Admin/Promotions"><span class="admin-nav__icon" aria-hidden="true">◇</span>Khuyến mãi</a>
+				<a class="admin-nav__link" href="/Admin/Settings"><span class="admin-nav__icon" aria-hidden="true">⚙</span>Cài đặt</a>
 			</nav>
 
 			<div class="admin-sidebar__bottom">
@@ -44,21 +45,10 @@
 
 		<div class="admin-main">
 			<header class="admin-topbar">
-				<button class="admin-menu-toggle" type="button" aria-label="Mở menu" aria-controls="admin-sidebar" aria-expanded="false" data-menu-toggle><span aria-hidden="true">☰</span></button>
-				<label class="admin-search">
-					<span aria-hidden="true">⌕</span>
-					<input type="search" placeholder="Tìm theo mã đơn, trạng thái..." aria-label="Tìm kiếm đơn hàng" data-admin-search />
-					<kbd>⌘ K</kbd>
-				</label>
-				<div class="admin-topbar__actions">
-					<button class="admin-icon-button" type="button" aria-label="Thông báo"><span aria-hidden="true">♧</span><i></i></button>
-					<button class="admin-icon-button admin-icon-button--message" type="button" aria-label="Tin nhắn"><span aria-hidden="true">▱</span><i>2</i></button>
-					<button class="admin-profile" type="button" aria-label="Tài khoản Admin Minh Anh">
-						<span class="admin-avatar" aria-hidden="true">M</span>
-						<span><strong>Admin - Minh Anh</strong><small>Quản trị viên</small></span>
-						<span class="admin-profile__chevron" aria-hidden="true">⌄</span>
-					</button>
-				</div>
+				<button class="admin-profile" type="button" aria-label="Tài khoản Admin Minh Anh">
+					<span class="admin-avatar" aria-hidden="true">M</span>
+					<span><strong>Admin - Minh Anh</strong><small>Quản trị viên</small></span>
+				</button>
 			</header>
 
 			<main class="admin-content admin-orders-page" id="orders">

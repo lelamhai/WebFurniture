@@ -1,0 +1,57 @@
+@{
+	Layout = "~/Views/Shared/_AdminLayout.cshtml";
+	ViewData["Title"] = "Thống kê - FurniVibe";
+	ViewData["AdminActive"] = "Statistics";
+}
+<main class="admin-content admin-module-page">
+	<div class="admin-content__heading admin-module-heading">
+		<div>
+			<span class="admin-page__eyebrow">BÁO CÁO / THỐNG KÊ</span>
+			<h1>Thống kê kinh doanh</h1>
+			<p>Theo dõi doanh thu và hiệu quả hoạt động của cửa hàng.</p>
+		</div>
+		<div class="admin-date-filter" role="group" aria-label="Chọn khoảng thời gian">
+			<button class="is-active" type="button" data-range="month" aria-pressed="true">30 ngày</button>
+			<button type="button" data-range="quarter" aria-pressed="false">Quý này</button>
+			<button type="button" data-range="year" aria-pressed="false">Năm nay</button>
+		</div>
+	</div>
+
+	<section class="admin-category-stats admin-module-stats" aria-label="Chỉ số kinh doanh">
+		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--green" aria-hidden="true">₫</span><div><span>Doanh thu</span><strong>428,6 tr</strong></div><small class="admin-positive">↗ 12,8% so với kỳ trước</small></article>
+		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--blue" aria-hidden="true">▤</span><div><span>Đơn hàng</span><strong>286</strong></div><small class="admin-positive">↗ 8,4% so với kỳ trước</small></article>
+		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--gold" aria-hidden="true">◇</span><div><span>Giá trị trung bình</span><strong>1,5 tr</strong></div><small>Trên mỗi đơn hàng</small></article>
+	</section>
+
+	<section class="admin-panel admin-statistics-chart" aria-labelledby="statistics-chart-title">
+		<div class="admin-panel__heading admin-module-list__heading">
+			<div><h2 id="statistics-chart-title">Doanh thu theo thời gian</h2><p>So sánh doanh thu và số đơn hàng trong 30 ngày gần nhất</p></div>
+			<div class="admin-chart-legend"><span><i class="admin-legend-dot admin-legend-dot--green"></i>Doanh thu</span><span><i class="admin-legend-dot admin-legend-dot--gold"></i>Đơn hàng</span></div>
+		</div>
+		<div class="admin-chart admin-statistics-plot" role="img" aria-label="Biểu đồ doanh thu tăng dần trong 30 ngày gần nhất">
+			<div class="admin-chart__y-axis"><span>50 tr</span><span>35 tr</span><span>20 tr</span><span>5 tr</span></div>
+			<div class="admin-chart__plot">
+				<div class="admin-chart__gridlines"><i></i><i></i><i></i><i></i></div>
+				<div class="admin-chart__bars">
+					<div class="admin-chart__column"><i style="--bar:42%"></i><i style="--bar:28%"></i><span>1/12</span></div>
+					<div class="admin-chart__column"><i style="--bar:57%"></i><i style="--bar:39%"></i><span>5/12</span></div>
+					<div class="admin-chart__column"><i style="--bar:49%"></i><i style="--bar:35%"></i><span>10/12</span></div>
+					<div class="admin-chart__column"><i style="--bar:72%"></i><i style="--bar:52%"></i><span>15/12</span></div>
+					<div class="admin-chart__column"><i style="--bar:63%"></i><i style="--bar:44%"></i><span>20/12</span></div>
+					<div class="admin-chart__column"><i style="--bar:86%"></i><i style="--bar:61%"></i><span>25/12</span></div>
+					<div class="admin-chart__column"><i style="--bar:78%"></i><i style="--bar:55%"></i><span>30/12</span></div>
+				</div>
+			</div>
+			<div class="admin-chart__right-axis"><span>80</span><span>60</span><span>40</span><span>20</span></div>
+		</div>
+	</section>
+
+	<section class="admin-panel admin-module-list admin-statistics-summary" aria-labelledby="statistics-summary-title">
+		<div class="admin-panel__heading admin-module-list__heading"><div><h2 id="statistics-summary-title">Tóm tắt hiệu suất</h2><p>Các chỉ số nổi bật trong kỳ</p></div></div>
+		<div class="admin-statistics-highlights">
+			<div><span>Sản phẩm bán chạy</span><strong>Sofa Elara 3 chỗ</strong><small>42 sản phẩm đã bán</small></div>
+			<div><span>Danh mục nổi bật</span><strong>Phòng khách</strong><small>Chiếm 34% doanh thu</small></div>
+			<div><span>Tỷ lệ hoàn tất đơn</span><strong>96,4%</strong><small>276 đơn giao thành công</small></div>
+		</div>
+	</section>
+</main>
