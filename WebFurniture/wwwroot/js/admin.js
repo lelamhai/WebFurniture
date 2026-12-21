@@ -84,6 +84,8 @@
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape") {
             setSidebarOpen(false);
+            closeCategoryPopup(categoryAddDrawer, categoryAddOverlay);
+            closeCategoryPopup(categoryEditDrawer, categoryEditOverlay);
         }
     });
 
@@ -110,24 +112,543 @@
 
     const searchInput = document.querySelector("[data-admin-search]");
     const categorySearchInput = document.querySelector("[data-category-search]");
-    const searchableRows = adminPage.hasAttribute("data-category-page")
-        ? document.querySelectorAll("[data-category-row]")
-        : adminPage.hasAttribute("data-section-page")
-            ? document.querySelectorAll("[data-admin-row]")
-            : document.querySelectorAll("[data-order-rows] tr[data-order-id]");
+    const categoriesPage = document.querySelector("[data-categories-endpoint]");
+    const categoryAddButton = document.querySelector("[data-category-add]");
+    const categoryAddDrawer = document.querySelector("#category-drawer");
+    const categoryAddOverlay = document.querySelector("[data-category-drawer-overlay]");
+    const categoryAddForm = document.querySelector("[data-category-form]");
+    const categoryAddFormMessage = document.querySelector("[data-category-form-message]");
+    const categoryAddSubmitButton = document.querySelector("[data-category-submit]");
+    const categoryAddNameInput = categoryAddForm?.querySelector("input[name='CategoryName']");
+    const categoryEditDrawer = document.querySelector("#category-edit-drawer");
+    const categoryEditOverlay = document.querySelector("[data-category-edit-overlay]");
+    const categoryEditForm = document.querySelector("[data-category-edit-form]");
+    const categoryEditFormMessage = document.querySelector("[data-category-edit-form-message]");
+    const categoryEditNameInput = categoryEditForm?.querySelector("input[name='CategoryName']");
+    const categoryEditImageInput = categoryEditForm?.querySelector("input[name='ImageUrl']");
+    const categoryDetailLoading = document.querySelector("[data-category-detail-loading]");
+    const categoryEditSubmitButton = document.querySelector("[data-category-edit-submit]");
+    const categoryEditNotice = document.querySelector("[data-category-edit-notice]");
+    const categoryCurrentImage = document.querySelector("[data-category-current-image]");
+    const categoryCurrentImagePreview = document.querySelector("[data-category-current-image-preview]");
+    const categoryCurrentImageEmpty = document.querySelector("[data-category-current-image-empty]");
+    const categoriesById = new Map();
+    const categoryPopupStates = new Map();
+    let editingCategory = null;
 
-    function filterRows(input) {
+    categoryAddButton?.addEventListener("click", openAddCategoryDrawer);
+    categoryAddOverlay?.addEventListener("click", () => closeCategoryPopup(categoryAddDrawer, categoryAddOverlay));
+    categoryEditOverlay?.addEventListener("click", () => closeCategoryPopup(categoryEditDrawer, categoryEditOverlay));
+    document.querySelectorAll("[data-category-add-close]").forEach((button) => {
+        button.addEventListener("click", () => closeCategoryPopup(categoryAddDrawer, categoryAddOverlay));
+    });
+    document.querySelectorAll("[data-category-edit-close]").forEach((button) => {
+        button.addEventListener("click", () => closeCategoryPopup(categoryEditDrawer, categoryEditOverlay));
+    });
+    document.querySelector("[data-category-rows]")?.addEventListener("click", (event) => {
+        const editButton = event.target.closest("[data-category-edit]");
+        if (!editButton) {
+            return;
+        }
+
+        const category = categoriesById.get(editButton.dataset.categoryEdit);
+        if (category) {
+            loadCategoryForEdit(category.categoryId, editButton);
+        }
+    });
+
+    async function loadCategoryForEdit(categoryId, trigger) {
+        categoryEditForm.reset();
+        categoryEditFormMessage.hidden = true;
+        categoryDetailLoading.hidden = false;
+        categoryEditNotice.hidden = true;
+        categoryEditNameInput.disabled = true;
+        categoryEditImageInput.disabled = true;
+        categoryEditSubmitButton.disabled = true;
+        categoryCurrentImage.hidden = true;
+        categoryCurrentImagePreview.hidden = true;
+        categoryCurrentImageEmpty.hidden = true;
+        categoryCurrentImagePreview.removeAttribute("src");
+        editingCategory = { categoryId };
+        openCategoryPopup(
+            categoryEditDrawer,
+            categoryEditOverlay,
+            trigger,
+            categoryEditDrawer.querySelector("[data-category-edit-close]")
+        );
+
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            categoryDetailLoading.hidden = true;
+            showCategoryEditFormMessage("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        try {
+            const response = await fetch(`${categoriesPage.dataset.categoriesEndpoint}/${encodeURIComponent(categoryId)}`, {
+                method: "GET",
+                headers: { Authorization: `Bearer ${token}` },
+                cache: "no-store"
+            });
+            const responseText = await response.text();
+            let result;
+
+            try {
+                result = responseText ? JSON.parse(responseText) : null;
+            } catch {
+                throw new Error("Categories API trả về dữ liệu JSON không hợp lệ.");
+            }
+
+            if (!response.ok) {
+                const validationErrors = result?.errors && typeof result.errors === "object"
+                    ? Object.values(result.errors).flat().join(" ")
+                    : "";
+                throw new Error(result?.message || result?.title || validationErrors || "Không thể tải thông tin danh mục.");
+            }
+
+            if (!result || typeof result !== "object" || Array.isArray(result)) {
+                throw new Error("Categories API không trả về thông tin danh mục hợp lệ.");
+            }
+
+            editingCategory = result;
+            categoryEditNameInput.value = result.categoryName ?? "";
+            categoryDetailLoading.hidden = true;
+            categoryEditNotice.hidden = false;
+            categoryEditNameInput.disabled = false;
+            categoryEditImageInput.disabled = false;
+            categoryEditSubmitButton.disabled = false;
+            updateCurrentCategoryImage(result);
+        } catch (error) {
+            categoryDetailLoading.hidden = true;
+            showCategoryEditFormMessage(error.message || "Không thể tải thông tin danh mục.");
+        }
+    }
+
+    function openAddCategoryDrawer() {
+        categoryAddForm.reset();
+        categoryAddFormMessage.hidden = true;
+        categoryAddSubmitButton.disabled = false;
+        categoryAddSubmitButton.textContent = "Lưu";
+        openCategoryPopup(categoryAddDrawer, categoryAddOverlay, categoryAddButton, categoryAddNameInput);
+    }
+
+    function openCategoryPopup(drawer, overlay, trigger, focusTarget) {
+        if (!drawer || !overlay) {
+            return;
+        }
+
+        categoryPopupStates.set(drawer, {
+            trigger,
+            returnFocus: document.activeElement
+        });
+
+        drawer.hidden = false;
+        overlay.hidden = false;
+        document.body.classList.add("admin-category-drawer-open");
+        window.requestAnimationFrame(() => {
+            drawer.classList.add("is-open");
+            overlay.classList.add("is-open");
+            drawer.setAttribute("aria-hidden", "false");
+            trigger?.setAttribute("aria-expanded", "true");
+            focusTarget?.focus();
+        });
+    }
+
+    function updateCurrentCategoryImage(category) {
+        if (!categoryCurrentImage) {
+            return;
+        }
+
+        categoryCurrentImage.hidden = false;
+        categoryCurrentImagePreview.hidden = true;
+        categoryCurrentImageEmpty.hidden = true;
+        categoryCurrentImagePreview.removeAttribute("src");
+
+        const imageUrl = getCategoryImageUrl(category.imageUrl);
+        if (imageUrl) {
+            categoryCurrentImagePreview.src = imageUrl;
+            categoryCurrentImagePreview.alt = `Ảnh hiện tại của ${category.categoryName ?? "danh mục"}`;
+            categoryCurrentImagePreview.hidden = false;
+        } else {
+            categoryCurrentImageEmpty.hidden = false;
+        }
+    }
+
+    function closeCategoryPopup(drawer, overlay) {
+        if (!drawer || drawer.hidden) {
+            return;
+        }
+
+        const state = categoryPopupStates.get(drawer);
+        drawer.classList.remove("is-open");
+        overlay?.classList.remove("is-open");
+        drawer.setAttribute("aria-hidden", "true");
+        state?.trigger?.setAttribute("aria-expanded", "false");
+        window.setTimeout(() => {
+            if (drawer.classList.contains("is-open")) {
+                return;
+            }
+
+            drawer.hidden = true;
+            if (overlay) {
+                overlay.hidden = true;
+            }
+            if (categoryAddDrawer.hidden && categoryEditDrawer.hidden) {
+                document.body.classList.remove("admin-category-drawer-open");
+            }
+            state?.returnFocus?.focus();
+            categoryPopupStates.delete(drawer);
+            if (drawer === categoryEditDrawer) {
+                editingCategory = null;
+            }
+        }, 250);
+    }
+
+    function showCategoryAddFormMessage(text, isSuccess = false) {
+        if (!categoryAddFormMessage) {
+            return;
+        }
+
+        categoryAddFormMessage.textContent = text;
+        categoryAddFormMessage.classList.toggle("is-success", isSuccess);
+        categoryAddFormMessage.classList.toggle("is-error", !isSuccess);
+        categoryAddFormMessage.hidden = false;
+    }
+
+    function showCategoryEditFormMessage(text, isSuccess = false) {
+        categoryEditFormMessage.textContent = text;
+        categoryEditFormMessage.classList.toggle("is-success", isSuccess);
+        categoryEditFormMessage.classList.toggle("is-error", !isSuccess);
+        categoryEditFormMessage.hidden = false;
+    }
+
+    categoryAddForm?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        if (!categoryAddForm.reportValidity()) {
+            return;
+        }
+
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            showCategoryAddFormMessage("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        const originalButtonMarkup = categoryAddSubmitButton.innerHTML;
+        categoryAddSubmitButton.disabled = true;
+        categoryAddSubmitButton.textContent = "Đang lưu...";
+        categoryAddFormMessage.hidden = true;
+
+        try {
+            const response = await fetch(categoriesPage.dataset.categoriesEndpoint, {
+                method: "POST",
+                headers: { Authorization: `Bearer ${token}` },
+                body: new FormData(categoryAddForm)
+            });
+            const responseText = await response.text();
+            let result = {};
+
+            if (responseText) {
+                try {
+                    result = JSON.parse(responseText);
+                } catch {
+                    result = { message: responseText };
+                }
+            }
+
+            if (!response.ok) {
+                const validationErrors = result.errors && typeof result.errors === "object"
+                    ? Object.values(result.errors).flat().join(" ")
+                    : "";
+                throw new Error(result.message || result.title || validationErrors || "Không thể thêm danh mục.");
+            }
+
+            showCategoryAddFormMessage("Đã thêm danh mục thành công.", true);
+            await loadCategories();
+            categoryAddForm.reset();
+            window.setTimeout(() => closeCategoryPopup(categoryAddDrawer, categoryAddOverlay), 700);
+        } catch (error) {
+            showCategoryAddFormMessage(error.message || "Không thể thêm danh mục. Vui lòng thử lại.");
+        } finally {
+            categoryAddSubmitButton.disabled = false;
+            categoryAddSubmitButton.innerHTML = originalButtonMarkup;
+        }
+    });
+
+    categoryEditForm?.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!categoryEditForm.reportValidity()) {
+            return;
+        }
+
+        if (!editingCategory?.categoryId) {
+            showCategoryEditFormMessage("Không xác định được danh mục cần cập nhật.");
+            return;
+        }
+
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            showCategoryEditFormMessage("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        const originalButtonMarkup = categoryEditSubmitButton.innerHTML;
+        categoryEditSubmitButton.disabled = true;
+        categoryEditSubmitButton.textContent = "Đang cập nhật...";
+        categoryEditFormMessage.hidden = true;
+        categoryEditNotice.hidden = true;
+
+        try {
+            const response = await fetch(`${categoriesPage.dataset.categoriesEndpoint}/${encodeURIComponent(editingCategory.categoryId)}`, {
+                method: "PUT",
+                headers: { Authorization: `Bearer ${token}` },
+                body: new FormData(categoryEditForm)
+            });
+            const responseText = await response.text();
+            let result = {};
+
+            if (responseText) {
+                try {
+                    result = JSON.parse(responseText);
+                } catch {
+                    result = { message: responseText };
+                }
+            }
+
+            if (!response.ok) {
+                const validationErrors = result.errors && typeof result.errors === "object"
+                    ? Object.values(result.errors).flat().join(" ")
+                    : "";
+                throw new Error(result.message || result.title || validationErrors || "Không thể cập nhật danh mục.");
+            }
+
+            showCategoryEditFormMessage("Đã cập nhật danh mục thành công.", true);
+            await loadCategories();
+            window.setTimeout(() => closeCategoryPopup(categoryEditDrawer, categoryEditOverlay), 700);
+        } catch (error) {
+            showCategoryEditFormMessage(error.message || "Không thể cập nhật danh mục. Vui lòng thử lại.");
+        } finally {
+            categoryEditSubmitButton.disabled = false;
+            categoryEditSubmitButton.innerHTML = originalButtonMarkup;
+        }
+    });
+
+    function trapCategoryPopupFocus(drawer, event) {
+        if (event.key !== "Tab") {
+            return;
+        }
+
+        const focusableElements = [...drawer.querySelectorAll("button:not(:disabled), input:not(:disabled)")];
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        if (event.shiftKey && document.activeElement === firstElement) {
+            event.preventDefault();
+            lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+            event.preventDefault();
+            firstElement.focus();
+        }
+    }
+
+    categoryAddDrawer?.addEventListener("keydown", (event) => trapCategoryPopupFocus(categoryAddDrawer, event));
+    categoryEditDrawer?.addEventListener("keydown", (event) => trapCategoryPopupFocus(categoryEditDrawer, event));
+
+    function filterRows(input, selector = adminPage.hasAttribute("data-section-page")
+        ? "[data-admin-row]"
+        : "[data-order-rows] tr[data-order-id]") {
         const searchTerm = input.value.trim().toLocaleLowerCase("vi");
-        searchableRows.forEach((row) => {
+        document.querySelectorAll(selector).forEach((row) => {
             row.hidden = !row.textContent.toLocaleLowerCase("vi").includes(searchTerm);
         });
     }
 
     searchInput?.addEventListener("input", () => filterRows(searchInput));
-    categorySearchInput?.addEventListener("input", () => filterRows(categorySearchInput));
+    categorySearchInput?.addEventListener("input", () => {
+        filterRows(categorySearchInput, "[data-category-row]");
+        updateCategoriesSummary();
+    });
 
     if (adminPage.dataset.ordersEndpoint) {
         loadOrders();
+    }
+
+    if (categoriesPage) {
+        loadCategories();
+    }
+
+    async function loadCategories() {
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            showCategoriesError("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        try {
+            const response = await fetch(categoriesPage.dataset.categoriesEndpoint, {
+                method: "GET",
+                headers: { Authorization: `Bearer ${token}` },
+                cache: "no-store"
+            });
+            const responseText = await response.text();
+            let result;
+
+            try {
+                result = responseText ? JSON.parse(responseText) : [];
+            } catch {
+                throw new Error("Categories API trả về dữ liệu JSON không hợp lệ.");
+            }
+
+            if (!response.ok) {
+                throw new Error(result?.message || result?.title || "Không thể tải danh mục từ Categories API.");
+            }
+
+            if (!Array.isArray(result)) {
+                throw new Error("Categories API không trả về danh sách danh mục hợp lệ.");
+            }
+
+            renderCategories(result);
+        } catch (error) {
+            showCategoriesError(error.message || "Không thể tải danh mục. Vui lòng thử lại.");
+        }
+    }
+
+    function renderCategories(categories) {
+        const tbody = document.querySelector("[data-category-rows]");
+        if (!tbody) {
+            return;
+        }
+
+        tbody.replaceChildren();
+        categoriesById.clear();
+        categories.forEach((category) => {
+            categoriesById.set(String(category.categoryId ?? ""), category);
+        });
+
+        if (categories.length === 0) {
+            addCategoryMessageRow(tbody, "Chưa có danh mục nào.");
+        } else {
+            categories.forEach((category) => {
+                const row = document.createElement("tr");
+                row.dataset.categoryRow = "";
+
+                const idCell = document.createElement("td");
+                idCell.className = "admin-category-code";
+                idCell.textContent = String(category.categoryId ?? "—");
+                row.append(idCell);
+
+                const nameCell = document.createElement("td");
+                const name = document.createElement("strong");
+                name.className = "admin-category-name__text";
+                name.textContent = String(category.categoryName ?? "—");
+                nameCell.append(name);
+                row.append(nameCell);
+
+                const imageCell = document.createElement("td");
+                const imageUrl = getCategoryImageUrl(category.imageUrl);
+                if (imageUrl) {
+                    const image = document.createElement("img");
+                    image.className = "admin-category-image";
+                    image.alt = `Ảnh ${name.textContent}`;
+                    image.loading = "lazy";
+                    image.addEventListener("error", () => {
+                        const fallback = document.createElement("span");
+                        fallback.className = "admin-category-no-image";
+                        fallback.textContent = "Không tải được";
+                        image.replaceWith(fallback);
+                    }, { once: true });
+                    image.src = imageUrl;
+                    imageCell.append(image);
+                } else {
+                    const fallback = document.createElement("span");
+                    fallback.className = "admin-category-no-image";
+                    fallback.textContent = "Không có ảnh";
+                    imageCell.append(fallback);
+                }
+
+                row.append(imageCell);
+
+                const actionCell = document.createElement("td");
+                const editButton = document.createElement("button");
+                editButton.type = "button";
+                editButton.className = "admin-category-edit";
+                editButton.dataset.categoryEdit = String(category.categoryId ?? "");
+                editButton.setAttribute("aria-label", `Chỉnh sửa danh mục ${name.textContent}`);
+                editButton.title = `Chỉnh sửa ${name.textContent}`;
+                editButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
+                actionCell.append(editButton);
+
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "admin-category-delete";
+                deleteButton.dataset.categoryDelete = String(category.categoryId ?? "");
+                deleteButton.setAttribute("aria-label", `Xóa danh mục ${name.textContent}`);
+                deleteButton.title = `Xóa ${name.textContent}`;
+                deleteButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>';
+                actionCell.append(deleteButton);
+                row.append(actionCell);
+                tbody.append(row);
+            });
+        }
+
+        const imageCount = categories.filter((category) => getCategoryImageUrl(category.imageUrl)).length;
+        document.querySelectorAll("[data-categories-total]").forEach((element) => {
+            element.textContent = categories.length.toLocaleString("vi-VN");
+        });
+        document.querySelectorAll("[data-categories-with-image]").forEach((element) => {
+            element.textContent = imageCount.toLocaleString("vi-VN");
+        });
+        document.querySelectorAll("[data-categories-without-image]").forEach((element) => {
+            element.textContent = (categories.length - imageCount).toLocaleString("vi-VN");
+        });
+        updateCategoriesSummary();
+    }
+
+    function getCategoryImageUrl(value) {
+        if (typeof value !== "string" || !value.trim()) {
+            return null;
+        }
+
+        try {
+            const imageUrl = new URL(value, window.location.origin);
+            return ["http:", "https:"].includes(imageUrl.protocol) ? imageUrl.href : null;
+        } catch {
+            return null;
+        }
+    }
+
+    function updateCategoriesSummary() {
+        const rows = [...document.querySelectorAll("[data-category-row]")];
+        const visibleCount = rows.filter((row) => !row.hidden).length;
+        const summary = document.querySelector("[data-categories-summary]");
+        if (summary) {
+            summary.textContent = `Đang hiển thị ${visibleCount.toLocaleString("vi-VN")} trên tổng số ${rows.length.toLocaleString("vi-VN")} danh mục`;
+        }
+    }
+
+    function addCategoryMessageRow(tbody, message) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.className = "admin-table-message";
+        cell.colSpan = 4;
+        cell.textContent = message;
+        row.append(cell);
+        tbody.append(row);
+    }
+
+    function showCategoriesError(message) {
+        const tbody = document.querySelector("[data-category-rows]");
+        if (tbody) {
+            tbody.replaceChildren();
+            addCategoryMessageRow(tbody, message);
+        }
+        document.querySelectorAll("[data-categories-total], [data-categories-with-image], [data-categories-without-image]").forEach((element) => {
+            element.textContent = "—";
+        });
+        const summary = document.querySelector("[data-categories-summary]");
+        if (summary) {
+            summary.textContent = message;
+        }
     }
 
     async function loadOrders() {

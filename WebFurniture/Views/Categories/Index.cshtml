@@ -3,33 +3,14 @@
 	ViewData["Title"] = "Quản lý danh mục - FurniVibe";
 	ViewData["AdminActive"] = "Categories";
 }
-<main class="admin-content admin-categories-page">
+<main class="admin-content admin-categories-page" data-categories-endpoint="/Admin/CategoriesData">
 	<div class="admin-content__heading admin-categories-heading">
 		<div>
 			<span class="admin-page__eyebrow">QUẢN LÝ / DANH MỤC</span>
 			<h1>Danh mục sản phẩm</h1>
-			<p>Sắp xếp và quản lý các nhóm sản phẩm trong cửa hàng.</p>
 		</div>
-		<button class="admin-category-add" type="button"><span aria-hidden="true">＋</span> Thêm danh mục</button>
 	</div>
 
-	<section class="admin-category-stats" aria-label="Tổng quan danh mục">
-		<article class="admin-panel admin-category-stat">
-			<span class="admin-category-stat__icon admin-category-stat__icon--green" aria-hidden="true">▧</span>
-			<div><span>Tổng danh mục</span><strong>8</strong></div>
-			<small>Nhóm sản phẩm</small>
-		</article>
-		<article class="admin-panel admin-category-stat">
-			<span class="admin-category-stat__icon admin-category-stat__icon--gold" aria-hidden="true">◇</span>
-			<div><span>Sản phẩm</span><strong>142</strong></div>
-			<small>Đang được phân loại</small>
-		</article>
-		<article class="admin-panel admin-category-stat">
-			<span class="admin-category-stat__icon admin-category-stat__icon--blue" aria-hidden="true">✓</span>
-			<div><span>Đang hiển thị</span><strong>7</strong></div>
-			<small>Trên cửa hàng</small>
-		</article>
-	</section>
 
 	<section class="admin-panel admin-category-list" aria-labelledby="category-list-title">
 		<div class="admin-panel__heading admin-category-list__heading">
@@ -42,24 +23,74 @@
 					<span aria-hidden="true">⌕</span>
 					<input type="search" placeholder="Tìm danh mục..." aria-label="Tìm trong danh sách danh mục" data-category-search />
 				</label>
-				<button class="admin-category-filter-button" type="button"><span aria-hidden="true">☷</span> Bộ lọc</button>
+				<button class="admin-category-add" type="button" data-category-add aria-controls="category-drawer" aria-expanded="false"><span aria-hidden="true">＋</span> Thêm danh mục</button>
 			</div>
 		</div>
 		<div class="admin-table-wrap">
 			<table class="admin-table admin-category-table">
-				<thead><tr><th>TÊN DANH MỤC</th><th>MÃ DANH MỤC</th><th>SẢN PHẨM</th><th>TRẠNG THÁI</th><th>CẬP NHẬT</th><th><span class="admin-visually-hidden">Thao tác</span></th></tr></thead>
-				<tbody>
-					<tr data-admin-row><td><span class="admin-category-name"><i class="admin-category-swatch admin-category-swatch--green">S</i><span><strong>Sofa phòng khách</strong><small>Nội thất phòng khách</small></span></span></td><td><span class="admin-category-code">DM-001</span></td><td><strong>24</strong> sản phẩm</td><td><span class="admin-category-status is-visible"><i></i>Hiển thị</span></td><td>12/12/2024</td><td><button class="admin-category-more" type="button" aria-label="Thao tác Sofa phòng khách">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-category-name"><i class="admin-category-swatch admin-category-swatch--gold">G</i><span><strong>Giường ngủ</strong><small>Nội thất phòng ngủ</small></span></span></td><td><span class="admin-category-code">DM-002</span></td><td><strong>18</strong> sản phẩm</td><td><span class="admin-category-status is-visible"><i></i>Hiển thị</span></td><td>10/12/2024</td><td><button class="admin-category-more" type="button" aria-label="Thao tác Giường ngủ">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-category-name"><i class="admin-category-swatch admin-category-swatch--blue">B</i><span><strong>Bàn ăn</strong><small>Nội thất phòng ăn</small></span></span></td><td><span class="admin-category-code">DM-003</span></td><td><strong>16</strong> sản phẩm</td><td><span class="admin-category-status is-visible"><i></i>Hiển thị</span></td><td>08/12/2024</td><td><button class="admin-category-more" type="button" aria-label="Thao tác Bàn ăn">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-category-name"><i class="admin-category-swatch admin-category-swatch--rose">T</i><span><strong>Tủ quần áo</strong><small>Nội thất phòng ngủ</small></span></span></td><td><span class="admin-category-code">DM-004</span></td><td><strong>21</strong> sản phẩm</td><td><span class="admin-category-status is-visible"><i></i>Hiển thị</span></td><td>05/12/2024</td><td><button class="admin-category-more" type="button" aria-label="Thao tác Tủ quần áo">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-category-name"><i class="admin-category-swatch admin-category-swatch--sand">G</i><span><strong>Ghế thư giãn</strong><small>Nội thất phòng khách</small></span></span></td><td><span class="admin-category-code">DM-005</span></td><td><strong>32</strong> sản phẩm</td><td><span class="admin-category-status is-visible"><i></i>Hiển thị</span></td><td>02/12/2024</td><td><button class="admin-category-more" type="button" aria-label="Thao tác Ghế thư giãn">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-category-name"><i class="admin-category-swatch admin-category-swatch--gray">Đ</i><span><strong>Đèn trang trí</strong><small>Đồ trang trí</small></span></span></td><td><span class="admin-category-code">DM-006</span></td><td><strong>12</strong> sản phẩm</td><td><span class="admin-category-status is-hidden"><i></i>Ẩn</span></td><td>28/11/2024</td><td><button class="admin-category-more" type="button" aria-label="Thao tác Đèn trang trí">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-category-name"><i class="admin-category-swatch admin-category-swatch--green">K</i><span><strong>Kệ &amp; tủ trang trí</strong><small>Đồ trang trí</small></span></span></td><td><span class="admin-category-code">DM-007</span></td><td><strong>11</strong> sản phẩm</td><td><span class="admin-category-status is-visible"><i></i>Hiển thị</span></td><td>24/11/2024</td><td><button class="admin-category-more" type="button" aria-label="Thao tác Kệ và tủ trang trí">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-category-name"><i class="admin-category-swatch admin-category-swatch--gold">P</i><span><strong>Phụ kiện nội thất</strong><small>Đồ trang trí</small></span></span></td><td><span class="admin-category-code">DM-008</span></td><td><strong>8</strong> sản phẩm</td><td><span class="admin-category-status is-visible"><i></i>Hiển thị</span></td><td>20/11/2024</td><td><button class="admin-category-more" type="button" aria-label="Thao tác Phụ kiện nội thất">···</button></td></tr>
-				</tbody>
+			<thead><tr><th>MÃ DANH MỤC</th><th>TÊN DANH MỤC</th><th>HÌNH ẢNH</th><th><span class="admin-visually-hidden">Thao tác</span></th></tr></thead>
+				<tbody data-category-rows><tr><td class="admin-table-message" colspan="4">Đang tải danh mục...</td></tr></tbody>
 			</table>
 		</div>
-		<div class="admin-category-list__footer"><span>Đang hiển thị <strong>8</strong> trên tổng số <strong>8</strong> danh mục</span><div class="admin-category-pagination"><button type="button" disabled aria-label="Trang trước">‹</button><button class="is-current" type="button" aria-current="page">1</button><button type="button" disabled aria-label="Trang sau">›</button></div></div>
+		<div class="admin-category-list__footer"><span data-categories-summary>Đang tải danh mục...</span></div>
 	</section>
 </main>
+
+<div class="admin-category-drawer-overlay" data-category-drawer-overlay hidden></div>
+<aside class="admin-category-drawer" id="category-drawer" role="dialog" aria-modal="true" aria-labelledby="category-drawer-title" aria-hidden="true" hidden>
+	<header class="admin-category-drawer__header">
+		<div>
+			<h2 id="category-drawer-title">Thêm danh mục</h2>
+		</div>
+		<button class="admin-category-drawer__close" type="button" data-category-add-close aria-label="Đóng">×</button>
+	</header>
+	<form class="admin-category-form" data-category-form enctype="multipart/form-data">
+		<div class="admin-category-form__message" data-category-form-message role="alert" hidden></div>
+		<label class="admin-category-form__field" for="categoryName">
+			<span>Tên danh mục</span>
+			<input id="categoryName" name="CategoryName" type="text" autocomplete="off" required />
+		</label>
+		<label class="admin-category-form__field" for="categoryImage">
+			<span>Hình ảnh</span>
+			<input id="categoryImage" name="ImageUrl" type="file" accept="image/*" />
+		</label>
+		<div class="admin-category-form__actions">
+			<button class="admin-category-form__cancel" type="button" data-category-add-close>Hủy</button>
+			<button class="admin-category-add" type="submit" data-category-submit>Lưu</button>
+		</div>
+	</form>
+</aside>
+
+<div class="admin-category-drawer-overlay" data-category-edit-overlay hidden></div>
+<aside class="admin-category-drawer" id="category-edit-drawer" role="dialog" aria-modal="true" aria-labelledby="category-edit-drawer-title" aria-hidden="true" hidden>
+	<header class="admin-category-drawer__header">
+		<div>
+			<h2 id="category-edit-drawer-title">Chỉnh sửa danh mục</h2>
+		</div>
+		<button class="admin-category-drawer__close" type="button" data-category-edit-close aria-label="Đóng">×</button>
+	</header>
+	<form class="admin-category-form" data-category-edit-form enctype="multipart/form-data">
+		<div class="admin-category-form__message is-notice" data-category-detail-loading role="status" hidden>Đang tải thông tin danh mục...</div>
+		<div class="admin-category-form__message" data-category-edit-form-message role="alert" hidden></div>
+		<label class="admin-category-form__field" for="editCategoryName">
+			<span>Tên danh mục</span>
+			<input id="editCategoryName" name="CategoryName" type="text" autocomplete="off" required />
+		</label>
+		<label class="admin-category-form__field" for="editCategoryImage">
+			<span>Hình ảnh mới</span>
+			<input id="editCategoryImage" name="ImageUrl" type="file" accept="image/*" />
+		</label>
+		<div class="admin-category-current-image" data-category-current-image hidden>
+			<span>Ảnh hiện tại</span>
+			<img data-category-current-image-preview alt="" hidden />
+			<span data-category-current-image-empty hidden>Danh mục chưa có hình ảnh.</span>
+		</div>
+		<div class="admin-category-form__message is-notice" data-category-edit-notice role="status" hidden>
+			Chức năng lưu thay đổi chưa được kết nối.
+		</div>
+		<div class="admin-category-form__actions">
+			<button class="admin-category-form__cancel" type="button" data-category-edit-close>Hủy</button>
+			<button class="admin-category-add" type="submit" data-category-edit-submit>Cập nhật</button>
+		</div>
+	</form>
+</aside>
