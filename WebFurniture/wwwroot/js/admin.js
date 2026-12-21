@@ -86,6 +86,7 @@
             setSidebarOpen(false);
             closeCategoryPopup(categoryAddDrawer, categoryAddOverlay);
             closeCategoryPopup(categoryEditDrawer, categoryEditOverlay);
+            closeCategoryDeleteConfirmation();
         }
     });
 
@@ -122,6 +123,12 @@
     const categoryAddNameInput = categoryAddForm?.querySelector("input[name='CategoryName']");
     const categoryEditDrawer = document.querySelector("#category-edit-drawer");
     const categoryEditOverlay = document.querySelector("[data-category-edit-overlay]");
+    const categoryDeleteConfirmation = document.querySelector("#category-delete-confirmation");
+    const categoryDeleteOverlay = document.querySelector("[data-category-delete-overlay]");
+    const categoryDeletePrompt = document.querySelector("[data-category-delete-prompt]");
+    const categoryDeleteMessage = document.querySelector("[data-category-delete-message]");
+    const categoryDeleteYesButton = document.querySelector("[data-category-delete-yes]");
+    const categoryDeleteNoButton = document.querySelector("[data-category-delete-no]");
     const categoryEditForm = document.querySelector("[data-category-edit-form]");
     const categoryEditFormMessage = document.querySelector("[data-category-edit-form-message]");
     const categoryEditNameInput = categoryEditForm?.querySelector("input[name='CategoryName']");
@@ -135,10 +142,14 @@
     const categoriesById = new Map();
     const categoryPopupStates = new Map();
     let editingCategory = null;
+    let deletingCategory = null;
 
     categoryAddButton?.addEventListener("click", openAddCategoryDrawer);
     categoryAddOverlay?.addEventListener("click", () => closeCategoryPopup(categoryAddDrawer, categoryAddOverlay));
     categoryEditOverlay?.addEventListener("click", () => closeCategoryPopup(categoryEditDrawer, categoryEditOverlay));
+    categoryDeleteOverlay?.addEventListener("click", closeCategoryDeleteConfirmation);
+    categoryDeleteNoButton?.addEventListener("click", closeCategoryDeleteConfirmation);
+    categoryDeleteYesButton?.addEventListener("click", deleteSelectedCategory);
     document.querySelectorAll("[data-category-add-close]").forEach((button) => {
         button.addEventListener("click", () => closeCategoryPopup(categoryAddDrawer, categoryAddOverlay));
     });
@@ -147,15 +158,116 @@
     });
     document.querySelector("[data-category-rows]")?.addEventListener("click", (event) => {
         const editButton = event.target.closest("[data-category-edit]");
-        if (!editButton) {
+        const deleteButton = event.target.closest("[data-category-delete]");
+        if (editButton) {
+            const category = categoriesById.get(editButton.dataset.categoryEdit);
+            if (category) {
+                loadCategoryForEdit(category.categoryId, editButton);
+            }
             return;
         }
 
-        const category = categoriesById.get(editButton.dataset.categoryEdit);
+        if (!deleteButton) {
+            return;
+        }
+
+        const category = categoriesById.get(deleteButton.dataset.categoryDelete);
         if (category) {
-            loadCategoryForEdit(category.categoryId, editButton);
+            openCategoryDeleteConfirmation(category, deleteButton);
         }
     });
+
+    function openCategoryDeleteConfirmation(category, trigger) {
+        deletingCategory = { category, trigger };
+        categoryDeletePrompt.textContent = `Bạn có chắc muốn xóa danh mục "${category.categoryName ?? ""}" không?`;
+        categoryDeleteMessage.hidden = true;
+        categoryDeleteYesButton.disabled = false;
+        categoryDeleteYesButton.textContent = "Đồng ý";
+        categoryDeleteConfirmation.hidden = false;
+        categoryDeleteOverlay.hidden = false;
+        document.body.classList.add("admin-category-drawer-open");
+        window.requestAnimationFrame(() => {
+            categoryDeleteConfirmation.classList.add("is-open");
+            categoryDeleteOverlay.classList.add("is-open");
+            categoryDeleteConfirmation.setAttribute("aria-hidden", "false");
+            categoryDeleteYesButton.focus();
+        });
+    }
+
+    function closeCategoryDeleteConfirmation() {
+        if (!categoryDeleteConfirmation || categoryDeleteConfirmation.hidden) {
+            return;
+        }
+
+        categoryDeleteConfirmation.classList.remove("is-open");
+        categoryDeleteOverlay.classList.remove("is-open");
+        categoryDeleteConfirmation.setAttribute("aria-hidden", "true");
+        window.setTimeout(() => {
+            if (categoryDeleteConfirmation.classList.contains("is-open")) {
+                return;
+            }
+
+            categoryDeleteConfirmation.hidden = true;
+            categoryDeleteOverlay.hidden = true;
+            if (categoryAddDrawer.hidden && categoryEditDrawer.hidden) {
+                document.body.classList.remove("admin-category-drawer-open");
+            }
+            deletingCategory?.trigger?.focus();
+            deletingCategory = null;
+        }, 250);
+    }
+
+    async function deleteSelectedCategory() {
+        if (!deletingCategory || categoryDeleteYesButton.disabled) {
+            return;
+        }
+
+        const categoryId = deletingCategory.category.categoryId;
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            showCategoryDeleteMessage("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        categoryDeleteYesButton.disabled = true;
+        categoryDeleteYesButton.textContent = "Đang xóa...";
+        categoryDeleteMessage.hidden = true;
+        try {
+            const response = await fetch(`${categoriesPage.dataset.categoriesEndpoint}/${encodeURIComponent(categoryId)}`, {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            const responseText = await response.text();
+            let result = {};
+
+            if (responseText) {
+                try {
+                    result = JSON.parse(responseText);
+                } catch {
+                    result = { message: responseText };
+                }
+            }
+
+            if (!response.ok) {
+                throw new Error(result.message || result.title || "Không thể xóa danh mục.");
+            }
+
+            showCategoryDeleteMessage(result.message || "Xóa danh mục thành công", true);
+            await loadCategories();
+            window.setTimeout(closeCategoryDeleteConfirmation, 900);
+        } catch (error) {
+            showCategoryDeleteMessage(error.message || "Không thể xóa danh mục. Vui lòng thử lại.");
+            categoryDeleteYesButton.disabled = false;
+            categoryDeleteYesButton.textContent = "Đồng ý";
+        }
+    }
+
+    function showCategoryDeleteMessage(text, isSuccess = false) {
+        categoryDeleteMessage.textContent = text;
+        categoryDeleteMessage.classList.toggle("is-success", isSuccess);
+        categoryDeleteMessage.classList.toggle("is-error", !isSuccess);
+        categoryDeleteMessage.hidden = false;
+    }
 
     async function loadCategoryForEdit(categoryId, trigger) {
         categoryEditForm.reset();

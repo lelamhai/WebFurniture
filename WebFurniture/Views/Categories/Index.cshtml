@@ -61,6 +61,17 @@
 	</form>
 </aside>
 
+<div class="admin-category-drawer-overlay" data-category-delete-overlay hidden></div>
+<section class="admin-category-confirmation" id="category-delete-confirmation" role="alertdialog" aria-modal="true" aria-labelledby="category-delete-title" aria-describedby="category-delete-prompt" aria-hidden="true" hidden>
+	<h2 id="category-delete-title">Xóa danh mục</h2>
+	<p id="category-delete-prompt" data-category-delete-prompt>Bạn có chắc muốn xóa danh mục này không?</p>
+	<div class="admin-category-form__message" data-category-delete-message role="status" hidden></div>
+	<div class="admin-category-confirmation__actions">
+		<button class="admin-category-form__cancel" type="button" data-category-delete-no>Hủy</button>
+		<button class="admin-category-confirmation__yes" type="button" data-category-delete-yes>Đồng ý</button>
+	</div>
+</section>
+
 <div class="admin-category-drawer-overlay" data-category-edit-overlay hidden></div>
 <aside class="admin-category-drawer" id="category-edit-drawer" role="dialog" aria-modal="true" aria-labelledby="category-edit-drawer-title" aria-hidden="true" hidden>
 	<header class="admin-category-drawer__header">
@@ -86,7 +97,7 @@
 			<span data-category-current-image-empty hidden>Danh mục chưa có hình ảnh.</span>
 		</div>
 		<div class="admin-category-form__message is-notice" data-category-edit-notice role="status" hidden>
-			Chức năng lưu thay đổi chưa được kết nối.
+			Sửa thông tin xong nhấn Cập nhật để lưu thay đổi.
 		</div>
 		<div class="admin-category-form__actions">
 			<button class="admin-category-form__cancel" type="button" data-category-edit-close>Hủy</button>
