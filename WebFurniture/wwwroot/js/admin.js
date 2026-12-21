@@ -4,11 +4,12 @@
         return;
     }
 
-    if (!window.webFurnitureAuth?.hasRole(1)) {
+    if (!window.webFurnitureAuth?.hasRole([1, 2, 3])) {
         window.location.replace("/Account/Login?accessDenied=1");
         return;
     }
 
+    renderCurrentUser();
     adminPage.hidden = false;
 
     const sidebar = document.querySelector("#admin-sidebar");
@@ -20,6 +21,52 @@
         adminPage.classList.toggle("is-sidebar-open", isOpen);
         sidebarOverlay?.classList.toggle("is-visible", isOpen);
         menuToggle?.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function renderCurrentUser() {
+        let user = {};
+        try {
+            user = JSON.parse(sessionStorage.getItem("webFurnitureUser") || "{}");
+        } catch {
+            user = {};
+        }
+
+        const fullName = user.fullName?.trim() || user.email || "Quản trị viên";
+        const email = user.email || "Quản trị viên";
+        const initial = Array.from(fullName)[0]?.toLocaleUpperCase("vi") || "A";
+
+        document.querySelectorAll("[data-user-name]").forEach((element) => {
+            element.textContent = fullName;
+        });
+        document.querySelectorAll("[data-user-email]").forEach((element) => {
+            element.textContent = email;
+        });
+        document.querySelectorAll("[data-user-avatar]").forEach((element) => {
+            element.textContent = initial;
+            if (!user.avatar) {
+                return;
+            }
+
+            try {
+                const avatarUrl = new URL(user.avatar, window.location.origin);
+                if (!["http:", "https:"].includes(avatarUrl.protocol)) {
+                    return;
+                }
+
+                const image = document.createElement("img");
+                image.className = "admin-avatar__image";
+                image.alt = "";
+                image.src = avatarUrl.href;
+                image.addEventListener("error", () => image.remove(), { once: true });
+                element.append(image);
+            } catch {
+                return;
+            }
+        });
+
+        document.querySelectorAll(".admin-profile").forEach((element) => {
+            element.setAttribute("aria-label", `Tài khoản ${fullName}`);
+        });
     }
 
     menuToggle?.addEventListener("click", () => {

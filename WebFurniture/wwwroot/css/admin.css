@@ -173,8 +173,11 @@
 
 .admin-sidebar-user small,
 .admin-profile small {
+  overflow: hidden;
   color: var(--admin-muted);
   font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .admin-sidebar-user__more {
@@ -184,10 +187,12 @@
 }
 
 .admin-avatar {
+  position: relative;
   display: inline-grid;
   width: 29px;
   height: 29px;
   flex: 0 0 auto;
+  overflow: hidden;
   place-items: center;
   border: 2px solid #fff;
   border-radius: 50%;
@@ -196,6 +201,15 @@
   font-size: 11px;
   font-weight: 700;
   box-shadow: 0 0 0 1px #e8e5df;
+}
+
+.admin-avatar__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .admin-avatar--sidebar {

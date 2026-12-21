@@ -67,9 +67,10 @@
 
                 if (formType === "login") {
                     const roleId = Number(result.user?.roleId);
-                    if (roleId !== 1) {
+                    if (![1, 2, 3].includes(roleId)) {
                         localStorage.removeItem("authToken");
                         sessionStorage.removeItem("webFurnitureRoleId");
+                        sessionStorage.removeItem("webFurnitureUser");
                         showMessage(message, "Tài khoản của bạn không có quyền truy cập hệ thống quản trị.", false);
                         return;
                     }
@@ -81,6 +82,13 @@
 
                     localStorage.setItem("authToken", token);
                     sessionStorage.setItem("webFurnitureRoleId", String(roleId));
+                    sessionStorage.setItem("webFurnitureUser", JSON.stringify({
+                        userId: result.user.userId,
+                        fullName: result.user.fullName,
+                        email: result.user.email,
+                        roleId,
+                        avatar: result.user.avatar
+                    }));
                     window.location.assign("/Admin");
                     return;
                 }

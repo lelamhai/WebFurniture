@@ -24,6 +24,8 @@
 
             if (claims.exp && Date.now() >= claims.exp * 1000) {
                 localStorage.removeItem("authToken");
+                sessionStorage.removeItem("webFurnitureRoleId");
+                sessionStorage.removeItem("webFurnitureUser");
                 return null;
             }
 
@@ -34,9 +36,10 @@
     }
 
     function hasRole(expectedRole) {
+        const expectedRoles = (Array.isArray(expectedRole) ? expectedRole : [expectedRole]).map(String);
         const storedRoleId = sessionStorage.getItem("webFurnitureRoleId");
         if (storedRoleId !== null) {
-            return storedRoleId === String(expectedRole);
+            return expectedRoles.includes(storedRoleId);
         }
 
         const claims = getClaims();
@@ -50,12 +53,12 @@
         }
 
         const roles = Array.isArray(claims[claimName]) ? claims[claimName] : [claims[claimName]];
-        return roles.some((role) => String(role) === String(expectedRole));
+        return roles.some((role) => expectedRoles.includes(String(role)));
     }
 
     window.webFurnitureAuth = { hasRole };
 
     document.querySelectorAll("[data-admin-link]").forEach((link) => {
-        link.hidden = !hasRole(1);
+        link.hidden = !hasRole([1, 2, 3]);
     });
 })();
