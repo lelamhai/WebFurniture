@@ -9,7 +9,7 @@
 			<span class="admin-page__eyebrow">QUẢN LÝ / SẢN PHẨM</span>
 			<h1>Sản phẩm</h1>
 		</div>
-		<button class="admin-module-primary" type="button"><span aria-hidden="true">＋</span> Thêm sản phẩm</button>
+		<button class="admin-module-primary" type="button" data-product-add aria-controls="product-create-drawer" aria-expanded="false"><span aria-hidden="true">＋</span> Thêm sản phẩm</button>
 	</div>
 
 	<section class="admin-panel admin-module-list" aria-labelledby="products-title">
@@ -32,3 +32,79 @@
 		<div class="admin-category-list__footer admin-products-footer"><span data-products-summary>Đang tải sản phẩm...</span><div class="admin-category-pagination" data-products-pagination><button type="button" data-products-page="previous" disabled aria-label="Trang trước">‹</button><span data-products-page-label>Trang 1 / 1</span><button type="button" data-products-page="next" disabled aria-label="Trang sau">›</button></div></div>
 	</section>
 </main>
+
+<div class="admin-category-drawer-overlay" data-product-drawer-overlay hidden></div>
+<aside class="admin-category-drawer admin-product-drawer" id="product-create-drawer" role="dialog" aria-modal="true" aria-labelledby="product-create-title" aria-hidden="true" hidden>
+	<header class="admin-category-drawer__header">
+		<div>
+			<span class="admin-page__eyebrow">QUẢN LÝ / SẢN PHẨM</span>
+			<h2 id="product-create-title">Thêm sản phẩm mới</h2>
+		</div>
+		<button class="admin-category-drawer__close" type="button" data-product-create-close aria-label="Đóng">×</button>
+	</header>
+	<form class="admin-category-form admin-product-form" data-product-form enctype="multipart/form-data">
+		<div class="admin-category-form__message" data-product-form-message role="alert" hidden></div>
+		<label class="admin-category-form__field admin-product-form__field--wide" for="productCategoryId">
+			<span>Danh mục</span>
+			<select id="productCategoryId" name="CategoryId" data-product-category required disabled>
+				<option value="">Đang tải danh mục...</option>
+			</select>
+		</label>
+		<label class="admin-category-form__field admin-product-form__field--wide" for="productName">
+			<span>Tên sản phẩm</span>
+			<input id="productName" name="ProductName" type="text" autocomplete="off" required />
+		</label>
+		<label class="admin-category-form__field admin-product-form__field--wide" for="productDescription">
+			<span>Mô tả</span>
+			<textarea id="productDescription" name="Description" rows="3"></textarea>
+		</label>
+		<label class="admin-category-form__field admin-product-form__field--wide" for="productImage">
+			<span>Hình ảnh</span>
+			<input id="productImage" name="ImageUrl" type="file" accept="image/*" />
+		</label>
+		<label class="admin-category-form__field" for="productPrice">
+			<span>Giá gốc</span>
+			<input id="productPrice" name="Price" type="number" min="0" step="0.01" required />
+		</label>
+		<label class="admin-category-form__field" for="productDiscountPrice">
+			<span>Giá khuyến mãi</span>
+			<input id="productDiscountPrice" name="DiscountPrice" type="number" min="0" step="0.01" />
+		</label>
+		<label class="admin-category-form__field" for="productStockQuantity">
+			<span>Số lượng tồn kho</span>
+			<input id="productStockQuantity" name="StockQuantity" type="number" min="0" step="1" required />
+		</label>
+		<label class="admin-category-form__field" for="productColor">
+			<span>Màu sắc</span>
+			<input id="productColor" name="Color" type="text" />
+		</label>
+		<label class="admin-category-form__field" for="productUpholsteryMaterial">
+			<span>Chất liệu bọc</span>
+			<input id="productUpholsteryMaterial" name="UpholsteryMaterial" type="text" />
+		</label>
+		<label class="admin-category-form__field" for="productBaseMaterial">
+			<span>Chất liệu khung</span>
+			<input id="productBaseMaterial" name="BaseMaterial" type="text" />
+		</label>
+		<label class="admin-category-form__field" for="productLengthCm">
+			<span>Chiều dài (cm)</span>
+			<input id="productLengthCm" name="LengthCm" type="number" min="0" step="0.1" />
+		</label>
+		<label class="admin-category-form__field" for="productWidthCm">
+			<span>Chiều rộng (cm)</span>
+			<input id="productWidthCm" name="WidthCm" type="number" min="0" step="0.1" />
+		</label>
+		<label class="admin-category-form__field" for="productHeightCm">
+			<span>Chiều cao (cm)</span>
+			<input id="productHeightCm" name="HeightCm" type="number" min="0" step="0.1" />
+		</label>
+		<label class="admin-category-form__field" for="productWeightKg">
+			<span>Trọng lượng (kg)</span>
+			<input id="productWeightKg" name="WeightKg" type="number" min="0" step="0.1" />
+		</label>
+		<div class="admin-category-form__actions admin-product-form__actions">
+			<button class="admin-category-form__cancel" type="button" data-product-create-close>Hủy</button>
+			<button class="admin-category-add" type="submit" data-product-submit>Lưu</button>
+		</div>
+	</form>
+</aside>
