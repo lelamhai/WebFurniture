@@ -143,6 +143,8 @@
     const categoryPopupStates = new Map();
     let editingCategory = null;
     let deletingCategory = null;
+    let categorySearchTimer = null;
+    let categoryRequestId = 0;
 
     categoryAddButton?.addEventListener("click", openAddCategoryDrawer);
     categoryAddOverlay?.addEventListener("click", () => closeCategoryPopup(categoryAddDrawer, categoryAddOverlay));
@@ -577,12 +579,69 @@
 
     searchInput?.addEventListener("input", () => filterRows(searchInput));
     categorySearchInput?.addEventListener("input", () => {
-        filterRows(categorySearchInput, "[data-category-row]");
-        updateCategoriesSummary();
+        window.clearTimeout(categorySearchTimer);
+        ++categoryRequestId;
+        const keyword = categorySearchInput.value.trim();
+        if (!keyword) {
+            loadCategories();
+            return;
+        }
+
+        categorySearchTimer = window.setTimeout(() => searchCategories(keyword), 300);
     });
 
     if (adminPage.dataset.ordersEndpoint) {
         loadOrders();
+    }
+
+    async function searchCategories(keyword) {
+        const requestId = ++categoryRequestId;
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            showCategoriesError("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        const tbody = document.querySelector("[data-category-rows]");
+        if (tbody) {
+            tbody.replaceChildren();
+            addCategoryMessageRow(tbody, "Đang tìm danh mục...");
+        }
+
+        try {
+            const searchUrl = `${categoriesPage.dataset.categoriesEndpoint}/Search?keyword=${encodeURIComponent(keyword)}`;
+            const response = await fetch(searchUrl, {
+                method: "GET",
+                headers: { Authorization: `Bearer ${token}` },
+                cache: "no-store"
+            });
+            const responseText = await response.text();
+            let result;
+
+            try {
+                result = responseText ? JSON.parse(responseText) : [];
+            } catch {
+                throw new Error("Categories API trả về dữ liệu JSON không hợp lệ.");
+            }
+
+            if (requestId !== categoryRequestId) {
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(result?.message || result?.title || "Không thể tìm danh mục.");
+            }
+
+            if (!Array.isArray(result)) {
+                throw new Error("Categories API không trả về danh sách danh mục hợp lệ.");
+            }
+
+            renderCategories(result);
+        } catch (error) {
+            if (requestId === categoryRequestId) {
+                showCategoriesError(error.message || "Không thể tìm danh mục. Vui lòng thử lại.");
+            }
+        }
     }
 
     if (categoriesPage) {
@@ -590,6 +649,7 @@
     }
 
     async function loadCategories() {
+        const requestId = ++categoryRequestId;
         const token = localStorage.getItem("authToken");
         if (!token) {
             showCategoriesError("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
@@ -611,6 +671,10 @@
                 throw new Error("Categories API trả về dữ liệu JSON không hợp lệ.");
             }
 
+            if (requestId !== categoryRequestId) {
+                return;
+            }
+
             if (!response.ok) {
                 throw new Error(result?.message || result?.title || "Không thể tải danh mục từ Categories API.");
             }
@@ -621,7 +685,9 @@
 
             renderCategories(result);
         } catch (error) {
-            showCategoriesError(error.message || "Không thể tải danh mục. Vui lòng thử lại.");
+            if (requestId === categoryRequestId) {
+                showCategoriesError(error.message || "Không thể tải danh mục. Vui lòng thử lại.");
+            }
         }
     }
 

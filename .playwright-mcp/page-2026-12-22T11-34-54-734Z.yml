@@ -1,0 +1,86 @@
+- generic [ref=e2]:
+  - complementary "Thanh điều hướng quản trị" [ref=e3]:
+    - link "FurniVibe - Trang chủ" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img [ref=e5]
+      - generic [ref=e6]:
+        - strong [ref=e7]: FurniVibe
+        - generic [ref=e8]: Admin Panel
+    - navigation "Menu quản trị" [ref=e9]:
+      - link "Dashboard" [ref=e10] [cursor=pointer]:
+        - /url: /Admin/Dashboard
+        - generic [ref=e11]: ▦
+        - text: Dashboard
+      - link "Đơn hàng" [ref=e12] [cursor=pointer]:
+        - /url: /Admin/Orders
+        - generic [ref=e13]: ▤
+        - text: Đơn hàng
+      - link "Sản phẩm" [ref=e14] [cursor=pointer]:
+        - /url: /Admin/Products
+        - generic [ref=e15]: ◇
+        - text: Sản phẩm
+      - link "Khách hàng" [ref=e16] [cursor=pointer]:
+        - /url: /Admin/Customers
+        - generic [ref=e17]: ♙
+        - text: Khách hàng
+      - link "Danh mục" [ref=e18] [cursor=pointer]:
+        - /url: /Admin/Categories
+        - generic [ref=e19]: ▧
+        - text: Danh mục
+      - link "Thống kê" [ref=e20] [cursor=pointer]:
+        - /url: /Admin/Statistics
+        - generic [ref=e21]: ▥
+        - text: Thống kê
+      - link "Khuyến mãi" [ref=e22] [cursor=pointer]:
+        - /url: /Admin/Promotions
+        - generic [ref=e23]: ◇
+        - text: Khuyến mãi
+      - link "Cài đặt" [ref=e24] [cursor=pointer]:
+        - /url: /Admin/Settings
+        - generic [ref=e25]: ⚙
+        - text: Cài đặt
+    - generic [ref=e26]:
+      - generic [ref=e27]: ĐANG ĐĂNG NHẬP
+      - generic [ref=e28]:
+        - generic [ref=e29]: J
+        - generic [ref=e30]:
+          - strong [ref=e31]: John Customer
+          - generic [ref=e32]: admin@gmail.com
+        - generic [ref=e33]: ···
+      - link "← Về cửa hàng" [ref=e34] [cursor=pointer]:
+        - /url: /
+  - generic [ref=e35]:
+    - banner [ref=e36]:
+      - button "Tài khoản John Customer" [ref=e37] [cursor=pointer]:
+        - generic [ref=e38]: J
+        - generic [ref=e39]:
+          - strong [ref=e40]: John Customer
+          - generic [ref=e41]: admin@gmail.com
+    - main [ref=e42]:
+      - generic [ref=e44]:
+        - generic [ref=e45]: QUẢN LÝ / DANH MỤC
+        - heading "Danh mục sản phẩm" [level=1] [ref=e46]
+      - region "Tất cả danh mục" [ref=e47]:
+        - generic [ref=e48]:
+          - generic [ref=e49]:
+            - heading "Tất cả danh mục" [level=2] [ref=e50]
+            - paragraph [ref=e51]: Danh sách nhóm sản phẩm của FurniVibe
+          - generic [ref=e52]:
+            - generic [ref=e53]:
+              - generic [ref=e54]: ⌕
+              - searchbox "Tìm trong danh sách danh mục" [ref=e55]
+            - button "Thêm danh mục" [ref=e56] [cursor=pointer]:
+              - generic [ref=e57]: ＋
+              - text: Thêm danh mục
+        - table [ref=e59]:
+          - rowgroup [ref=e60]:
+            - row "MÃ DANH MỤC TÊN DANH MỤC HÌNH ẢNH Thao tác" [ref=e61]:
+              - columnheader "MÃ DANH MỤC" [ref=e62]
+              - columnheader "TÊN DANH MỤC" [ref=e63]
+              - columnheader "HÌNH ẢNH" [ref=e64]
+              - columnheader "Thao tác" [ref=e65]:
+                - generic [ref=e66]: Thao tác
+          - rowgroup [ref=e67]:
+            - row "Đang tải danh mục..." [ref=e68]:
+              - cell "Đang tải danh mục..." [ref=e69]
+        - generic [ref=e71]: Đang tải danh mục...
