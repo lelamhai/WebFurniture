@@ -875,6 +875,19 @@
   font-size: 13px;
 }
 
+.admin-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-product-original-price {
+  color: #99a19e;
+  font-size: 8px;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
 .admin-product-thumb--sofa {
   background: linear-gradient(145deg, #d7d0bc, #eee9de 48%, #b4a890);
   color: #61745f;
@@ -2201,20 +2214,200 @@ body.admin-category-drawer-open {
 }
 
 .admin-module-table {
-  min-width: 760px;
+  width: 100%;
+  min-width: 1000px;
+  table-layout: fixed;
 }
 
 .admin-module-table th {
-  padding: 10px 11px;
+  padding: 12px 14px;
+  font-size: 10px;
 }
 
 .admin-module-table td {
-  padding: 9px 11px;
-  font-size: 9px;
+  padding: 13px 14px;
+  font-size: 12px;
 }
 
 .admin-module-table .admin-product-cell {
-  min-width: 180px;
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-products-table th:nth-child(1) { width: 14%; }
+.admin-products-table th:nth-child(2) { width: 10%; }
+.admin-products-table th:nth-child(3) { width: 39%; }
+.admin-products-table th:nth-child(4) { width: 16%; }
+.admin-products-table th:nth-child(5) { width: 10%; }
+.admin-products-table th:nth-child(6) { width: 11%; }
+
+.admin-products-table tbody tr {
+  transition: background-color .15s ease;
+}
+
+.admin-products-table tbody tr:hover {
+  background: #f8faf8;
+}
+
+.admin-products-table td:first-child {
+  white-space: normal;
+}
+
+.admin-products-table .admin-product-cell {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.admin-products-table .admin-product-cell > span:last-child {
+  min-width: 0;
+  gap: 4px;
+}
+
+.admin-products-table .admin-product-cell strong {
+  color: #263a30;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.admin-products-table .admin-product-cell small {
+  overflow: hidden;
+  color: #77837d;
+  font-size: 10px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-products-table .admin-product-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 7px;
+  background: #f0eee7;
+}
+
+.admin-product-id strong,
+.admin-product-id small {
+  display: block;
+}
+
+.admin-product-id strong {
+  color: #33423a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-product-id small {
+  margin-top: 4px;
+  color: #89938e;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.admin-product-category {
+  color: #47574e;
+  font-size: 12px !important;
+  font-weight: 600;
+}
+
+.admin-product-price {
+  display: grid;
+  gap: 4px;
+}
+
+.admin-product-current-price {
+  color: #294c3c;
+  font-size: 14px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.admin-product-price-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.admin-product-original-price {
+  color: #909a95;
+  font-size: 10px;
+  font-weight: 400;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.admin-product-discount {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #fff1e9;
+  color: #b65b36;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-product-stock strong {
+  color: #34413a;
+  font-size: 14px;
+}
+
+.admin-product-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.admin-product-action {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #e5eae6;
+  border-radius: 7px;
+  background: #fff;
+  color: #597362;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.admin-product-action svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.admin-product-action--edit:hover {
+  border-color: #b8cdbd;
+  background: #edf5ee;
+  color: #315b3b;
+}
+
+.admin-product-action--delete {
+  color: #a56a61;
+}
+
+.admin-product-action--delete:hover {
+  border-color: #e7c2bd;
+  background: #fbefed;
+  color: #a53d33;
+}
+
+.admin-products-footer {
+  min-height: 54px;
+  padding-inline: 18px;
+  font-size: 11px;
+}
+
+.admin-category-list__footer [data-products-page-label] {
+  min-width: 82px;
+  color: #47574e;
+  font-size: 11px;
+  text-align: center;
 }
 
 .admin-module-emphasis {

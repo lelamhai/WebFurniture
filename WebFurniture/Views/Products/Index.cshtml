@@ -3,38 +3,32 @@
 	ViewData["Title"] = "Quản lý sản phẩm - FurniVibe";
 	ViewData["AdminActive"] = "Products";
 }
-<main class="admin-content admin-module-page">
+<main class="admin-content admin-module-page" data-products-endpoint="/Admin/ProductsData">
 	<div class="admin-content__heading admin-module-heading">
 		<div>
 			<span class="admin-page__eyebrow">QUẢN LÝ / SẢN PHẨM</span>
 			<h1>Sản phẩm</h1>
-			<p>Quản lý kho hàng, giá bán và trạng thái sản phẩm.</p>
 		</div>
 		<button class="admin-module-primary" type="button"><span aria-hidden="true">＋</span> Thêm sản phẩm</button>
 	</div>
 
-	<section class="admin-category-stats admin-module-stats" aria-label="Tổng quan sản phẩm">
-		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--green" aria-hidden="true">◇</span><div><span>Tổng sản phẩm</span><strong>142</strong></div><small>Trong danh mục</small></article>
-		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--blue" aria-hidden="true">✓</span><div><span>Đang bán</span><strong>128</strong></div><small>Đang hiển thị</small></article>
-		<article class="admin-panel admin-category-stat"><span class="admin-category-stat__icon admin-category-stat__icon--gold" aria-hidden="true">!</span><div><span>Sắp hết hàng</span><strong>9</strong></div><small>Cần nhập thêm</small></article>
-	</section>
-
 	<section class="admin-panel admin-module-list" aria-labelledby="products-title">
 		<div class="admin-panel__heading admin-module-list__heading">
 			<div><h2 id="products-title">Danh sách sản phẩm</h2><p>Thông tin sản phẩm trong cửa hàng</p></div>
-			<button class="admin-module-secondary" type="button"><span aria-hidden="true">☷</span> Bộ lọc</button>
+			<div class="admin-category-list__tools admin-products-tools">
+				<label class="admin-category-filter">
+					<span aria-hidden="true">⌕</span>
+					<input type="search" placeholder="Tìm sản phẩm..." aria-label="Tìm sản phẩm trong trang hiện tại" data-products-search />
+				</label>
+				<button class="admin-module-secondary" type="button"><span aria-hidden="true">☷</span> Bộ lọc</button>
+			</div>
 		</div>
 		<div class="admin-table-wrap">
-			<table class="admin-table admin-module-table">
-				<thead><tr><th>SẢN PHẨM</th><th>MÃ SKU</th><th>DANH MỤC</th><th>GIÁ BÁN</th><th>TỒN KHO</th><th>TRẠNG THÁI</th><th><span class="admin-visually-hidden">Thao tác</span></th></tr></thead>
-				<tbody>
-					<tr data-admin-row><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--sofa">▱</span><span><strong>Sofa Elara 3 chỗ</strong><small>Vải linen · Màu kem</small></span></span></td><td>SF-EL-001</td><td>Sofa phòng khách</td><td class="admin-module-emphasis">18.900.000 ₫</td><td><strong>14</strong></td><td><span class="admin-category-status is-visible"><i></i>Đang bán</span></td><td><button class="admin-category-more" type="button" aria-label="Thao tác Sofa Elara">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--table">▤</span><span><strong>Bàn ăn Noma</strong><small>Gỗ sồi · 6 ghế</small></span></span></td><td>BA-NO-014</td><td>Bàn ăn</td><td class="admin-module-emphasis">12.500.000 ₫</td><td><strong>8</strong></td><td><span class="admin-category-status is-visible"><i></i>Đang bán</span></td><td><button class="admin-category-more" type="button" aria-label="Thao tác Bàn ăn Noma">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-product-cell"><span class="admin-product-thumb admin-product-thumb--lamp">♧</span><span><strong>Đèn sàn Lumi</strong><small>Kim loại · Ánh sáng vàng</small></span></span></td><td>DN-LU-009</td><td>Đèn trang trí</td><td class="admin-module-emphasis">2.450.000 ₫</td><td><strong class="admin-module-warning">3</strong></td><td><span class="admin-category-status is-visible"><i></i>Đang bán</span></td><td><button class="admin-category-more" type="button" aria-label="Thao tác Đèn sàn Lumi">···</button></td></tr>
-					<tr data-admin-row><td><span class="admin-product-cell"><span class="admin-product-thumb">▥</span><span><strong>Giường ngủ Arlo</strong><small>Gỗ cao su · 1m8</small></span></span></td><td>GN-AR-022</td><td>Giường ngủ</td><td class="admin-module-emphasis">15.200.000 ₫</td><td><strong>0</strong></td><td><span class="admin-category-status is-hidden"><i></i>Hết hàng</span></td><td><button class="admin-category-more" type="button" aria-label="Thao tác Giường ngủ Arlo">···</button></td></tr>
-				</tbody>
+			<table class="admin-table admin-module-table admin-products-table">
+				<thead><tr><th>DANH MỤC</th><th>MÃ SP</th><th>SẢN PHẨM</th><th>GIÁ BÁN</th><th>TỒN KHO</th><th>THAO TÁC</th></tr></thead>
+				<tbody data-product-rows><tr><td class="admin-table-message" colspan="6">Đang tải sản phẩm...</td></tr></tbody>
 			</table>
 		</div>
-		<div class="admin-category-list__footer"><span>Đang hiển thị <strong>4</strong> trên tổng số <strong>142</strong> sản phẩm</span><div class="admin-category-pagination"><button type="button" disabled aria-label="Trang trước">‹</button><button class="is-current" type="button" aria-current="page">1</button><button type="button" aria-label="Trang sau">›</button></div></div>
+		<div class="admin-category-list__footer admin-products-footer"><span data-products-summary>Đang tải sản phẩm...</span><div class="admin-category-pagination" data-products-pagination><button type="button" data-products-page="previous" disabled aria-label="Trang trước">‹</button><span data-products-page-label>Trang 1 / 1</span><button type="button" data-products-page="next" disabled aria-label="Trang sau">›</button></div></div>
 	</section>
 </main>

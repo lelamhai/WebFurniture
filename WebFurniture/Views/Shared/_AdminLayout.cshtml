@@ -52,5 +52,9 @@
 	<div class="admin-sidebar-overlay" data-sidebar-overlay></div>
 	<script src="~/js/auth-role.js" asp-append-version="true"></script>
 	<script src="~/js/admin.js" asp-append-version="true"></script>
+	@if (activeSection == "Products")
+	{
+		<script src="~/js/products.js" asp-append-version="true"></script>
+	}
 </body>
 </html>

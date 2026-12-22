@@ -1,0 +1,30 @@
+- main [ref=e2]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - paragraph [ref=e6]: CHÀO MỪNG BẠN TRỞ LẠI
+      - heading "Nhà vẫn còn một góc chờ bạn." [level=1] [ref=e7]:
+        - text: Nhà vẫn còn
+        - emphasis [ref=e8]: một góc chờ bạn.
+      - paragraph [ref=e9]: Đăng nhập để tiếp tục hành trình tìm những món đồ hợp với ngôi nhà của mình.
+      - alert [ref=e10]: Tài khoản của bạn không có quyền truy cập hệ thống quản trị.
+      - generic [ref=e11]:
+        - generic [ref=e12]:
+          - generic [ref=e13]: Email
+          - textbox "Email" [ref=e14]:
+            - /placeholder: example@gmail.com
+        - generic [ref=e15]:
+          - generic [ref=e16]: Mật khẩu
+          - textbox "Mật khẩu" [ref=e17]:
+            - /placeholder: Nhập mật khẩu
+        - button "Đăng nhập" [ref=e18] [cursor=pointer]:
+          - text: Đăng nhập
+          - generic [ref=e19]: ↗
+      - paragraph [ref=e20]:
+        - text: Bạn chưa có tài khoản?
+        - link "Tạo tài khoản mới" [ref=e21] [cursor=pointer]:
+          - /url: /Account/Register
+    - complementary [ref=e22]:
+      - img "Góc phòng khách ấm áp với nội thất gỗ" [ref=e23]
+      - generic [ref=e24]:
+        - text: “
+        - paragraph [ref=e25]: Một ngôi nhà không cần hoàn hảo. Chỉ cần là nơi bạn thấy mình thuộc về.
