@@ -109,6 +109,17 @@
 	</form>
 </aside>
 
+<div class="admin-category-drawer-overlay" data-product-delete-overlay hidden></div>
+<section class="admin-category-confirmation" id="product-delete-confirmation" role="alertdialog" aria-modal="true" aria-labelledby="product-delete-title" aria-describedby="product-delete-prompt" aria-hidden="true" hidden>
+	<h2 id="product-delete-title">Xóa sản phẩm</h2>
+	<p id="product-delete-prompt" data-product-delete-prompt>Bạn có chắc muốn xóa sản phẩm này không?</p>
+	<div class="admin-category-form__message" data-product-delete-message role="status" hidden></div>
+	<div class="admin-category-confirmation__actions">
+		<button class="admin-category-form__cancel" type="button" data-product-delete-no>Hủy</button>
+		<button class="admin-category-confirmation__yes" type="button" data-product-delete-yes>Đồng ý</button>
+	</div>
+</section>
+
 <div class="admin-category-drawer-overlay" data-product-edit-overlay hidden></div>
 <aside class="admin-category-drawer admin-product-drawer" id="product-edit-drawer" role="dialog" aria-modal="true" aria-labelledby="product-edit-title" aria-hidden="true" hidden>
 	<header class="admin-category-drawer__header">

@@ -14,26 +14,44 @@
     const productFormMessage = document.querySelector("[data-product-form-message]");
     const productCategorySelect = document.querySelector("[data-product-category]");
     const productSubmitButton = document.querySelector("[data-product-submit]");
+    const productDeleteConfirmation = document.querySelector("#product-delete-confirmation");
+    const productDeleteOverlay = document.querySelector("[data-product-delete-overlay]");
+    const productDeletePrompt = document.querySelector("[data-product-delete-prompt]");
+    const productDeleteMessage = document.querySelector("[data-product-delete-message]");
+    const productDeleteYesButton = document.querySelector("[data-product-delete-yes]");
+    const productDeleteNoButton = document.querySelector("[data-product-delete-no]");
     let requestId = 0;
     let currentPage = 1;
     let pageSummary = "";
     let categoriesLoaded = false;
     let categoriesLoadPromise = null;
+    let deletingProduct = null;
 
     productsPage.addEventListener("click", (event) => {
         const button = event.target.closest("[data-products-page]");
-        if (!button || button.disabled) {
+        if (button) {
+            if (button.disabled) {
+                return;
+            }
+
+            const nextPage = button.dataset.productsPage === "next"
+                ? currentPage + 1
+                : currentPage - 1;
+            loadProducts(nextPage);
             return;
         }
 
-        const nextPage = button.dataset.productsPage === "next"
-            ? currentPage + 1
-            : currentPage - 1;
-        loadProducts(nextPage);
+        const deleteButton = event.target.closest("[data-product-delete]");
+        if (deleteButton?.dataset.productDelete) {
+            openProductDeleteConfirmation(deleteButton.dataset.productDelete, deleteButton.dataset.productName, deleteButton);
+        }
     });
     searchInput?.addEventListener("input", applyProductSearch);
     addProductButton?.addEventListener("click", openProductDrawer);
     document.addEventListener("products:updated", () => loadProducts(currentPage));
+    productDeleteOverlay?.addEventListener("click", closeProductDeleteConfirmation);
+    productDeleteNoButton?.addEventListener("click", closeProductDeleteConfirmation);
+    productDeleteYesButton?.addEventListener("click", deleteSelectedProduct);
     productDrawerOverlay?.addEventListener("click", closeProductDrawer);
     productDrawer?.querySelectorAll("[data-product-create-close]").forEach((button) => {
         button.addEventListener("click", closeProductDrawer);
@@ -47,6 +65,100 @@
     });
 
     loadProducts(1);
+
+    function openProductDeleteConfirmation(productId, productName, trigger) {
+        if (!productDeleteConfirmation || !productDeleteOverlay) {
+            return;
+        }
+
+        deletingProduct = { productId, trigger };
+        productDeletePrompt.textContent = `Bạn có chắc muốn xóa sản phẩm "${productName || "này"}" không?`;
+        productDeleteMessage.hidden = true;
+        productDeleteYesButton.disabled = false;
+        productDeleteYesButton.textContent = "Đồng ý";
+        productDeleteConfirmation.hidden = false;
+        productDeleteOverlay.hidden = false;
+        document.body.classList.add("admin-category-drawer-open");
+        window.requestAnimationFrame(() => {
+            productDeleteConfirmation.classList.add("is-open");
+            productDeleteOverlay.classList.add("is-open");
+            productDeleteConfirmation.setAttribute("aria-hidden", "false");
+            productDeleteYesButton.focus();
+        });
+    }
+
+    function closeProductDeleteConfirmation() {
+        if (!productDeleteConfirmation || productDeleteConfirmation.hidden) {
+            return;
+        }
+
+        productDeleteConfirmation.classList.remove("is-open");
+        productDeleteOverlay.classList.remove("is-open");
+        productDeleteConfirmation.setAttribute("aria-hidden", "true");
+        window.setTimeout(() => {
+            if (productDeleteConfirmation.classList.contains("is-open")) {
+                return;
+            }
+
+            productDeleteConfirmation.hidden = true;
+            productDeleteOverlay.hidden = true;
+            if (productDrawer?.hidden) {
+                document.body.classList.remove("admin-category-drawer-open");
+            }
+            deletingProduct?.trigger?.focus();
+            deletingProduct = null;
+        }, 250);
+    }
+
+    async function deleteSelectedProduct() {
+        if (!deletingProduct || productDeleteYesButton.disabled) {
+            return;
+        }
+
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            showProductDeleteMessage("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        productDeleteYesButton.disabled = true;
+        productDeleteYesButton.textContent = "Đang xóa...";
+        productDeleteMessage.hidden = true;
+        try {
+            const response = await fetch(`${productsPage.dataset.productsEndpoint}/${encodeURIComponent(deletingProduct.productId)}`, {
+                method: "DELETE",
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            const responseText = await response.text();
+            let result = {};
+            if (responseText) {
+                try {
+                    result = JSON.parse(responseText);
+                } catch {
+                    result = { message: responseText };
+                }
+            }
+
+            if (!response.ok) {
+                throw new Error(result.message || result.title || "Không thể xóa sản phẩm.");
+            }
+
+            showProductDeleteMessage(result.message || "Xóa sản phẩm thành công", true);
+            await loadProducts(currentPage);
+            window.setTimeout(closeProductDeleteConfirmation, 900);
+        } catch (error) {
+            showProductDeleteMessage(error.message || "Không thể xóa sản phẩm. Vui lòng thử lại.");
+            productDeleteYesButton.disabled = false;
+            productDeleteYesButton.textContent = "Đồng ý";
+        }
+    }
+
+    function showProductDeleteMessage(text, isSuccess = false) {
+        productDeleteMessage.textContent = text;
+        productDeleteMessage.classList.toggle("is-success", isSuccess);
+        productDeleteMessage.classList.toggle("is-error", !isSuccess);
+        productDeleteMessage.hidden = false;
+    }
 
     function openProductDrawer() {
         if (!productDrawer || !productDrawerOverlay) {
@@ -437,6 +549,8 @@
             const deleteButton = document.createElement("button");
             deleteButton.className = "admin-product-action admin-product-action--delete";
             deleteButton.type = "button";
+            deleteButton.dataset.productDelete = String(product.productId ?? "");
+            deleteButton.dataset.productName = product.productName || "";
             deleteButton.setAttribute("aria-label", `Xóa ${product.productName || "sản phẩm"}`);
             deleteButton.title = "Xóa sản phẩm";
             deleteButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>';

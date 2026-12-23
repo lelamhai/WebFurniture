@@ -166,6 +166,7 @@ public class ProductsController : Controller
                         content.Add(new StringContent(value), field.Key);
                     }
                 }
+
             }
 
             foreach (var file in form.Files)
@@ -301,6 +302,57 @@ public class ProductsController : Controller
         catch (HttpRequestException exception)
         {
             _logger.LogWarning(exception, "Không thể cập nhật sản phẩm {ProductId} tại {ProductsApiUrl}.", id, productApiUrl);
+            return StatusCode(StatusCodes.Status502BadGateway, new
+            {
+                message = "Không thể kết nối Products API. Vui lòng thử lại sau."
+            });
+        }
+    }
+
+    [HttpDelete("/Admin/ProductsData/{id:int}")]
+    public async Task<IActionResult> DeleteProduct(int id, CancellationToken cancellationToken)
+    {
+        if (id < 1)
+        {
+            return BadRequest(new { message = "Mã sản phẩm không hợp lệ." });
+        }
+
+        if (!Request.Headers.TryGetValue("Authorization", out var authorizationValues)
+            || !AuthenticationHeaderValue.TryParse(authorizationValues.ToString(), out var authorization)
+            || !string.Equals(authorization.Scheme, "Bearer", StringComparison.OrdinalIgnoreCase)
+            || string.IsNullOrWhiteSpace(authorization.Parameter))
+        {
+            return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
+        }
+
+        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://localhost:7279/api/Products";
+        var productApiUrl = $"{productsApiUrl.TrimEnd('/')}/{id}";
+
+        try
+        {
+            var httpClient = _httpClientFactory.CreateClient();
+            using var request = new HttpRequestMessage(HttpMethod.Delete, productApiUrl);
+            request.Headers.Authorization = authorization;
+
+            using var response = await httpClient.SendAsync(request, cancellationToken);
+            var responseContent = await response.Content.ReadAsStringAsync(cancellationToken);
+            if (string.IsNullOrWhiteSpace(responseContent))
+            {
+                responseContent = response.IsSuccessStatusCode
+                    ? JsonSerializer.Serialize(new { message = "Xóa sản phẩm thành công" })
+                    : JsonSerializer.Serialize(new { message = "Products API từ chối yêu cầu." });
+            }
+
+            return new ContentResult
+            {
+                Content = responseContent,
+                ContentType = "application/json; charset=utf-8",
+                StatusCode = (int)response.StatusCode
+            };
+        }
+        catch (HttpRequestException exception)
+        {
+            _logger.LogWarning(exception, "Không thể xóa sản phẩm {ProductId} tại {ProductsApiUrl}.", id, productApiUrl);
             return StatusCode(StatusCodes.Status502BadGateway, new
             {
                 message = "Không thể kết nối Products API. Vui lòng thử lại sau."
