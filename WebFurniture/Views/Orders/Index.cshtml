@@ -16,6 +16,23 @@
 			<div>
 				<h2 id="orders-list-title">Danh sách đơn hàng</h2>
 			</div>
+			<div class="admin-category-list__tools admin-orders-tools">
+				<label class="admin-category-filter">
+					<span aria-hidden="true">⌕</span>
+					<input type="search" placeholder="Tìm đơn hàng..." aria-label="Tìm trong các đơn hàng đã tải" data-orders-search />
+				</label>
+				<label class="admin-orders-status-filter">
+					<span class="admin-visually-hidden">Lọc trạng thái đơn hàng</span>
+					<select data-orders-status-filter aria-label="Lọc theo trạng thái đơn hàng">
+						<option value="Pending" selected>Chờ xác nhận đơn.</option>
+						<option value="Confirmed">Xác nhận đơn</option>
+						<option value="Processing">Chuẩn bị hàng.</option>
+						<option value="Shipping">Đang giao hàng.</option>
+						<option value="Delivered">Đã giao</option>
+						<option value="Cancelled">Hủy đơn</option>
+					</select>
+				</label>
+			</div>
 		</div>
 
 		<div class="admin-table-wrap">

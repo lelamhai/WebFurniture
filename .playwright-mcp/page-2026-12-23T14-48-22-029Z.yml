@@ -1,0 +1,216 @@
+- generic [ref=e2]:
+  - complementary "Thanh điều hướng quản trị" [ref=e3]:
+    - link "FurniVibe - Trang chủ" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img [ref=e5]
+      - generic [ref=e6]:
+        - strong [ref=e7]: FurniVibe
+        - generic [ref=e8]: Admin Panel
+    - navigation "Menu quản trị" [ref=e9]:
+      - link "Dashboard" [ref=e10] [cursor=pointer]:
+        - /url: /Admin/Dashboard
+        - generic [ref=e11]: ▦
+        - text: Dashboard
+      - link "Đơn hàng" [ref=e12] [cursor=pointer]:
+        - /url: /Admin/Orders
+        - generic [ref=e13]: ▤
+        - text: Đơn hàng
+      - link "Sản phẩm" [ref=e14] [cursor=pointer]:
+        - /url: /Admin/Products
+        - generic [ref=e15]: ◇
+        - text: Sản phẩm
+      - link "Khách hàng" [ref=e16] [cursor=pointer]:
+        - /url: /Admin/Customers
+        - generic [ref=e17]: ♙
+        - text: Khách hàng
+      - link "Danh mục" [ref=e18] [cursor=pointer]:
+        - /url: /Admin/Categories
+        - generic [ref=e19]: ▧
+        - text: Danh mục
+      - link "Thống kê" [ref=e20] [cursor=pointer]:
+        - /url: /Admin/Statistics
+        - generic [ref=e21]: ▥
+        - text: Thống kê
+      - link "Khuyến mãi" [ref=e22] [cursor=pointer]:
+        - /url: /Admin/Promotions
+        - generic [ref=e23]: ◇
+        - text: Khuyến mãi
+      - link "Cài đặt" [ref=e24] [cursor=pointer]:
+        - /url: /Admin/Settings
+        - generic [ref=e25]: ⚙
+        - text: Cài đặt
+    - generic [ref=e26]:
+      - generic [ref=e27]: ĐANG ĐĂNG NHẬP
+      - generic [ref=e28]:
+        - generic [ref=e29]: J
+        - generic [ref=e30]:
+          - strong [ref=e31]: John Customer
+          - generic [ref=e32]: admin@gmail.com
+        - generic [ref=e33]: ···
+      - link "← Về cửa hàng" [ref=e34] [cursor=pointer]:
+        - /url: /
+  - generic [ref=e35]:
+    - banner [ref=e36]:
+      - button "Tài khoản John Customer" [ref=e37] [cursor=pointer]:
+        - generic [ref=e38]: J
+        - generic [ref=e39]:
+          - strong [ref=e40]: John Customer
+          - generic [ref=e41]: admin@gmail.com
+    - main [ref=e42]:
+      - generic [ref=e44]:
+        - generic [ref=e45]: QUẢN LÝ / ĐƠN HÀNG
+        - heading "Quản lý đơn hàng" [level=1] [ref=e46]
+      - region "Danh sách đơn hàng" [ref=e47]:
+        - generic [ref=e48]:
+          - heading "Danh sách đơn hàng" [level=2] [ref=e50]
+          - generic [ref=e51]:
+            - generic [ref=e52]:
+              - generic [ref=e53]: ⌕
+              - searchbox "Tìm trong các đơn hàng đã tải" [active] [ref=e54]
+            - generic [ref=e55]:
+              - generic [ref=e56]: Lọc trạng thái đơn hàng
+              - combobox "Lọc theo trạng thái đơn hàng" [ref=e57]:
+                - option "Chờ xác nhận đơn."
+                - option "Xác nhận đơn"
+                - option "Chuẩn bị hàng."
+                - option "Đang giao hàng."
+                - option "Đã giao" [selected]
+                - option "Hủy đơn"
+        - table [ref=e59]:
+          - rowgroup [ref=e60]:
+            - row "MÃ ĐƠN KHÁCH HÀNG SẢN PHẨM GIAO HÀNG ĐỊA CHỈ PHẢI THU ĐÃ THU CÒN NỢ TRẠNG THÁI ĐƠN CẬP NHẬT ĐƠN" [ref=e61]:
+              - columnheader "MÃ ĐƠN" [ref=e62]
+              - columnheader "KHÁCH HÀNG" [ref=e63]
+              - columnheader "SẢN PHẨM" [ref=e64]
+              - columnheader "GIAO HÀNG" [ref=e65]
+              - columnheader "ĐỊA CHỈ" [ref=e66]
+              - columnheader "PHẢI THU" [ref=e67]
+              - columnheader "ĐÃ THU" [ref=e68]
+              - columnheader "CÒN NỢ" [ref=e69]
+              - columnheader "TRẠNG THÁI ĐƠN" [ref=e70]
+              - columnheader "CẬP NHẬT ĐƠN" [ref=e71]
+          - rowgroup [ref=e72]:
+            - 'row "#10 le huyen thao 1 Giới tính: Male Số điện thoại: 0969128111 Modern Queen Bed 1.8m Số lượng: 1 Đơn giá: 349 ₫ Thành tiền: 349 ₫ Ngày giao: 3/11/2026 Thời gian: 14:00 - 17:00 288 Man Thiện, Tăng Nhơn Phú, Hồ Chí Minh, Việt Nam 349 ₫ 0 ₫ 349 ₫ Pending Chờ xác nhận đơn" [ref=e174]':
+              - cell "#10" [ref=e175]
+              - 'cell "le huyen thao 1 Giới tính: Male Số điện thoại: 0969128111" [ref=e176]':
+                - strong [ref=e177]: le huyen thao 1
+                - generic [ref=e178]: "Giới tính: Male"
+                - generic [ref=e179]: "Số điện thoại: 0969128111"
+              - 'cell "Modern Queen Bed 1.8m Số lượng: 1 Đơn giá: 349 ₫ Thành tiền: 349 ₫" [ref=e180]':
+                - generic [ref=e181]:
+                  - strong [ref=e182]: Modern Queen Bed 1.8m
+                  - generic [ref=e183]:
+                    - generic [ref=e184]: "Số lượng: 1"
+                    - generic [ref=e185]: "Đơn giá: 349 ₫"
+                    - generic [ref=e186]: "Thành tiền: 349 ₫"
+              - 'cell "Ngày giao: 3/11/2026 Thời gian: 14:00 - 17:00" [ref=e187]':
+                - strong [ref=e188]: "Ngày giao: 3/11/2026"
+                - generic [ref=e189]: "Thời gian: 14:00 - 17:00"
+              - cell "288 Man Thiện, Tăng Nhơn Phú, Hồ Chí Minh, Việt Nam" [ref=e190]
+              - cell "349 ₫" [ref=e191]
+              - cell "0 ₫" [ref=e192]
+              - cell "349 ₫" [ref=e193]
+              - cell "Pending" [ref=e194]:
+                - generic [ref=e195]: Pending
+              - cell "Chờ xác nhận đơn" [ref=e196]:
+                - combobox "Chức năng đơn hàng 10" [ref=e197]:
+                  - option "Chờ xác nhận đơn" [selected]
+                  - option "Xác nhận đơn"
+                  - option "Chuẩn bị hàng"
+                  - option "Đang giao hàng"
+                  - option "Đã giao"
+                  - option "Hủy đơn"
+            - 'row "#9 le huyen thao 1 Giới tính: Male Số điện thoại: 0969128111 Modern Queen Bed 1.8m Số lượng: 1 Đơn giá: 349 ₫ Thành tiền: 349 ₫ Ngày giao: 3/11/2026 Thời gian: 14:00 - 17:00 288 Man Thiện, Tăng Nhơn Phú, Hồ Chí Minh, Việt Nam 349 ₫ 0 ₫ 349 ₫ Pending Chờ xác nhận đơn" [ref=e198]':
+              - cell "#9" [ref=e199]
+              - 'cell "le huyen thao 1 Giới tính: Male Số điện thoại: 0969128111" [ref=e200]':
+                - strong [ref=e201]: le huyen thao 1
+                - generic [ref=e202]: "Giới tính: Male"
+                - generic [ref=e203]: "Số điện thoại: 0969128111"
+              - 'cell "Modern Queen Bed 1.8m Số lượng: 1 Đơn giá: 349 ₫ Thành tiền: 349 ₫" [ref=e204]':
+                - generic [ref=e205]:
+                  - strong [ref=e206]: Modern Queen Bed 1.8m
+                  - generic [ref=e207]:
+                    - generic [ref=e208]: "Số lượng: 1"
+                    - generic [ref=e209]: "Đơn giá: 349 ₫"
+                    - generic [ref=e210]: "Thành tiền: 349 ₫"
+              - 'cell "Ngày giao: 3/11/2026 Thời gian: 14:00 - 17:00" [ref=e211]':
+                - strong [ref=e212]: "Ngày giao: 3/11/2026"
+                - generic [ref=e213]: "Thời gian: 14:00 - 17:00"
+              - cell "288 Man Thiện, Tăng Nhơn Phú, Hồ Chí Minh, Việt Nam" [ref=e214]
+              - cell "349 ₫" [ref=e215]
+              - cell "0 ₫" [ref=e216]
+              - cell "349 ₫" [ref=e217]
+              - cell "Pending" [ref=e218]:
+                - generic [ref=e219]: Pending
+              - cell "Chờ xác nhận đơn" [ref=e220]:
+                - combobox "Chức năng đơn hàng 9" [ref=e221]:
+                  - option "Chờ xác nhận đơn" [selected]
+                  - option "Xác nhận đơn"
+                  - option "Chuẩn bị hàng"
+                  - option "Đang giao hàng"
+                  - option "Đã giao"
+                  - option "Hủy đơn"
+            - 'row "#7 le huyen thao 1 Giới tính: Male Số điện thoại: 0969128111 Modern Queen Bed 1.8m Số lượng: 6 Đơn giá: 349 ₫ Thành tiền: 2.094 ₫ Ngày giao: 1/11/2026 Thời gian: 14:00 - 17:00 288 Man Thiện, Tăng Nhơn Phú, Hồ Chí Minh, Việt Nam 2.094 ₫ 0 ₫ 2.094 ₫ Pending Chờ xác nhận đơn" [ref=e222]':
+              - cell "#7" [ref=e223]
+              - 'cell "le huyen thao 1 Giới tính: Male Số điện thoại: 0969128111" [ref=e224]':
+                - strong [ref=e225]: le huyen thao 1
+                - generic [ref=e226]: "Giới tính: Male"
+                - generic [ref=e227]: "Số điện thoại: 0969128111"
+              - 'cell "Modern Queen Bed 1.8m Số lượng: 6 Đơn giá: 349 ₫ Thành tiền: 2.094 ₫" [ref=e228]':
+                - generic [ref=e229]:
+                  - strong [ref=e230]: Modern Queen Bed 1.8m
+                  - generic [ref=e231]:
+                    - generic [ref=e232]: "Số lượng: 6"
+                    - generic [ref=e233]: "Đơn giá: 349 ₫"
+                    - generic [ref=e234]: "Thành tiền: 2.094 ₫"
+              - 'cell "Ngày giao: 1/11/2026 Thời gian: 14:00 - 17:00" [ref=e235]':
+                - strong [ref=e236]: "Ngày giao: 1/11/2026"
+                - generic [ref=e237]: "Thời gian: 14:00 - 17:00"
+              - cell "288 Man Thiện, Tăng Nhơn Phú, Hồ Chí Minh, Việt Nam" [ref=e238]
+              - cell "2.094 ₫" [ref=e239]
+              - cell "0 ₫" [ref=e240]
+              - cell "2.094 ₫" [ref=e241]
+              - cell "Pending" [ref=e242]:
+                - generic [ref=e243]: Pending
+              - cell "Chờ xác nhận đơn" [ref=e244]:
+                - combobox "Chức năng đơn hàng 7" [ref=e245]:
+                  - option "Chờ xác nhận đơn" [selected]
+                  - option "Xác nhận đơn"
+                  - option "Chuẩn bị hàng"
+                  - option "Đang giao hàng"
+                  - option "Đã giao"
+                  - option "Hủy đơn"
+            - 'row "#4 le huyen thao 1 Giới tính: Male Số điện thoại: 0969128111 Modern Queen Bed 1.8m Số lượng: 1 Đơn giá: 349 ₫ Thành tiền: 349 ₫ Ngày giao: 1/11/2026 Thời gian: 14:00 - 17:00 288 Man Thiện, Tăng Nhơn Phú, Hồ Chí Minh, Việt Nam 349 ₫ 0 ₫ 349 ₫ Pending Chờ xác nhận đơn" [ref=e246]':
+              - cell "#4" [ref=e247]
+              - 'cell "le huyen thao 1 Giới tính: Male Số điện thoại: 0969128111" [ref=e248]':
+                - strong [ref=e249]: le huyen thao 1
+                - generic [ref=e250]: "Giới tính: Male"
+                - generic [ref=e251]: "Số điện thoại: 0969128111"
+              - 'cell "Modern Queen Bed 1.8m Số lượng: 1 Đơn giá: 349 ₫ Thành tiền: 349 ₫" [ref=e252]':
+                - generic [ref=e253]:
+                  - strong [ref=e254]: Modern Queen Bed 1.8m
+                  - generic [ref=e255]:
+                    - generic [ref=e256]: "Số lượng: 1"
+                    - generic [ref=e257]: "Đơn giá: 349 ₫"
+                    - generic [ref=e258]: "Thành tiền: 349 ₫"
+              - 'cell "Ngày giao: 1/11/2026 Thời gian: 14:00 - 17:00" [ref=e259]':
+                - strong [ref=e260]: "Ngày giao: 1/11/2026"
+                - generic [ref=e261]: "Thời gian: 14:00 - 17:00"
+              - cell "288 Man Thiện, Tăng Nhơn Phú, Hồ Chí Minh, Việt Nam" [ref=e262]
+              - cell "349 ₫" [ref=e263]
+              - cell "0 ₫" [ref=e264]
+              - cell "349 ₫" [ref=e265]
+              - cell "Pending" [ref=e266]:
+                - generic [ref=e267]: Pending
+              - cell "Chờ xác nhận đơn" [ref=e268]:
+                - combobox "Chức năng đơn hàng 4" [ref=e269]:
+                  - option "Chờ xác nhận đơn" [selected]
+                  - option "Xác nhận đơn"
+                  - option "Chuẩn bị hàng"
+                  - option "Đang giao hàng"
+                  - option "Đã giao"
+                  - option "Hủy đơn"
+        - generic [ref=e170]:
+          - button "Trang trước" [disabled] [ref=e171]: ‹
+          - generic [ref=e172]: Trang 1 / 1
+          - button "Trang sau" [disabled] [ref=e173]: ›

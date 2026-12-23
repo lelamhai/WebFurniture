@@ -112,6 +112,8 @@
     });
 
     const searchInput = document.querySelector("[data-admin-search]");
+    const ordersSearchInput = document.querySelector("[data-orders-search]");
+    const ordersStatusFilter = document.querySelector("[data-orders-status-filter]");
     const categorySearchInput = document.querySelector("[data-category-search]");
     const categoriesPage = document.querySelector("[data-categories-endpoint]");
     const categoryAddButton = document.querySelector("[data-category-add]");
@@ -166,6 +168,73 @@
         loadOrders(pageButton.dataset.ordersPage === "next"
             ? currentOrdersPage + 1
             : currentOrdersPage - 1);
+    });
+
+    adminPage.addEventListener("change", async (event) => {
+        const statusSelect = event.target.closest(".admin-order-function-select");
+        const row = statusSelect?.closest("tr[data-order-id]");
+        if (!statusSelect || !row) {
+            return;
+        }
+
+        const previousStatus = row.dataset.orderStatus;
+        const requestedStatus = statusSelect.value;
+        if (!requestedStatus || requestedStatus === previousStatus) {
+            return;
+        }
+
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            statusSelect.value = previousStatus;
+            window.alert("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        statusSelect.disabled = true;
+        try {
+            const ordersApiUrl = adminPage.dataset.ordersEndpoint || "https://localhost:7279/api/orders";
+            const endpoint = new URL(`${ordersApiUrl.replace(/\/+$/, "")}/${encodeURIComponent(row.dataset.orderId)}/status`);
+            const response = await fetch(endpoint, {
+                method: "PATCH",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ orderStatus: requestedStatus })
+            });
+            const responseText = await response.text();
+            let result;
+
+            try {
+                result = responseText ? JSON.parse(responseText) : null;
+            } catch {
+                throw new Error("Orders API trả về dữ liệu JSON không hợp lệ.");
+            }
+
+            if (!response.ok) {
+                throw new Error(result?.message || result?.title || "Không thể cập nhật trạng thái đơn hàng.");
+            }
+
+            const updatedStatus = String(result?.orderStatus || requestedStatus);
+            row.dataset.orderStatus = updatedStatus;
+            statusSelect.value = updatedStatus;
+            const statusLabel = row.querySelector(".admin-order-status");
+            if (statusLabel) {
+                statusLabel.textContent = updatedStatus;
+            }
+
+            const updateMessage = document.createElement("small");
+            updateMessage.className = "admin-order-update-message";
+            updateMessage.setAttribute("role", "status");
+            updateMessage.textContent = result?.message || "Cập nhật trạng thái đơn hàng thành công.";
+            statusSelect.parentElement.append(updateMessage);
+            window.setTimeout(() => updateMessage.remove(), 4000);
+        } catch (error) {
+            statusSelect.value = previousStatus;
+            window.alert(error.message || "Không thể cập nhật trạng thái đơn hàng. Vui lòng thử lại.");
+        } finally {
+            statusSelect.disabled = false;
+        }
     });
 
     categoryAddButton?.addEventListener("click", openAddCategoryDrawer);
@@ -599,7 +668,34 @@
         });
     }
 
+    function filterOrderRows() {
+        const searchTerm = ordersSearchInput?.value.trim().toLocaleLowerCase("vi") || "";
+        const tbody = document.querySelector("[data-order-rows]");
+        tbody?.querySelector("[data-order-filter-empty]")?.remove();
+
+        const rows = [...document.querySelectorAll("[data-order-rows] tr[data-order-id]")];
+        let visibleCount = 0;
+        rows.forEach((row) => {
+            const searchableText = [...row.cells]
+                .slice(0, 9)
+                .map((cell) => cell.textContent)
+                .join(" ")
+                .toLocaleLowerCase("vi");
+            row.hidden = Boolean(searchTerm) && !searchableText.includes(searchTerm);
+            if (!row.hidden) {
+                visibleCount++;
+            }
+        });
+
+        if (rows.length > 0 && visibleCount === 0 && tbody) {
+            addMessageRow(tbody, "Không tìm thấy đơn hàng phù hợp.");
+            tbody.lastElementChild.dataset.orderFilterEmpty = "true";
+        }
+    }
+
     searchInput?.addEventListener("input", () => filterRows(searchInput));
+    ordersSearchInput?.addEventListener("input", filterOrderRows);
+    ordersStatusFilter?.addEventListener("change", () => loadOrders(1));
     categorySearchInput?.addEventListener("input", () => {
         window.clearTimeout(categorySearchTimer);
         ++categoryRequestId;
@@ -869,10 +965,14 @@
         });
 
         try {
-            const ordersApiUrl = adminPage.dataset.ordersEndpoint || "https://localhost:7279/api/Orders";
+            const ordersApiUrl = adminPage.dataset.ordersEndpoint || "https://localhost:7279/api/orders";
             const endpoint = new URL(`${ordersApiUrl.replace(/\/+$/, "")}/management`);
             endpoint.searchParams.set("page", String(requestedPage));
             endpoint.searchParams.set("pageSize", String(ordersPageSize));
+            const selectedStatus = ordersStatusFilter?.value;
+            if (selectedStatus) {
+                endpoint.searchParams.set("status", selectedStatus);
+            }
             const response = await fetch(endpoint, {
                 method: "GET",
                 headers: { Authorization: `Bearer ${token}` },
@@ -903,6 +1003,7 @@
 
             if (result.orders.length === 0) {
                 renderOrders([]);
+                ordersPageSize = Number(result.pageSize) || ordersPageSize;
                 updateOrdersSummary(result, requestedPage);
                 return;
             }
@@ -926,8 +1027,13 @@
             if (requestId !== ordersRequestId) {
                 return;
             }
-            if (error.status === 401 || error.status === 403) {
-                showOrdersError(error.message || "Không có quyền tải dữ liệu đơn hàng.");
+            if (error.status === 401) {
+                showOrdersError("Orders API trả về 401 Unauthorized: phiên đăng nhập đã hết hạn hoặc token không hợp lệ. Vui lòng đăng nhập lại.");
+                return;
+            }
+
+            if (error.status === 403) {
+                showOrdersError("Orders API trả về 403 Forbidden: tài khoản hiện tại không có quyền quản lý đơn hàng. Hãy dùng tài khoản được cấp quyền hoặc kiểm tra policy/role tại API.");
                 return;
             }
 
@@ -976,6 +1082,7 @@
             orders.forEach((order) => {
                 const row = document.createElement("tr");
                 row.dataset.orderId = String(order.orderId ?? "");
+                row.dataset.orderStatus = String(order.orderStatus ?? "").trim();
 
                 const orderIdCell = document.createElement("td");
                 orderIdCell.className = "admin-order-id";
@@ -1094,6 +1201,7 @@
         });
 
         searchInput?.dispatchEvent(new Event("input"));
+        filterOrderRows();
     }
 
     function formatDate(value) {

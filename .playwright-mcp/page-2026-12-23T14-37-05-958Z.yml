@@ -1,0 +1,98 @@
+- generic [ref=e2]:
+  - complementary "Thanh điều hướng quản trị" [ref=e3]:
+    - link "FurniVibe - Trang chủ" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - img [ref=e5]
+      - generic [ref=e6]:
+        - strong [ref=e7]: FurniVibe
+        - generic [ref=e8]: Admin Panel
+    - navigation "Menu quản trị" [ref=e9]:
+      - link "Dashboard" [ref=e10] [cursor=pointer]:
+        - /url: /Admin/Dashboard
+        - generic [ref=e11]: ▦
+        - text: Dashboard
+      - link "Đơn hàng" [ref=e12] [cursor=pointer]:
+        - /url: /Admin/Orders
+        - generic [ref=e13]: ▤
+        - text: Đơn hàng
+      - link "Sản phẩm" [ref=e14] [cursor=pointer]:
+        - /url: /Admin/Products
+        - generic [ref=e15]: ◇
+        - text: Sản phẩm
+      - link "Khách hàng" [ref=e16] [cursor=pointer]:
+        - /url: /Admin/Customers
+        - generic [ref=e17]: ♙
+        - text: Khách hàng
+      - link "Danh mục" [ref=e18] [cursor=pointer]:
+        - /url: /Admin/Categories
+        - generic [ref=e19]: ▧
+        - text: Danh mục
+      - link "Thống kê" [ref=e20] [cursor=pointer]:
+        - /url: /Admin/Statistics
+        - generic [ref=e21]: ▥
+        - text: Thống kê
+      - link "Khuyến mãi" [ref=e22] [cursor=pointer]:
+        - /url: /Admin/Promotions
+        - generic [ref=e23]: ◇
+        - text: Khuyến mãi
+      - link "Cài đặt" [ref=e24] [cursor=pointer]:
+        - /url: /Admin/Settings
+        - generic [ref=e25]: ⚙
+        - text: Cài đặt
+    - generic [ref=e26]:
+      - generic [ref=e27]: ĐANG ĐĂNG NHẬP
+      - generic [ref=e28]:
+        - generic [ref=e29]: J
+        - generic [ref=e30]:
+          - strong [ref=e31]: John Customer
+          - generic [ref=e32]: admin@gmail.com
+        - generic [ref=e33]: ···
+      - link "← Về cửa hàng" [ref=e34] [cursor=pointer]:
+        - /url: /
+  - generic [ref=e35]:
+    - banner [ref=e36]:
+      - button "Tài khoản John Customer" [ref=e37] [cursor=pointer]:
+        - generic [ref=e38]: J
+        - generic [ref=e39]:
+          - strong [ref=e40]: John Customer
+          - generic [ref=e41]: admin@gmail.com
+    - main [ref=e42]:
+      - generic [ref=e44]:
+        - generic [ref=e45]: QUẢN LÝ / ĐƠN HÀNG
+        - heading "Quản lý đơn hàng" [level=1] [ref=e46]
+      - region "Danh sách đơn hàng" [ref=e47]:
+        - generic [ref=e48]:
+          - heading "Danh sách đơn hàng" [level=2] [ref=e50]
+          - generic [ref=e51]:
+            - generic [ref=e52]:
+              - generic [ref=e53]: ⌕
+              - searchbox "Tìm trong các đơn hàng đã tải" [ref=e54]
+            - generic [ref=e55]:
+              - generic [ref=e56]: Lọc trạng thái đơn hàng
+              - combobox "Lọc theo trạng thái đơn hàng" [ref=e57]:
+                - option "Chờ xác nhận đơn." [selected]
+                - option "Xác nhận đơn"
+                - option "Chuẩn bị hàng."
+                - option "Đang giao hàng."
+                - option "Đã giao"
+                - option "Hủy đơn"
+        - table [ref=e59]:
+          - rowgroup [ref=e60]:
+            - row "MÃ ĐƠN KHÁCH HÀNG SẢN PHẨM GIAO HÀNG ĐỊA CHỈ PHẢI THU ĐÃ THU CÒN NỢ TRẠNG THÁI ĐƠN CẬP NHẬT ĐƠN" [ref=e61]:
+              - columnheader "MÃ ĐƠN" [ref=e62]
+              - columnheader "KHÁCH HÀNG" [ref=e63]
+              - columnheader "SẢN PHẨM" [ref=e64]
+              - columnheader "GIAO HÀNG" [ref=e65]
+              - columnheader "ĐỊA CHỈ" [ref=e66]
+              - columnheader "PHẢI THU" [ref=e67]
+              - columnheader "ĐÃ THU" [ref=e68]
+              - columnheader "CÒN NỢ" [ref=e69]
+              - columnheader "TRẠNG THÁI ĐƠN" [ref=e70]
+              - columnheader "CẬP NHẬT ĐƠN" [ref=e71]
+          - rowgroup [ref=e72]:
+            - row "Đang tải đơn hàng..." [ref=e73]:
+              - cell "Đang tải đơn hàng..." [ref=e74]
+        - generic [ref=e76]:
+          - button "Trang trước" [disabled] [ref=e77]: ‹
+          - generic [ref=e78]: Trang 1 / 1
+          - button "Trang sau" [disabled] [ref=e79]: ›

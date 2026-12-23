@@ -973,6 +973,27 @@
   margin-bottom: 14px;
 }
 
+.admin-orders-tools {
+  gap: 8px;
+}
+
+.admin-orders-status-filter select {
+  width: 190px;
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid #e1e6e4;
+  border-radius: 5px;
+  background: #fff;
+  color: #53605a;
+  font: inherit;
+  font-size: 9px;
+}
+
+.admin-orders-status-filter select:focus {
+  border-color: #527863;
+  outline: 2px solid rgba(82, 120, 99, .15);
+}
+
 .admin-orders-counts {
   display: grid;
   justify-items: end;
@@ -2814,6 +2835,15 @@ body.admin-category-drawer-open {
 }
 
 @media (max-width: 720px) {
+  .admin-orders-tools {
+    flex-wrap: wrap;
+  }
+
+  .admin-orders-status-filter select {
+    width: 190px;
+    max-width: 100%;
+  }
+
   .admin-product-form {
     grid-template-columns: minmax(0, 1fr);
   }
