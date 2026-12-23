@@ -992,33 +992,139 @@
 }
 
 .admin-orders-table {
-  min-width: 790px;
+  min-width: 1560px;
+  table-layout: fixed;
 }
 
 .admin-orders-table th {
-  padding: 11px 9px;
+  padding: 13px 12px;
+  font-size: 10px;
+  white-space: nowrap;
 }
 
 .admin-orders-table td {
-  padding: 12px 9px;
-  font-size: 10px;
-  vertical-align: middle;
+  padding: 14px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  vertical-align: top;
 }
 
 .admin-orders-table td small {
   display: block;
-  max-width: 200px;
+  max-width: 280px;
   overflow: hidden;
-  margin-top: 3px;
-  color: #929b97;
-  font-size: 8px;
+  margin-top: 4px;
+  color: #68736e;
+  font-size: 11px;
   font-weight: 400;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
-.admin-orders-table .admin-order-id strong {
+.admin-orders-table th:first-child,
+.admin-orders-table td:first-child {
+  width: 75px;
+}
+
+.admin-orders-table th:nth-child(2),
+.admin-orders-table td:nth-child(2) {
+  width: 150px;
+}
+
+.admin-orders-table th:nth-child(3),
+.admin-orders-table td:nth-child(3) {
+  width: 205px;
+}
+
+.admin-orders-table th:nth-child(4),
+.admin-orders-table td:nth-child(4) {
+  width: 185px;
+}
+
+.admin-orders-table th:nth-child(5),
+.admin-orders-table td:nth-child(5) {
+  width: 300px;
+}
+
+.admin-orders-table th:nth-child(6),
+.admin-orders-table td:nth-child(6),
+.admin-orders-table th:nth-child(8),
+.admin-orders-table td:nth-child(8) {
+  width: 105px;
+}
+
+.admin-orders-table th:nth-child(7),
+.admin-orders-table td:nth-child(7) {
+  width: 90px;
+}
+
+.admin-orders-table th:nth-child(9),
+.admin-orders-table td:nth-child(9) {
+  width: 130px;
+}
+
+/*.admin-orders-table th:last-child,
+.admin-orders-table td:last-child {
+  width: 210px;
+}*/
+
+.admin-orders-table .admin-order-address {
+  color: #505b56;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.admin-orders-table .admin-order-customer strong,
+.admin-orders-table .admin-order-product strong,
+.admin-orders-table .admin-order-delivery strong {
   display: block;
   color: #29332f;
+}
+
+.admin-orders-table .admin-order-customer strong {
+  font-size: 13px;
+}
+
+.admin-order-product + .admin-order-product {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #edf0ef;
+}
+
+.admin-order-product__details {
+  margin-top: 3px;
+}
+
+.admin-orders-table .admin-order-money {
+  color: #29332f;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.admin-orders-table .admin-order-function-select {
+  padding: 8px 10px;
+  border: 1px solid #dfe5e2;
+  border-radius: 6px;
+  background: #fff;
+  color: #39463f;
+  font: inherit;
+  font-size: 11px;
+}
+
+.admin-orders-table .admin-order-money--outstanding {
+  color: #9b6530;
+}
+
+.admin-orders-table .admin-order-status {
+  display: inline-block;
+  padding: 5px 8px;
+  border-radius: 12px;
+  background: #edf0ef;
+  color: #46534d;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
 }
 
 .admin-table-message {
@@ -1028,13 +1134,16 @@
   white-space: normal;
 }
 
-.admin-orders-list__footer {
+.admin-pagination-footer {
   display: flex;
-  justify-content: space-between;
+  min-height: 54px;
+  align-items: center;
+  justify-content: flex-end;
   gap: 10px;
-  padding-top: 12px;
+  padding: 8px 18px;
+  border-top: 1px solid #edf0ef;
   color: #929b97;
-  font-size: 8px;
+  font-size: 11px;
 }
 
 .admin-sample-note {
@@ -2068,12 +2177,15 @@ body.admin-category-drawer-open {
   opacity: .7;
 }
 
-.admin-category-pagination {
+.admin-category-pagination,
+.admin-pagination {
   display: flex;
+  align-items: center;
   gap: 4px;
 }
 
-.admin-category-pagination button {
+.admin-category-pagination button,
+.admin-pagination button {
   display: grid;
   width: 24px;
   height: 24px;
@@ -2086,7 +2198,8 @@ body.admin-category-drawer-open {
   font-size: 9px;
 }
 
-.admin-category-pagination button:disabled {
+.admin-category-pagination button:disabled,
+.admin-pagination button:disabled {
   color: #bdc3c0;
 }
 
@@ -2397,12 +2510,6 @@ body.admin-category-drawer-open {
   color: #a53d33;
 }
 
-.admin-products-footer {
-  min-height: 54px;
-  padding-inline: 18px;
-  font-size: 11px;
-}
-
 .admin-product-drawer {
   width: min(660px, 100vw);
 }
@@ -2464,7 +2571,7 @@ body.admin-category-drawer-open {
   opacity: .7;
 }
 
-.admin-category-list__footer [data-products-page-label] {
+.admin-pagination-label {
   min-width: 82px;
   color: #47574e;
   font-size: 11px;

@@ -1,8 +1,10 @@
+@model WebFurniture.Models.AdminDashboardViewModel
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
 	Layout = null;
 	ViewData["Title"] = "Dashboard quản trị - FurniVibe";
+	var ordersApiUrl = Configuration["AdminApi:OrdersUrl"] ?? "https://localhost:7279/api/Orders";
 }
-@model WebFurniture.Models.AdminDashboardViewModel
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -13,7 +15,7 @@
 	<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
 </head>
 <body class="admin-body">
-	<div class="admin-app" data-admin-page data-orders-endpoint="/Admin/OrdersData" hidden>
+	<div class="admin-app" data-admin-page data-orders-endpoint="@ordersApiUrl" hidden>
 		<button class="admin-menu-toggle admin-menu-toggle--floating" type="button" aria-label="Mở menu" aria-controls="admin-sidebar" aria-expanded="false" data-menu-toggle><span aria-hidden="true">☰</span></button>
 		<aside class="admin-sidebar" id="admin-sidebar" aria-label="Thanh điều hướng quản trị">
 			<a class="admin-brand" href="/" aria-label="FurniVibe - Trang chủ">

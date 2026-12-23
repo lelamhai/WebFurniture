@@ -145,6 +145,28 @@
     let deletingCategory = null;
     let categorySearchTimer = null;
     let categoryRequestId = 0;
+    let currentOrdersPage = 1;
+    let ordersPageSize = 10;
+    let ordersRequestId = 0;
+    const orderFunctionOptions = [
+        { value: "Pending", label: "Chờ xác nhận đơn" },
+        { value: "Confirmed", label: "Xác nhận đơn" },
+        { value: "Processing", label: "Chuẩn bị hàng" },
+        { value: "Shipping", label: "Đang giao hàng" },
+        { value: "Delivered", label: "Đã giao" },
+        { value: "Cancelled", label: "Hủy đơn" }
+    ];
+
+    adminPage.addEventListener("click", (event) => {
+        const pageButton = event.target.closest("[data-orders-page]");
+        if (!pageButton || pageButton.disabled || !adminPage.dataset.ordersEndpoint) {
+            return;
+        }
+
+        loadOrders(pageButton.dataset.ordersPage === "next"
+            ? currentOrdersPage + 1
+            : currentOrdersPage - 1);
+    });
 
     categoryAddButton?.addEventListener("click", openAddCategoryDrawer);
     categoryAddOverlay?.addEventListener("click", () => closeCategoryPopup(categoryAddDrawer, categoryAddOverlay));
@@ -832,15 +854,26 @@
         }
     }
 
-    async function loadOrders() {
+    async function loadOrders(page = 1) {
+        const requestId = ++ordersRequestId;
+        const requestedPage = Math.max(1, Number(page) || 1);
         const token = localStorage.getItem("authToken");
         if (!token) {
             showOrdersError("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
             return;
         }
 
+        document.querySelectorAll("[data-order-rows]").forEach((tbody) => {
+            tbody.replaceChildren();
+            addMessageRow(tbody, "Đang tải đơn hàng...");
+        });
+
         try {
-            const response = await fetch(adminPage.dataset.ordersEndpoint || "/Admin/OrdersData", {
+            const ordersApiUrl = adminPage.dataset.ordersEndpoint || "https://localhost:7279/api/Orders";
+            const endpoint = new URL(`${ordersApiUrl.replace(/\/+$/, "")}/management`);
+            endpoint.searchParams.set("page", String(requestedPage));
+            endpoint.searchParams.set("pageSize", String(ordersPageSize));
+            const response = await fetch(endpoint, {
                 method: "GET",
                 headers: { Authorization: `Bearer ${token}` },
                 cache: "no-store"
@@ -854,31 +887,82 @@
                 throw new Error("Orders API trả về dữ liệu JSON không hợp lệ.");
             }
 
+            if (requestId !== ordersRequestId) {
+                return;
+            }
+
             if (!response.ok) {
-                throw new Error(result?.message || result?.title || "Không thể tải đơn hàng từ Orders API.");
+                const error = new Error(result?.message || result?.title || "Không thể tải đơn hàng từ Orders API.");
+                error.status = response.status;
+                throw error;
             }
 
             if (!result || !Array.isArray(result.orders)) {
                 throw new Error("Orders API không trả về danh sách đơn hàng hợp lệ.");
             }
 
+            if (result.orders.length === 0) {
+                renderOrders([]);
+                updateOrdersSummary(result, requestedPage);
+                return;
+            }
+
             renderOrders(result.orders);
+            currentOrdersPage = Number(result.page) || requestedPage;
+            ordersPageSize = Number(result.pageSize) || ordersPageSize;
             const totalCount = Number.isFinite(Number(result.totalCount)) ? Number(result.totalCount) : result.orders.length;
+            const totalPages = Number(result.totalPages) || 1;
             document.querySelectorAll("[data-orders-total], [data-total-orders]").forEach((element) => {
                 element.textContent = totalCount.toLocaleString("vi-VN");
             });
             document.querySelectorAll("[data-loaded-orders]").forEach((element) => {
                 element.textContent = `${result.orders.length.toLocaleString("vi-VN")} bản ghi được tải`;
             });
-            document.querySelectorAll("[data-orders-total-label]").forEach((element) => {
-                element.textContent = `${totalCount.toLocaleString("vi-VN")} đơn`;
-            });
             document.querySelectorAll("[data-orders-summary]").forEach((element) => {
-                element.textContent = `Đang hiển thị ${result.orders.length.toLocaleString("vi-VN")} đơn hàng được API trả về.`;
+                element.textContent = `Đang hiển thị ${result.orders.length.toLocaleString("vi-VN")} / ${totalCount.toLocaleString("vi-VN")} đơn hàng.`;
             });
+            updateOrdersPagination(currentOrdersPage, totalPages);
         } catch (error) {
+            if (requestId !== ordersRequestId) {
+                return;
+            }
+            if (error.status === 401 || error.status === 403) {
+                showOrdersError(error.message || "Không có quyền tải dữ liệu đơn hàng.");
+                return;
+            }
+
             showOrdersError(error.message || "Không thể tải đơn hàng. Vui lòng thử lại.");
         }
+    }
+
+    function updateOrdersSummary(result, page) {
+        const totalCount = Number(result.totalCount) || 0;
+        const totalPages = Number(result.totalPages) || 1;
+        currentOrdersPage = Number(result.page) || page;
+        document.querySelectorAll("[data-orders-total], [data-total-orders]").forEach((element) => {
+            element.textContent = totalCount.toLocaleString("vi-VN");
+        });
+        document.querySelectorAll("[data-loaded-orders]").forEach((element) => {
+            element.textContent = "0 bản ghi được tải";
+        });
+        document.querySelectorAll("[data-orders-summary]").forEach((element) => {
+            element.textContent = `Không có đơn hàng ở trang ${currentOrdersPage}.`;
+        });
+        updateOrdersPagination(currentOrdersPage, totalPages);
+    }
+
+    function updateOrdersPagination(page, totalPages) {
+        const previousButton = document.querySelector('[data-orders-page="previous"]');
+        const nextButton = document.querySelector('[data-orders-page="next"]');
+        if (previousButton) {
+            previousButton.disabled = page <= 1;
+        }
+        if (nextButton) {
+            nextButton.disabled = page >= totalPages;
+        }
+        document.querySelectorAll("[data-orders-page-label]").forEach((element) => {
+            element.textContent = `Trang ${page} / ${Math.max(totalPages, 1)}`;
+        });
     }
 
     function renderOrders(orders) {
@@ -893,60 +977,123 @@
                 const row = document.createElement("tr");
                 row.dataset.orderId = String(order.orderId ?? "");
 
-                const orderCell = document.createElement("td");
-                orderCell.className = "admin-order-id";
-                appendText(orderCell, "strong", `#${order.orderId ?? "—"}`);
-                appendText(orderCell, "small", order.shippingAddress || "—");
-                orderCell.lastElementChild.title = order.shippingAddress || "";
-                row.append(orderCell);
+                const orderIdCell = document.createElement("td");
+                orderIdCell.className = "admin-order-id";
+                orderIdCell.textContent = `#${order.orderId ?? "—"}`;
+                row.append(orderIdCell);
 
-                const dateCell = document.createElement("td");
-                dateCell.append(document.createTextNode(formatDate(order.createdAt)));
-                appendText(dateCell, "small", `${formatDate(order.deliveryDate)} · ${order.deliveryTimeSlot || "—"}`);
-                row.append(dateCell);
+                const customerCell = document.createElement("td");
+                customerCell.className = "admin-order-customer";
+                appendText(customerCell, "strong", order.customerFullName || "—");
+                appendText(customerCell, "small", `Giới tính: ${order.customerGender || "—"}`);
+                appendText(customerCell, "small", `Số điện thoại: ${order.customerPhone || "—"}`);
+                row.append(customerCell);
 
-                const itemCell = document.createElement("td");
-                itemCell.append(document.createTextNode(String(order.itemCount ?? 0)));
-                appendText(itemCell, "small", "sản phẩm");
-                row.append(itemCell);
+                const productsCell = document.createElement("td");
+                productsCell.className = "admin-order-products";
+                const products = Array.isArray(order.products) ? order.products : [];
+                if (products.length === 0) {
+                    productsCell.textContent = "—";
+                } else {
+                    products.forEach((product) => {
+                        const quantity = Number(product.quantity) || 0;
+                        const productItem = document.createElement("div");
+                        productItem.className = "admin-order-product";
+                        appendText(productItem, "strong", product.productName || "Sản phẩm");
 
-                const totalCell = document.createElement("td");
-                totalCell.className = "admin-order-total";
-                totalCell.textContent = `${Number(order.totalAmount || 0).toLocaleString("vi-VN")} ₫`;
-                row.append(totalCell);
+                        const productDetails = document.createElement("div");
+                        productDetails.className = "admin-order-product__details";
+                        appendText(productDetails, "small", `Số lượng: ${quantity}`);
+                        appendText(productDetails, "small", `Đơn giá: ${formatCurrency(product.unitPrice)}`);
+                        const unitPrice = Number(product.unitPrice);
+                        const itemTotal = product.itemTotal ?? (Number.isFinite(unitPrice) ? unitPrice * quantity : null);
+                        appendText(productDetails, "small", `Thành tiền: ${formatCurrency(itemTotal)}`);
+                        productItem.append(productDetails);
+                        productsCell.append(productItem);
+                    });
+                }
+                row.append(productsCell);
 
-                const paymentCell = document.createElement("td");
-                paymentCell.append(document.createTextNode(order.paymentGateway || "—"));
-                appendText(paymentCell, "small", order.paymentStatus || "—");
-                row.append(paymentCell);
+                const deliveryCell = document.createElement("td");
+                deliveryCell.className = "admin-order-delivery";
+                appendText(deliveryCell, "strong", `Ngày giao: ${formatDate(order.deliveryDate)}`);
+                appendText(deliveryCell, "small", `Thời gian: ${order.deliveryTimeSlot || "—"}`);
+                row.append(deliveryCell);
 
-                const statusCell = document.createElement("td");
-                const status = order.orderStatus || "Không rõ";
-                const statusLabel = document.createElement("span");
-                statusLabel.className = `admin-status ${getStatusClass(status)}`;
-                statusLabel.textContent = status;
-                statusCell.append(statusLabel);
-                row.append(statusCell);
+                const addressCell = document.createElement("td");
+                addressCell.className = "admin-order-address";
+                const address = appendText(addressCell, "span", order.shippingAddress || "—");
+                address.title = order.shippingAddress || "";
+                row.append(addressCell);
+
+                const amountDue = order.amountDue == null || order.amountDue === "" ? null : Number(order.amountDue);
+                const paidAmount = order.paidAmount == null || order.paidAmount === "" ? null : Number(order.paidAmount);
+                const outstandingAmount = Number.isFinite(amountDue) && Number.isFinite(paidAmount)
+                    ? amountDue - paidAmount
+                    : null;
+
+                const amountDueCell = document.createElement("td");
+                amountDueCell.className = "admin-order-money";
+                amountDueCell.textContent = formatCurrency(amountDue);
+                row.append(amountDueCell);
+
+                const paidAmountCell = document.createElement("td");
+                paidAmountCell.className = "admin-order-money";
+                paidAmountCell.textContent = formatCurrency(paidAmount);
+                row.append(paidAmountCell);
+
+                const outstandingAmountCell = document.createElement("td");
+                outstandingAmountCell.className = "admin-order-money admin-order-money--outstanding";
+                outstandingAmountCell.textContent = formatCurrency(outstandingAmount);
+                row.append(outstandingAmountCell);
+
+                const orderStatusCell = document.createElement("td");
+                const orderStatus = appendText(orderStatusCell, "span", order.orderStatus || "—");
+                orderStatus.className = "admin-order-status";
+                row.append(orderStatusCell);
+
+                const functionCell = document.createElement("td");
+                const functionSelect = document.createElement("select");
+                const currentOrderStatus = String(order.orderStatus ?? "");
+                functionSelect.className = "admin-order-function-select";
+                functionSelect.setAttribute("aria-label", `Chức năng đơn hàng ${order.orderId ?? ""}`);
+
+                if (!currentOrderStatus) {
+                    const placeholderOption = document.createElement("option");
+                    placeholderOption.value = "";
+                    placeholderOption.textContent = "Chọn trạng thái";
+                    placeholderOption.selected = true;
+                    functionSelect.append(placeholderOption);
+                } else if (!orderFunctionOptions.some((option) => option.value === currentOrderStatus)) {
+                    const currentOption = document.createElement("option");
+                    currentOption.value = currentOrderStatus;
+                    currentOption.textContent = currentOrderStatus;
+                    currentOption.selected = true;
+                    functionSelect.append(currentOption);
+                }
+
+                orderFunctionOptions.forEach((statusOption) => {
+                    const option = document.createElement("option");
+                    option.value = statusOption.value;
+                    option.textContent = statusOption.label;
+                    option.selected = statusOption.value === currentOrderStatus;
+                    functionSelect.append(option);
+                });
+
+                const selectedOption = [...functionSelect.options].find((option) => option.value === currentOrderStatus);
+                if (selectedOption) {
+                    selectedOption.selected = true;
+                    selectedOption.setAttribute("selected", "");
+                }
+
+                functionCell.append(functionSelect);
+                row.append(functionCell);
 
                 tbody.append(row);
             });
         });
 
         searchInput?.dispatchEvent(new Event("input"));
-    }
-
-    function getStatusClass(status) {
-        const normalized = String(status).toLocaleLowerCase("vi");
-        if (normalized.includes("pending") || normalized.includes("chờ")) {
-            return "admin-status--pending";
-        }
-        if (normalized.includes("completed") || normalized.includes("complete") || normalized.includes("hoàn")) {
-            return "admin-status--complete";
-        }
-        if (["shipping", "installing", "processing", "giao", "xử lý"].some((value) => normalized.includes(value))) {
-            return "admin-status--shipping";
-        }
-        return "admin-status--neutral";
     }
 
     function formatDate(value) {
@@ -960,6 +1107,14 @@
         return Number.isNaN(date.getTime()) ? "—" : new Intl.DateTimeFormat("vi-VN").format(date);
     }
 
+    function formatCurrency(value) {
+        if (value == null || value === "") {
+            return "—";
+        }
+        const amount = Number(value);
+        return Number.isFinite(amount) ? `${amount.toLocaleString("vi-VN")} ₫` : "—";
+    }
+
     function appendText(parent, tagName, text) {
         const element = document.createElement(tagName);
         element.textContent = text;
@@ -971,7 +1126,7 @@
         const row = document.createElement("tr");
         const cell = document.createElement("td");
         cell.className = "admin-table-message";
-        cell.colSpan = 6;
+        cell.colSpan = 10;
         cell.textContent = message;
         row.append(cell);
         tbody.append(row);
@@ -985,8 +1140,13 @@
         document.querySelectorAll("[data-orders-summary], [data-loaded-orders]").forEach((element) => {
             element.textContent = message;
         });
-        document.querySelectorAll("[data-orders-total-label]").forEach((element) => {
-            element.textContent = "Lỗi API";
+        document.querySelectorAll("[data-total-orders]").forEach((element) => {
+            element.textContent = "—";
         });
+        updateOrdersPagination(1, 1);
+        const previousButton = document.querySelector('[data-orders-page="previous"]');
+        const nextButton = document.querySelector('[data-orders-page="next"]');
+        if (previousButton) previousButton.disabled = true;
+        if (nextButton) nextButton.disabled = true;
     }
 })();
