@@ -33,6 +33,7 @@
     });
     searchInput?.addEventListener("input", applyProductSearch);
     addProductButton?.addEventListener("click", openProductDrawer);
+    document.addEventListener("products:updated", () => loadProducts(currentPage));
     productDrawerOverlay?.addEventListener("click", closeProductDrawer);
     productDrawer?.querySelectorAll("[data-product-create-close]").forEach((button) => {
         button.addEventListener("click", closeProductDrawer);
@@ -428,6 +429,7 @@
             const editButton = document.createElement("button");
             editButton.className = "admin-product-action admin-product-action--edit";
             editButton.type = "button";
+            editButton.dataset.productEdit = String(product.productId ?? "");
             editButton.setAttribute("aria-label", `Sửa ${product.productName || "sản phẩm"}`);
             editButton.title = "Sửa sản phẩm";
             editButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';

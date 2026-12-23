@@ -43,7 +43,7 @@
 		<button class="admin-category-drawer__close" type="button" data-product-create-close aria-label="Đóng">×</button>
 	</header>
 	<form class="admin-category-form admin-product-form" data-product-form enctype="multipart/form-data">
-		<div class="admin-category-form__message" data-product-form-message role="alert" hidden></div>
+		<div class="admin-category-form__message admin-product-form__message" data-product-form-message role="alert" hidden></div>
 		<label class="admin-category-form__field admin-product-form__field--wide" for="productCategoryId">
 			<span>Danh mục</span>
 			<select id="productCategoryId" name="CategoryId" data-product-category required disabled>
@@ -105,6 +105,87 @@
 		<div class="admin-category-form__actions admin-product-form__actions">
 			<button class="admin-category-form__cancel" type="button" data-product-create-close>Hủy</button>
 			<button class="admin-category-add" type="submit" data-product-submit>Lưu</button>
+		</div>
+	</form>
+</aside>
+
+<div class="admin-category-drawer-overlay" data-product-edit-overlay hidden></div>
+<aside class="admin-category-drawer admin-product-drawer" id="product-edit-drawer" role="dialog" aria-modal="true" aria-labelledby="product-edit-title" aria-hidden="true" hidden>
+	<header class="admin-category-drawer__header">
+		<div>
+			<span class="admin-page__eyebrow">QUẢN LÝ / SẢN PHẨM</span>
+			<h2 id="product-edit-title">Chỉnh sửa sản phẩm</h2>
+		</div>
+		<button class="admin-category-drawer__close" type="button" data-product-edit-close aria-label="Đóng">×</button>
+	</header>
+	<form class="admin-category-form admin-product-form" data-product-edit-form enctype="multipart/form-data">
+		<div class="admin-category-form__message is-notice admin-product-form__message" data-product-edit-message role="status" hidden></div>
+		<label class="admin-category-form__field admin-product-form__field--wide" for="editProductCategoryId">
+			<span>Danh mục</span>
+			<select id="editProductCategoryId" name="CategoryId" data-product-edit-category required disabled>
+				<option value="">Đang tải danh mục...</option>
+			</select>
+		</label>
+		<label class="admin-category-form__field admin-product-form__field--wide" for="editProductName">
+			<span>Tên sản phẩm</span>
+			<input id="editProductName" name="ProductName" type="text" autocomplete="off" data-edit-field="productName" required />
+		</label>
+		<label class="admin-category-form__field admin-product-form__field--wide" for="editProductDescription">
+			<span>Mô tả</span>
+			<textarea id="editProductDescription" name="Description" rows="3" data-edit-field="description"></textarea>
+		</label>
+		<label class="admin-category-form__field admin-product-form__field--wide" for="editProductImage">
+			<span>Chọn ảnh mới (không bắt buộc)</span>
+			<input id="editProductImage" name="ImageUrl" type="file" accept="image/*" />
+		</label>
+		<div class="admin-category-current-image admin-product-form__field--wide" data-product-edit-image-wrap hidden>
+			<span>Hình ảnh hiện tại</span>
+			<img data-product-edit-image alt="Ảnh sản phẩm hiện tại" hidden />
+			<span data-product-edit-image-empty hidden>Sản phẩm chưa có hình ảnh.</span>
+		</div>
+		<label class="admin-category-form__field" for="editProductPrice">
+			<span>Giá gốc</span>
+			<input id="editProductPrice" name="Price" type="number" min="0" step="0.01" data-edit-field="originalPrice" required />
+		</label>
+		<label class="admin-category-form__field" for="editProductDiscountPrice">
+			<span>Giá khuyến mãi</span>
+			<input id="editProductDiscountPrice" name="DiscountPrice" type="number" min="0" step="0.01" data-edit-field="discountPrice" />
+		</label>
+		<label class="admin-category-form__field" for="editProductStockQuantity">
+			<span>Số lượng tồn kho</span>
+			<input id="editProductStockQuantity" name="StockQuantity" type="number" min="0" step="1" data-edit-field="stockQuantity" required />
+		</label>
+		<label class="admin-category-form__field" for="editProductColor">
+			<span>Màu sắc</span>
+			<input id="editProductColor" name="Color" type="text" data-edit-field="color" />
+		</label>
+		<label class="admin-category-form__field" for="editProductUpholsteryMaterial">
+			<span>Chất liệu bọc</span>
+			<input id="editProductUpholsteryMaterial" name="UpholsteryMaterial" type="text" data-edit-field="upholsteryMaterial" />
+		</label>
+		<label class="admin-category-form__field" for="editProductBaseMaterial">
+			<span>Chất liệu khung</span>
+			<input id="editProductBaseMaterial" name="BaseMaterial" type="text" data-edit-field="baseMaterial" />
+		</label>
+		<label class="admin-category-form__field" for="editProductLengthCm">
+			<span>Chiều dài (cm)</span>
+			<input id="editProductLengthCm" name="LengthCm" type="number" min="0" step="0.1" data-edit-field="lengthCm" />
+		</label>
+		<label class="admin-category-form__field" for="editProductWidthCm">
+			<span>Chiều rộng (cm)</span>
+			<input id="editProductWidthCm" name="WidthCm" type="number" min="0" step="0.1" data-edit-field="widthCm" />
+		</label>
+		<label class="admin-category-form__field" for="editProductHeightCm">
+			<span>Chiều cao (cm)</span>
+			<input id="editProductHeightCm" name="HeightCm" type="number" min="0" step="0.1" data-edit-field="heightCm" />
+		</label>
+		<label class="admin-category-form__field" for="editProductWeightKg">
+			<span>Trọng lượng (kg)</span>
+			<input id="editProductWeightKg" name="WeightKg" type="number" min="0" step="0.1" data-edit-field="weightKg" />
+		</label>
+		<div class="admin-category-form__actions admin-product-form__actions">
+			<button class="admin-category-form__cancel" type="button" data-product-edit-close>Đóng</button>
+			<button class="admin-category-add" type="submit" data-product-edit-submit>Lưu thay đổi</button>
 		</div>
 	</form>
 </aside>
