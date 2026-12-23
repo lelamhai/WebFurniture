@@ -89,7 +89,7 @@
                         roleId,
                         avatar: result.user.avatar
                     }));
-                    window.location.assign("/Admin");
+                    window.location.assign("/Admin/Orders");
                     return;
                 }
 
