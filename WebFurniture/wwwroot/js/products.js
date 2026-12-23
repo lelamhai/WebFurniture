@@ -26,6 +26,8 @@
     let categoriesLoaded = false;
     let categoriesLoadPromise = null;
     let deletingProduct = null;
+    let searchTimer = null;
+    let searchRequestId = 0;
 
     productsPage.addEventListener("click", (event) => {
         const button = event.target.closest("[data-products-page]");
@@ -46,9 +48,16 @@
             openProductDeleteConfirmation(deleteButton.dataset.productDelete, deleteButton.dataset.productName, deleteButton);
         }
     });
-    searchInput?.addEventListener("input", applyProductSearch);
+    searchInput?.addEventListener("input", handleProductSearch);
     addProductButton?.addEventListener("click", openProductDrawer);
-    document.addEventListener("products:updated", () => loadProducts(currentPage));
+    document.addEventListener("products:updated", () => {
+        const keyword = searchInput?.value.trim() || "";
+        if (keyword) {
+            searchProducts(keyword);
+        } else {
+            loadProducts(currentPage);
+        }
+    });
     productDeleteOverlay?.addEventListener("click", closeProductDeleteConfirmation);
     productDeleteNoButton?.addEventListener("click", closeProductDeleteConfirmation);
     productDeleteYesButton?.addEventListener("click", deleteSelectedProduct);
@@ -65,6 +74,79 @@
     });
 
     loadProducts(1);
+
+    function handleProductSearch() {
+        window.clearTimeout(searchTimer);
+        const keyword = searchInput?.value.trim() || "";
+        if (!keyword) {
+            searchRequestId++;
+            setSearchMode(false);
+            loadProducts(1);
+            return;
+        }
+
+        setSearchMode(true);
+        searchTimer = window.setTimeout(() => searchProducts(keyword), 350);
+    }
+
+    async function searchProducts(keyword) {
+        const thisSearchRequestId = ++searchRequestId;
+        const token = localStorage.getItem("authToken");
+        if (!token) {
+            showError("Không tìm thấy phiên đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
+        tbody?.replaceChildren();
+        addMessageRow("Đang tìm kiếm sản phẩm...");
+        try {
+            const endpoint = `/Admin/ProductsSearch?name=${encodeURIComponent(keyword)}&limit=20`;
+            const response = await fetch(endpoint, {
+                method: "GET",
+                headers: { Authorization: `Bearer ${token}` },
+                cache: "no-store"
+            });
+            const responseText = await response.text();
+            let result;
+            try {
+                result = responseText ? JSON.parse(responseText) : [];
+            } catch {
+                throw new Error("Products API trả về dữ liệu JSON không hợp lệ.");
+            }
+
+            if (thisSearchRequestId !== searchRequestId) {
+                return;
+            }
+            if (!response.ok) {
+                throw new Error(result?.message || result?.title || "Không thể tìm kiếm sản phẩm.");
+            }
+            if (!Array.isArray(result)) {
+                throw new Error("Products API không trả về danh sách sản phẩm hợp lệ.");
+            }
+
+            renderProducts(result);
+            setText("[data-products-total], [data-products-page-count], [data-products-low-stock]", result.length.toLocaleString("vi-VN"));
+            setText("[data-products-summary]", result.length
+                ? `Tìm thấy ${result.length.toLocaleString("vi-VN")} sản phẩm`
+                : "Không tìm thấy sản phẩm");
+            setText("[data-products-page-label]", "Tìm kiếm");
+        } catch (error) {
+            if (thisSearchRequestId === searchRequestId) {
+                showError(error.message || "Không thể tìm kiếm sản phẩm.");
+            }
+        }
+    }
+
+    function setSearchMode(isSearching) {
+        const previousButton = productsPage.querySelector('[data-products-page="previous"]');
+        const nextButton = productsPage.querySelector('[data-products-page="next"]');
+        if (previousButton) {
+            previousButton.disabled = isSearching;
+        }
+        if (nextButton) {
+            nextButton.disabled = isSearching;
+        }
+    }
 
     function openProductDeleteConfirmation(productId, productName, trigger) {
         if (!productDeleteConfirmation || !productDeleteOverlay) {
@@ -423,7 +505,6 @@
             setText("[data-products-page-count]", result.items.length.toLocaleString("vi-VN"));
             setText("[data-products-low-stock]", lowStockCount.toLocaleString("vi-VN"));
             pageSummary = `Đang hiển thị ${result.items.length.toLocaleString("vi-VN")} sản phẩm trang ${responsePage} / ${totalPages} · Tổng ${totalCount.toLocaleString("vi-VN")} sản phẩm`;
-            applyProductSearch();
             setText("[data-products-page-label]", `Trang ${responsePage} / ${Math.max(totalPages, 1)}`);
 
             const previousButton = productsPage.querySelector('[data-products-page="previous"]');
@@ -561,40 +642,6 @@
 
             tbody.append(row);
         });
-    }
-
-    function applyProductSearch() {
-        if (!tbody || !searchInput) {
-            return;
-        }
-
-        const keyword = searchInput.value.trim().toLocaleLowerCase("vi");
-        tbody.querySelector("[data-product-search-empty]")?.remove();
-        const rows = [...tbody.querySelectorAll("[data-product-row]")];
-        let visibleCount = 0;
-
-        rows.forEach((row) => {
-            const matches = !keyword || row.textContent.toLocaleLowerCase("vi").includes(keyword);
-            row.hidden = !matches;
-            if (matches) {
-                visibleCount++;
-            }
-        });
-
-        if (keyword && rows.length > 0 && visibleCount === 0) {
-            const row = document.createElement("tr");
-            row.dataset.productSearchEmpty = "";
-            const cell = document.createElement("td");
-            cell.className = "admin-table-message";
-            cell.colSpan = 6;
-            cell.textContent = "Không tìm thấy sản phẩm khớp trong trang hiện tại.";
-            row.append(cell);
-            tbody.append(row);
-        }
-
-        setText("[data-products-summary]", keyword
-            ? `Tìm thấy ${visibleCount.toLocaleString("vi-VN")} / ${rows.length.toLocaleString("vi-VN")} sản phẩm trong trang hiện tại`
-            : pageSummary);
     }
 
     function getImageUrl(value) {

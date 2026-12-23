@@ -78,6 +78,65 @@ public class ProductsController : Controller
         }
     }
 
+    [HttpGet("/Admin/ProductsSearch")]
+    public async Task<IActionResult> SearchProducts(
+        [FromQuery] string? name,
+        [FromQuery] int limit = 20,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            return BadRequest(new { message = "Vui lòng nhập tên sản phẩm cần tìm." });
+        }
+
+        if (limit < 1)
+        {
+            return BadRequest(new { message = "Số lượng kết quả phải lớn hơn 0." });
+        }
+
+        if (!Request.Headers.TryGetValue("Authorization", out var authorizationValues)
+            || !AuthenticationHeaderValue.TryParse(authorizationValues.ToString(), out var authorization)
+            || !string.Equals(authorization.Scheme, "Bearer", StringComparison.OrdinalIgnoreCase)
+            || string.IsNullOrWhiteSpace(authorization.Parameter))
+        {
+            return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
+        }
+
+        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://localhost:7279/api/Products";
+        var searchUrl = $"{productsApiUrl.TrimEnd('/')}/search?name={Uri.EscapeDataString(name.Trim())}&limit={limit}";
+
+        try
+        {
+            var httpClient = _httpClientFactory.CreateClient();
+            using var request = new HttpRequestMessage(HttpMethod.Get, searchUrl);
+            request.Headers.Authorization = authorization;
+
+            using var response = await httpClient.SendAsync(request, cancellationToken);
+            var responseContent = await response.Content.ReadAsStringAsync(cancellationToken);
+            if (string.IsNullOrWhiteSpace(responseContent))
+            {
+                responseContent = response.IsSuccessStatusCode
+                    ? "[]"
+                    : JsonSerializer.Serialize(new { message = "Products API từ chối yêu cầu." });
+            }
+
+            return new ContentResult
+            {
+                Content = responseContent,
+                ContentType = "application/json; charset=utf-8",
+                StatusCode = (int)response.StatusCode
+            };
+        }
+        catch (HttpRequestException exception)
+        {
+            _logger.LogWarning(exception, "Không thể tìm kiếm sản phẩm với tên {ProductName} tại {ProductsApiUrl}.", name, searchUrl);
+            return StatusCode(StatusCodes.Status502BadGateway, new
+            {
+                message = "Không thể kết nối Products API. Vui lòng thử lại sau."
+            });
+        }
+    }
+
     [HttpGet("/Admin/ProductsData/{id:int}")]
     public async Task<IActionResult> ProductData(int id, CancellationToken cancellationToken)
     {
