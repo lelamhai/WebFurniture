@@ -146,6 +146,8 @@
     let editingCategory = null;
     let deletingCategory = null;
     let categorySearchTimer = null;
+    let orderSearchTimer = null;
+    let ordersSearchActive = false;
     let categoryRequestId = 0;
     let currentOrdersPage = 1;
     let ordersPageSize = 10;
@@ -668,33 +670,12 @@
         });
     }
 
-    function filterOrderRows() {
-        const searchTerm = ordersSearchInput?.value.trim().toLocaleLowerCase("vi") || "";
-        const tbody = document.querySelector("[data-order-rows]");
-        tbody?.querySelector("[data-order-filter-empty]")?.remove();
-
-        const rows = [...document.querySelectorAll("[data-order-rows] tr[data-order-id]")];
-        let visibleCount = 0;
-        rows.forEach((row) => {
-            const searchableText = [...row.cells]
-                .slice(0, 9)
-                .map((cell) => cell.textContent)
-                .join(" ")
-                .toLocaleLowerCase("vi");
-            row.hidden = Boolean(searchTerm) && !searchableText.includes(searchTerm);
-            if (!row.hidden) {
-                visibleCount++;
-            }
-        });
-
-        if (rows.length > 0 && visibleCount === 0 && tbody) {
-            addMessageRow(tbody, "Không tìm thấy đơn hàng phù hợp.");
-            tbody.lastElementChild.dataset.orderFilterEmpty = "true";
-        }
-    }
-
     searchInput?.addEventListener("input", () => filterRows(searchInput));
-    ordersSearchInput?.addEventListener("input", filterOrderRows);
+    ordersSearchInput?.addEventListener("input", () => {
+        window.clearTimeout(orderSearchTimer);
+        ordersSearchActive = Boolean(ordersSearchInput.value.trim());
+        orderSearchTimer = window.setTimeout(() => loadOrders(1), 300);
+    });
     ordersStatusFilter?.addEventListener("change", () => loadOrders(1));
     categorySearchInput?.addEventListener("input", () => {
         window.clearTimeout(categorySearchTimer);
@@ -966,12 +947,18 @@
 
         try {
             const ordersApiUrl = adminPage.dataset.ordersEndpoint || "https://localhost:7279/api/orders";
-            const endpoint = new URL(`${ordersApiUrl.replace(/\/+$/, "")}/management`);
-            endpoint.searchParams.set("page", String(requestedPage));
-            endpoint.searchParams.set("pageSize", String(ordersPageSize));
-            const selectedStatus = ordersStatusFilter?.value;
-            if (selectedStatus) {
-                endpoint.searchParams.set("status", selectedStatus);
+            const keyword = ordersSearchActive ? ordersSearchInput?.value.trim() || "" : "";
+            const endpoint = new URL(`${ordersApiUrl.replace(/\/+$/, "")}/${keyword ? "search" : "management"}`);
+            if (keyword) {
+                endpoint.searchParams.set("keyword", keyword);
+                endpoint.searchParams.set("page", String(requestedPage));
+            } else {
+                endpoint.searchParams.set("page", String(requestedPage));
+                endpoint.searchParams.set("pageSize", String(ordersPageSize));
+                const selectedStatus = ordersStatusFilter?.value;
+                if (selectedStatus) {
+                    endpoint.searchParams.set("status", selectedStatus);
+                }
             }
             const response = await fetch(endpoint, {
                 method: "GET",
@@ -1201,7 +1188,6 @@
         });
 
         searchInput?.dispatchEvent(new Event("input"));
-        filterOrderRows();
     }
 
     function formatDate(value) {
