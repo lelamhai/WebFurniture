@@ -747,23 +747,26 @@
                 row.append(imageCell);
 
                 const actionCell = document.createElement("td");
+                const actions = document.createElement("div");
+                actions.className = "admin-product-actions";
                 const editButton = document.createElement("button");
                 editButton.type = "button";
-                editButton.className = "admin-category-edit";
+                editButton.className = "admin-product-action admin-product-action--edit";
                 editButton.dataset.categoryEdit = String(category.categoryId ?? "");
                 editButton.setAttribute("aria-label", `Chỉnh sửa danh mục ${name.textContent}`);
                 editButton.title = `Chỉnh sửa ${name.textContent}`;
                 editButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
-                actionCell.append(editButton);
+                actions.append(editButton);
 
                 const deleteButton = document.createElement("button");
                 deleteButton.type = "button";
-                deleteButton.className = "admin-category-delete";
+                deleteButton.className = "admin-product-action admin-product-action--delete";
                 deleteButton.dataset.categoryDelete = String(category.categoryId ?? "");
                 deleteButton.setAttribute("aria-label", `Xóa danh mục ${name.textContent}`);
                 deleteButton.title = `Xóa ${name.textContent}`;
                 deleteButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/></svg>';
-                actionCell.append(deleteButton);
+                actions.append(deleteButton);
+                actionCell.append(actions);
                 row.append(actionCell);
                 tbody.append(row);
             });
