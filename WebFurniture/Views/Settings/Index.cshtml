@@ -3,28 +3,33 @@
 	ViewData["Title"] = "Cài đặt - Furniture";
 	ViewData["AdminActive"] = "Settings";
 }
-<main class="admin-content admin-module-page">
+<main class="admin-content admin-module-page" data-settings-endpoint="/Admin/StoreInformationData">
 	<div class="admin-content__heading admin-module-heading">
 		<div>
 			<span class="admin-page__eyebrow">HỆ THỐNG / CÀI ĐẶT</span>
 			<h1>Cài đặt cửa hàng</h1>
 		</div>
-		<button class="admin-module-primary" type="button">Lưu thay đổi</button>
+		<button class="admin-module-primary" type="submit" form="store-settings-form" data-settings-save>Lưu thay đổi</button>
 	</div>
 
 	<div class="admin-settings-grid">
 		<section class="admin-panel admin-settings-panel admin-settings-panel--wide" aria-labelledby="store-info-title">
 			<div class="admin-panel__heading admin-module-list__heading">
-				<div><h2 id="store-info-title">Thông tin cửa hàng</h2></div>
+				<div>
+					<h2 id="store-info-title">Thông tin cửa hàng</h2>
+					<p data-settings-updated-at hidden></p>
+				</div>
 			</div>
-			<div class="admin-settings-form">
-				<label class="admin-settings-field"><span>Tên cửa hàng</span><input type="text" value="Furniture" /></label>
-				<label class="admin-settings-field"><span>Email liên hệ</span><input type="email" value="hello@furnivibe.vn" /></label>
-				<label class="admin-settings-field"><span>Số điện thoại</span><input type="tel" value="1900 2688" /></label>
-				<label class="admin-settings-field"><span>Địa chỉ cửa hàng</span><input type="text" value="42 Nguyễn Huệ, Quận 1, TP. Hồ Chí Minh" /></label>
-				<label class="admin-settings-field" for="storeLongitude"><span>Kinh độ</span><input id="storeLongitude" name="Longitude" type="number" min="-180" max="180" step="any" /></label>
-				<label class="admin-settings-field" for="storeLatitude"><span>Vĩ độ</span><input id="storeLatitude" name="Latitude" type="number" min="-90" max="90" step="any" /></label>
-			</div>
+			<form class="admin-settings-form" id="store-settings-form" data-settings-form novalidate>
+				<div class="admin-category-form__message is-notice" data-settings-message role="status" hidden></div>
+				<input id="storeInformationId" name="StoreInformationId" type="hidden" />
+				<label class="admin-settings-field" for="storeName"><span>Tên cửa hàng</span><input id="storeName" name="StoreName" type="text" /></label>
+				<label class="admin-settings-field" for="contactEmail"><span>Email liên hệ</span><input id="contactEmail" name="ContactEmail" type="email" /></label>
+				<label class="admin-settings-field" for="storePhone"><span>Số điện thoại</span><input id="storePhone" name="Phone" type="tel" /></label>
+				<label class="admin-settings-field" for="storeAddress"><span>Địa chỉ cửa hàng</span><input id="storeAddress" name="Address" type="text" /></label>
+				<label class="admin-settings-field" for="storeLongitude"><span>Kinh độ</span><input id="storeLongitude" name="Longitude" type="number" step="any" /></label>
+				<label class="admin-settings-field" for="storeLatitude"><span>Vĩ độ</span><input id="storeLatitude" name="Latitude" type="number" step="any" /></label>
+			</form>
 		</section>
 	</div>
 </main>
