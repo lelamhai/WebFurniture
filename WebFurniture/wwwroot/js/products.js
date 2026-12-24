@@ -590,18 +590,21 @@
 
             const priceCell = document.createElement("td");
             priceCell.className = "admin-product-price";
+            const priceContent = document.createElement("div");
+            priceContent.className = "admin-product-price__content";
             const discountPrice = validNumber(product.discountPrice);
             const originalPrice = validNumber(product.originalPrice);
             const discountPercent = validNumber(product.discountPercent) ?? 0;
             const hasDiscount = discountPercent > 0 && discountPrice !== null && originalPrice !== null;
-            appendText(priceCell, "strong", formatPrice(hasDiscount ? discountPrice : discountPrice ?? originalPrice)).className = "admin-product-current-price";
+            appendText(priceContent, "strong", formatPrice(hasDiscount ? discountPrice : discountPrice ?? originalPrice)).className = "admin-product-current-price";
             if (hasDiscount) {
                 const priceMeta = document.createElement("span");
                 priceMeta.className = "admin-product-price-meta";
                 appendText(priceMeta, "small", formatPrice(originalPrice)).className = "admin-product-original-price";
                 appendText(priceMeta, "span", `-${discountPercent}%`).className = "admin-product-discount";
-                priceCell.append(priceMeta);
+                priceContent.append(priceMeta);
             }
+            priceCell.append(priceContent);
             row.append(priceCell);
 
             const stockCell = document.createElement("td");
