@@ -667,7 +667,9 @@
 
     function formatPrice(value) {
         const price = validNumber(value);
-        return price === null ? "—" : `${price.toLocaleString("vi-VN")} ₫`;
+        return price === null
+            ? "—"
+            : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(price);
     }
 
     function appendText(parent, tagName, text) {

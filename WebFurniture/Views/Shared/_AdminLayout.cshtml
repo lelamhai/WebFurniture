@@ -16,9 +16,9 @@
 	<div class="admin-app" data-admin-page data-section-page data-orders-endpoint="@(activeSection == "Orders" ? ordersApiUrl : null)" hidden>
 		<button class="admin-menu-toggle admin-menu-toggle--floating" type="button" aria-label="Mở menu" aria-controls="admin-sidebar" aria-expanded="false" data-menu-toggle><span aria-hidden="true">☰</span></button>
 		<aside class="admin-sidebar" id="admin-sidebar" aria-label="Thanh điều hướng quản trị">
-			<a class="admin-brand" href="/" aria-label="FurniVibe - Trang chủ">
+			<a class="admin-brand" href="/" aria-label="Furniture - Trang chủ">
 				<img class="admin-brand__mark" src="~/imgs/logo.png" alt="" aria-hidden="true" asp-append-version="true" />
-				<span class="admin-brand__text"><strong>FurniVibe</strong><small>Admin Panel</small></span>
+				<span class="admin-brand__text"><strong>Furniture</strong><small>Admin Panel</small></span>
 			</a>
 			<nav class="admin-nav" aria-label="Menu quản trị">
 				<a class="admin-nav__link @(activeSection == "Orders" ? "is-active" : "")" href="/Admin/Orders" aria-current="@(activeSection == "Orders" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">▤</span>Đơn hàng</a>
@@ -27,13 +27,9 @@
 				<a class="admin-nav__link @(activeSection == "Settings" ? "is-active" : "")" href="/Admin/Settings" aria-current="@(activeSection == "Settings" ? "page" : null)"><span class="admin-nav__icon" aria-hidden="true">⚙</span>Cài đặt</a>
 			</nav>
 			<div class="admin-sidebar__bottom">
-				<span class="admin-sidebar__caption">ĐANG ĐĂNG NHẬP</span>
-				<div class="admin-sidebar-user">
-					<span class="admin-avatar admin-avatar--sidebar" data-user-avatar aria-hidden="true">A</span>
-					<span><strong data-user-name>Quản trị viên</strong><small data-user-email></small></span>
-					<span class="admin-sidebar-user__more" aria-hidden="true">···</span>
-				</div>
-				<a class="admin-store-link" href="/">← <span>Về cửa hàng</span></a>
+				<button class="admin-logout-button" type="button" data-admin-logout>
+					<span aria-hidden="true">↪</span><span>Đăng xuất</span>
+				</button>
 			</div>
 		</aside>
 
@@ -46,6 +42,24 @@
 			</header>
 			@RenderBody()
 		</div>
+		<dialog class="admin-order-details-dialog" data-order-details-dialog aria-labelledby="order-details-title">
+			<header class="admin-order-details-dialog__header">
+				<div>
+					<span class="admin-page__eyebrow">CHI TIẾT ĐƠN HÀNG</span>
+					<h2 id="order-details-title">Đơn hàng <span data-order-details-id>—</span></h2>
+				</div>
+				<button class="admin-category-drawer__close" type="button" data-order-details-close aria-label="Đóng">×</button>
+			</header>
+			<dl class="admin-order-details-list">
+				<div><dt>Ngày giao</dt><dd data-order-details-delivery-date>—</dd></div>
+				<div><dt>Thời gian giao</dt><dd data-order-details-delivery-time>—</dd></div>
+				<div><dt>Địa chỉ giao hàng</dt><dd data-order-details-address>—</dd></div>
+			</dl>
+			<section class="admin-order-details-products" aria-labelledby="order-details-products-title">
+				<h3 id="order-details-products-title">Sản phẩm trong đơn</h3>
+				<div class="admin-order-details-products__list" data-order-details-products></div>
+			</section>
+		</dialog>
 	</div>
 	<div class="admin-sidebar-overlay" data-sidebar-overlay></div>
 	<script src="~/js/auth-role.js" asp-append-version="true"></script>

@@ -141,6 +141,8 @@
     const categoryCurrentImage = document.querySelector("[data-category-current-image]");
     const categoryCurrentImagePreview = document.querySelector("[data-category-current-image-preview]");
     const categoryCurrentImageEmpty = document.querySelector("[data-category-current-image-empty]");
+    const orderDetailsDialog = document.querySelector("[data-order-details-dialog]");
+    const orderDetailsById = new Map();
     const categoriesById = new Map();
     const categoryPopupStates = new Map();
     let editingCategory = null;
@@ -162,6 +164,20 @@
     ];
 
     adminPage.addEventListener("click", (event) => {
+        const orderViewButton = event.target.closest("[data-order-view]");
+        if (orderViewButton) {
+            const order = orderDetailsById.get(orderViewButton.dataset.orderView);
+            if (order) {
+                showOrderDetails(order);
+            }
+            return;
+        }
+
+        if (event.target.closest("[data-order-details-close]")) {
+            orderDetailsDialog?.close();
+            return;
+        }
+
         const pageButton = event.target.closest("[data-orders-page]");
         if (!pageButton || pageButton.disabled || !adminPage.dataset.ordersEndpoint) {
             return;
@@ -170,6 +186,12 @@
         loadOrders(pageButton.dataset.ordersPage === "next"
             ? currentOrdersPage + 1
             : currentOrdersPage - 1);
+    });
+
+    orderDetailsDialog?.addEventListener("click", (event) => {
+        if (event.target === orderDetailsDialog) {
+            orderDetailsDialog.close();
+        }
     });
 
     adminPage.addEventListener("change", async (event) => {
@@ -237,6 +259,15 @@
         } finally {
             statusSelect.disabled = false;
         }
+    });
+
+    document.querySelectorAll("[data-admin-logout]").forEach((button) => {
+        button.addEventListener("click", () => {
+            localStorage.removeItem("authToken");
+            sessionStorage.removeItem("webFurnitureRoleId");
+            sessionStorage.removeItem("webFurnitureUser");
+            window.location.replace("/Account/Login");
+        });
     });
 
     categoryAddButton?.addEventListener("click", openAddCategoryDrawer);
@@ -1059,6 +1090,9 @@
     }
 
     function renderOrders(orders) {
+        orderDetailsById.clear();
+        orders.forEach((order) => orderDetailsById.set(String(order.orderId ?? ""), order));
+
         document.querySelectorAll("[data-order-rows]").forEach((tbody) => {
             tbody.replaceChildren();
             if (orders.length === 0) {
@@ -1079,34 +1113,19 @@
                 const customerCell = document.createElement("td");
                 customerCell.className = "admin-order-customer";
                 appendText(customerCell, "strong", order.customerFullName || "—");
-                appendText(customerCell, "small", `Giới tính: ${order.customerGender || "—"}`);
-                appendText(customerCell, "small", `Số điện thoại: ${order.customerPhone || "—"}`);
+                const customerGender = String(order.customerGender ?? "").trim();
+                const genderLabel = customerGender.toLowerCase() === "male"
+                    ? "Nam"
+                    : customerGender.toLowerCase() === "female"
+                        ? "Nữ"
+                        : customerGender || "—";
+                appendText(customerCell, "small", `Giới tính: ${genderLabel}`);
                 row.append(customerCell);
 
-                const productsCell = document.createElement("td");
-                productsCell.className = "admin-order-products";
-                const products = Array.isArray(order.products) ? order.products : [];
-                if (products.length === 0) {
-                    productsCell.textContent = "—";
-                } else {
-                    products.forEach((product) => {
-                        const quantity = Number(product.quantity) || 0;
-                        const productItem = document.createElement("div");
-                        productItem.className = "admin-order-product";
-                        appendText(productItem, "strong", product.productName || "Sản phẩm");
-
-                        const productDetails = document.createElement("div");
-                        productDetails.className = "admin-order-product__details";
-                        appendText(productDetails, "small", `Số lượng: ${quantity}`);
-                        appendText(productDetails, "small", `Đơn giá: ${formatCurrency(product.unitPrice)}`);
-                        const unitPrice = Number(product.unitPrice);
-                        const itemTotal = product.itemTotal ?? (Number.isFinite(unitPrice) ? unitPrice * quantity : null);
-                        appendText(productDetails, "small", `Thành tiền: ${formatCurrency(itemTotal)}`);
-                        productItem.append(productDetails);
-                        productsCell.append(productItem);
-                    });
-                }
-                row.append(productsCell);
+                const phoneCell = document.createElement("td");
+                phoneCell.className = "admin-order-phone";
+                phoneCell.textContent = order.customerPhone || "—";
+                row.append(phoneCell);
 
                 const deliveryCell = document.createElement("td");
                 deliveryCell.className = "admin-order-delivery";
@@ -1114,11 +1133,16 @@
                 appendText(deliveryCell, "small", `Thời gian: ${order.deliveryTimeSlot || "—"}`);
                 row.append(deliveryCell);
 
-                const addressCell = document.createElement("td");
-                addressCell.className = "admin-order-address";
-                const address = appendText(addressCell, "span", order.shippingAddress || "—");
-                address.title = order.shippingAddress || "";
-                row.append(addressCell);
+                const paymentStatusCell = document.createElement("td");
+                const paymentStatus = order.paymentStatus ?? "Chưa thanh toán";
+                const paymentStatusBadge = appendText(paymentStatusCell, "span", paymentStatus);
+                paymentStatusBadge.className = "admin-order-payment-status";
+                if (paymentStatus === "Đã thanh toán") {
+                    paymentStatusBadge.classList.add("admin-order-payment-status--paid");
+                } else if (paymentStatus === "Chưa thanh toán") {
+                    paymentStatusBadge.classList.add("admin-order-payment-status--unpaid");
+                }
+                row.append(paymentStatusCell);
 
                 const amountDue = order.amountDue == null || order.amountDue === "" ? null : Number(order.amountDue);
                 const paidAmount = order.paidAmount == null || order.paidAmount === "" ? null : Number(order.paidAmount);
@@ -1183,11 +1207,85 @@
                 functionCell.append(functionSelect);
                 row.append(functionCell);
 
+                const viewCell = document.createElement("td");
+                viewCell.className = "admin-order-view-cell";
+                const eyeIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                eyeIcon.setAttribute("viewBox", "0 0 24 24");
+                eyeIcon.setAttribute("width", "20");
+                eyeIcon.setAttribute("height", "20");
+                eyeIcon.setAttribute("fill", "none");
+                eyeIcon.setAttribute("stroke", "currentColor");
+                eyeIcon.setAttribute("stroke-width", "1.8");
+                eyeIcon.setAttribute("stroke-linecap", "round");
+                eyeIcon.setAttribute("stroke-linejoin", "round");
+                eyeIcon.setAttribute("aria-hidden", "true");
+                const eyePath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                eyePath.setAttribute("d", "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z");
+                const eyePupil = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                eyePupil.setAttribute("cx", "12");
+                eyePupil.setAttribute("cy", "12");
+                eyePupil.setAttribute("r", "3");
+                eyeIcon.append(eyePath, eyePupil);
+                const viewButton = document.createElement("button");
+                viewButton.type = "button";
+                viewButton.className = "admin-order-view-button";
+                viewButton.dataset.orderView = String(order.orderId ?? "");
+                viewButton.setAttribute("aria-label", `Xem chi tiết đơn hàng ${order.orderId ?? ""}`);
+                viewButton.append(eyeIcon);
+                viewCell.append(viewButton);
+                row.append(viewCell);
+
                 tbody.append(row);
             });
         });
 
         searchInput?.dispatchEvent(new Event("input"));
+    }
+
+    function showOrderDetails(order) {
+        document.querySelector("[data-order-details-id]").textContent = order.orderId ?? "—";
+        document.querySelector("[data-order-details-delivery-date]").textContent = formatDate(order.deliveryDate);
+        document.querySelector("[data-order-details-delivery-time]").textContent = order.deliveryTimeSlot || "—";
+        document.querySelector("[data-order-details-address]").textContent = order.shippingAddress || "—";
+
+        const productsList = document.querySelector("[data-order-details-products]");
+        productsList.replaceChildren();
+        const products = Array.isArray(order.products) ? order.products : [];
+        if (products.length === 0) {
+            const emptyMessage = appendText(productsList, "p", "Đơn hàng chưa có sản phẩm.");
+            emptyMessage.className = "admin-order-details-products__empty";
+        } else {
+            products.forEach((product) => {
+                const productCard = document.createElement("article");
+                productCard.className = "admin-order-details-product";
+                appendText(productCard, "h4", product.productName || "Sản phẩm");
+
+                const productDetails = document.createElement("dl");
+                productDetails.className = "admin-order-details-product__details";
+                const addProductDetail = (label, value) => {
+                    const detail = document.createElement("div");
+                    appendText(detail, "dt", label);
+                    appendText(detail, "dd", value);
+                    productDetails.append(detail);
+                };
+
+                const quantity = product.quantity == null || product.quantity === "" ? null : Number(product.quantity);
+                const unitPrice = product.unitPrice == null || product.unitPrice === "" ? null : Number(product.unitPrice);
+                const itemTotal = product.itemTotal ?? (
+                    Number.isFinite(quantity) && Number.isFinite(unitPrice)
+                        ? quantity * unitPrice
+                        : null
+                );
+
+                addProductDetail("Số lượng", Number.isFinite(quantity) ? quantity.toLocaleString("vi-VN") : "—");
+                addProductDetail("Đơn giá", formatCurrency(product.unitPrice));
+                addProductDetail("Thành tiền", formatCurrency(itemTotal));
+                productCard.append(productDetails);
+                productsList.append(productCard);
+            });
+        }
+
+        orderDetailsDialog?.showModal();
     }
 
     function formatDate(value) {
@@ -1206,7 +1304,9 @@
             return "—";
         }
         const amount = Number(value);
-        return Number.isFinite(amount) ? `${amount.toLocaleString("vi-VN")} ₫` : "—";
+        return Number.isFinite(amount)
+            ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(amount)
+            : "—";
     }
 
     function appendText(parent, tagName, text) {
@@ -1220,7 +1320,7 @@
         const row = document.createElement("tr");
         const cell = document.createElement("td");
         cell.className = "admin-table-message";
-        cell.colSpan = 10;
+        cell.colSpan = tbody.closest("table")?.querySelectorAll("thead th").length || 10;
         cell.textContent = message;
         row.append(cell);
         tbody.append(row);
