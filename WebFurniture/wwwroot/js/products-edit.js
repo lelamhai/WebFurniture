@@ -121,10 +121,16 @@
         setMessage("Đang cập nhật sản phẩm...", false);
 
         try {
+            const formData = new FormData(editForm);
+            const hotCheckbox = editForm.querySelector('[name="Hot"]');
+            if (hotCheckbox) {
+                formData.set("Hot", hotCheckbox.checked ? "true" : "false");
+            }
+
             const response = await fetch(`${productsPage.dataset.productsEndpoint}/${encodeURIComponent(activeProductId)}`, {
                 method: "PUT",
                 headers: { Authorization: `Bearer ${token}` },
-                body: new FormData(editForm)
+                body: formData
             });
             const responseText = await response.text();
             let result = {};
@@ -244,12 +250,17 @@
             lengthCm: dimensions.lengthCm,
             widthCm: dimensions.widthCm,
             heightCm: dimensions.heightCm,
-            weightKg: dimensions.weightKg
+            weightKg: dimensions.weightKg,
+            hot: Boolean(product.hot)
         };
 
         drawer.querySelectorAll("[data-edit-field]").forEach((field) => {
             const value = values[field.dataset.editField];
-            field.value = value == null ? "" : String(value);
+            if (field.type === "checkbox") {
+                field.checked = Boolean(value);
+            } else {
+                field.value = value == null ? "" : String(value);
+            }
         });
 
         const productImageUrl = getImageUrl(product.imageUrl);
@@ -270,7 +281,11 @@
 
     function clearProductFields() {
         drawer.querySelectorAll("[data-edit-field]").forEach((field) => {
-            field.value = "";
+            if (field.type === "checkbox") {
+                field.checked = false;
+            } else {
+                field.value = "";
+            }
         });
         const imageInput = editForm?.querySelector('input[type="file"]');
         if (imageInput) {

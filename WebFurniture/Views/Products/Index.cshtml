@@ -24,8 +24,8 @@
 		</div>
 		<div class="admin-table-wrap">
 			<table class="admin-table admin-module-table admin-products-table admin-products-table--aligned">
-				<thead><tr><th>DANH MỤC</th><th>MÃ SP</th><th>SẢN PHẨM</th><th>GIÁ BÁN</th><th>TỒN KHO</th><th><span class="admin-visually-hidden">Thao tác</span></th></tr></thead>
-				<tbody data-product-rows><tr><td class="admin-table-message" colspan="6">Đang tải sản phẩm...</td></tr></tbody>
+				<thead><tr><th>DANH MỤC</th><th>MÃ SP</th><th>HOT</th><th>SẢN PHẨM</th><th>GIÁ KHUYẾN MÃI</th><th>GIÁ GỐC</th><th>PHẦN TRĂM GIẢM GIÁ</th><th>TỒN KHO</th><th><span class="admin-visually-hidden">Thao tác</span></th></tr></thead>
+				<tbody data-product-rows><tr><td class="admin-table-message" colspan="9">Đang tải sản phẩm...</td></tr></tbody>
 			</table>
 		</div>
 		<div class="admin-pagination-footer"><div class="admin-pagination" data-products-pagination><button type="button" data-products-page="previous" disabled aria-label="Trang trước">‹</button><span class="admin-pagination-label" data-products-page-label>Trang 1 / 1</span><button type="button" data-products-page="next" disabled aria-label="Trang sau">›</button></div></div>
@@ -100,6 +100,10 @@
 		<label class="admin-category-form__field" for="productWeightKg">
 			<span>Trọng lượng (kg)</span>
 			<input id="productWeightKg" name="WeightKg" type="number" min="0" step="0.1" />
+		</label>
+		<label class="admin-product-form__field--wide admin-product-form__checkbox-field" for="productHot">
+			<input id="productHot" name="Hot" type="checkbox" value="true" />
+			<span>Sản phẩm nổi bật (Hot)</span>
 		</label>
 		<div class="admin-category-form__actions admin-product-form__actions">
 			<button class="admin-category-form__cancel" type="button" data-product-create-close>Hủy</button>
@@ -192,6 +196,10 @@
 		<label class="admin-category-form__field" for="editProductWeightKg">
 			<span>Trọng lượng (kg)</span>
 			<input id="editProductWeightKg" name="WeightKg" type="number" min="0" step="0.1" data-edit-field="weightKg" />
+		</label>
+		<label class="admin-product-form__field--wide admin-product-form__checkbox-field" for="editProductHot">
+			<input id="editProductHot" name="Hot" type="checkbox" value="true" data-edit-field="hot" />
+			<span>Sản phẩm nổi bật (Hot)</span>
 		</label>
 		<div class="admin-category-form__actions admin-product-form__actions">
 			<button class="admin-category-form__cancel" type="button" data-product-edit-close>Đóng</button>

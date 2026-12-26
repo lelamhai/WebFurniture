@@ -382,10 +382,16 @@
         setProductFormMessage("Đang tạo sản phẩm...", false, true);
 
         try {
+            const formData = new FormData(productForm);
+            const hotCheckbox = productForm.querySelector('[name="Hot"]');
+            if (hotCheckbox) {
+                formData.set("Hot", hotCheckbox.checked ? "true" : "false");
+            }
+
             const response = await fetch(productsPage.dataset.productsEndpoint, {
                 method: "POST",
                 headers: { Authorization: `Bearer ${token}` },
-                body: new FormData(productForm)
+                body: formData
             });
             const responseText = await response.text();
             let result = {};
@@ -586,26 +592,38 @@
             const categoryCell = document.createElement("td");
             categoryCell.className = "admin-product-category";
             categoryCell.textContent = product.categoryName || "—";
-            row.append(categoryCell, idCell, productCell);
 
-            const priceCell = document.createElement("td");
-            priceCell.className = "admin-product-price";
-            const priceContent = document.createElement("div");
-            priceContent.className = "admin-product-price__content";
+            const hotCell = document.createElement("td");
+            hotCell.className = "admin-product-hot";
+            const isHot = Boolean(product.hot);
+            const hotBadge = document.createElement("span");
+            hotBadge.className = `admin-product-hot-badge ${isHot ? "is-hot" : "is-normal"}`;
+            hotBadge.textContent = isHot ? "Nổi bật" : "Không nổi bật";
+            hotCell.append(hotBadge);
+
+            row.append(categoryCell, idCell, hotCell, productCell);
+
             const discountPrice = validNumber(product.discountPrice);
             const originalPrice = validNumber(product.originalPrice);
-            const discountPercent = validNumber(product.discountPercent) ?? 0;
-            const hasDiscount = discountPercent > 0 && discountPrice !== null && originalPrice !== null;
-            appendText(priceContent, "strong", formatPrice(hasDiscount ? discountPrice : discountPrice ?? originalPrice)).className = "admin-product-current-price";
-            if (hasDiscount) {
-                const priceMeta = document.createElement("span");
-                priceMeta.className = "admin-product-price-meta";
-                appendText(priceMeta, "small", formatPrice(originalPrice)).className = "admin-product-original-price";
-                appendText(priceMeta, "span", `-${discountPercent}%`).className = "admin-product-discount";
-                priceContent.append(priceMeta);
+            const discountPercent = validNumber(product.discountPercent);
+
+            const discountPriceCell = document.createElement("td");
+            discountPriceCell.className = "admin-product-price admin-product-price--discount";
+            appendText(discountPriceCell, "strong", formatPrice(discountPrice)).className = "admin-product-current-price";
+
+            const originalPriceCell = document.createElement("td");
+            originalPriceCell.className = "admin-product-price admin-product-price--original";
+            appendText(originalPriceCell, "span", formatPrice(originalPrice)).className = "admin-product-price-value";
+
+            const discountPercentCell = document.createElement("td");
+            discountPercentCell.className = "admin-product-discount-cell";
+            if (discountPercent !== null && discountPercent > 0) {
+                appendText(discountPercentCell, "span", `-${discountPercent}%`).className = "admin-product-discount";
+            } else {
+                appendText(discountPercentCell, "span", discountPercent === null ? "—" : `${discountPercent}%`).className = "admin-product-discount-none";
             }
-            priceCell.append(priceContent);
-            row.append(priceCell);
+
+            row.append(discountPriceCell, originalPriceCell, discountPercentCell);
 
             const stockCell = document.createElement("td");
             stockCell.className = "admin-product-stock";
@@ -695,7 +713,7 @@
         const row = document.createElement("tr");
         const cell = document.createElement("td");
         cell.className = "admin-table-message";
-        cell.colSpan = 6;
+        cell.colSpan = 9;
         cell.textContent = message;
         row.append(cell);
         tbody.append(row);
