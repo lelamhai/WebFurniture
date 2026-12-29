@@ -1,7 +1,7 @@
 @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
 	var activeSection = ViewData["AdminActive"]?.ToString() ?? string.Empty;
-	var ordersApiUrl = Configuration["AdminApi:OrdersUrl"] ?? "https://localhost:7279/api/orders";
+	var ordersApiUrl = Configuration["AdminApi:OrdersUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/orders";
 }
 <!DOCTYPE html>
 <html lang="vi">

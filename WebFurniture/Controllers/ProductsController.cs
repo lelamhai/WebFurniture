@@ -42,7 +42,7 @@ public class ProductsController : Controller
             return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
         }
 
-        var productsApiUrl = _configuration["AdminApi:ProductsUrl"] ?? "https://localhost:7279/api/Products/all";
+        var productsApiUrl = _configuration["AdminApi:ProductsUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Products/all";
         var querySeparator = productsApiUrl.Contains("?", StringComparison.Ordinal) ? "&" : "?";
         var pageUrl = $"{productsApiUrl}{querySeparator}page={page}";
 
@@ -102,7 +102,7 @@ public class ProductsController : Controller
             return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
         }
 
-        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://localhost:7279/api/Products";
+        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Products";
         var searchUrl = $"{productsApiUrl.TrimEnd('/')}/search?name={Uri.EscapeDataString(name.Trim())}&limit={limit}";
 
         try
@@ -153,7 +153,7 @@ public class ProductsController : Controller
             return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
         }
 
-        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://localhost:7279/api/Products";
+        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Products";
         var productApiUrl = $"{productsApiUrl.TrimEnd('/')}/{id}";
 
         try
@@ -211,7 +211,7 @@ public class ProductsController : Controller
             return BadRequest(new { message = "Vui lòng nhập danh mục, tên, giá và số lượng tồn kho hợp lệ." });
         }
 
-        var productsCreateUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://localhost:7279/api/Products";
+        var productsCreateUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Products";
 
         try
         {
@@ -305,7 +305,7 @@ public class ProductsController : Controller
             return BadRequest(new { message = "Vui lòng nhập danh mục, tên, giá và số lượng tồn kho hợp lệ." });
         }
 
-        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://localhost:7279/api/Products";
+        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Products";
         var productApiUrl = $"{productsApiUrl.TrimEnd('/')}/{id}";
 
         try
@@ -384,7 +384,7 @@ public class ProductsController : Controller
             return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
         }
 
-        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://localhost:7279/api/Products";
+        var productsApiUrl = _configuration["AdminApi:ProductsCreateUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Products";
         var productApiUrl = $"{productsApiUrl.TrimEnd('/')}/{id}";
 
         try

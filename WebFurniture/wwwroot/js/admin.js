@@ -216,7 +216,7 @@
 
         statusSelect.disabled = true;
         try {
-            const ordersApiUrl = adminPage.dataset.ordersEndpoint || "https://localhost:7279/api/orders";
+            const ordersApiUrl = adminPage.dataset.ordersEndpoint || "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/orders";
             const endpoint = new URL(`${ordersApiUrl.replace(/\/+$/, "")}/${encodeURIComponent(row.dataset.orderId)}/status`);
             const response = await fetch(endpoint, {
                 method: "PATCH",
@@ -977,7 +977,7 @@
         });
 
         try {
-            const ordersApiUrl = adminPage.dataset.ordersEndpoint || "https://localhost:7279/api/orders";
+            const ordersApiUrl = adminPage.dataset.ordersEndpoint || "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/orders";
             const keyword = ordersSearchActive ? ordersSearchInput?.value.trim() || "" : "";
             const endpoint = new URL(`${ordersApiUrl.replace(/\/+$/, "")}/${keyword ? "search" : "management"}`);
             if (keyword) {

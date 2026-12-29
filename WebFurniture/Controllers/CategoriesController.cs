@@ -37,7 +37,7 @@ public class CategoriesController : Controller
             return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
         }
 
-        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://localhost:7279/api/Categories";
+        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Categories";
 
         try
         {
@@ -82,7 +82,7 @@ public class CategoriesController : Controller
             return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
         }
 
-        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://localhost:7279/api/Categories";
+        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Categories";
         var searchApiUrl = $"{categoriesApiUrl.TrimEnd('/')}/search?keyword={Uri.EscapeDataString(keyword ?? string.Empty)}";
 
         try
@@ -128,7 +128,7 @@ public class CategoriesController : Controller
             return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
         }
 
-        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://localhost:7279/api/Categories";
+        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Categories";
         var categoryApiUrl = $"{categoriesApiUrl.TrimEnd('/')}/{id}";
 
         try
@@ -185,7 +185,7 @@ public class CategoriesController : Controller
             return BadRequest(new { message = "Tên danh mục không được để trống." });
         }
 
-        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://localhost:7279/api/Categories";
+        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Categories";
 
         try
         {
@@ -259,7 +259,7 @@ public class CategoriesController : Controller
             return BadRequest(new { message = "Tên danh mục không được để trống." });
         }
 
-        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://localhost:7279/api/Categories";
+        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Categories";
         var categoryApiUrl = $"{categoriesApiUrl.TrimEnd('/')}/{id}";
 
         try
@@ -322,7 +322,7 @@ public class CategoriesController : Controller
             return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
         }
 
-        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://localhost:7279/api/Categories";
+        var categoriesApiUrl = _configuration["AdminApi:CategoriesUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/Categories";
         var categoryApiUrl = $"{categoriesApiUrl.TrimEnd('/')}/{id}";
 
         try

@@ -16,6 +16,9 @@
     const contactEmailInput = document.querySelector("#contactEmail");
     const phoneInput = document.querySelector("#storePhone");
     const addressInput = document.querySelector("#storeAddress");
+    const timeworkInput = document.querySelector("#storeTimework");
+    const facebookInput = document.querySelector("#storeFacebook");
+    const tiktokInput = document.querySelector("#storeTiktok");
     const longitudeInput = document.querySelector("#storeLongitude");
     const latitudeInput = document.querySelector("#storeLatitude");
     let isSaving = false;
@@ -96,6 +99,15 @@
         if (addressInput) {
             addressInput.value = data.address ?? "";
         }
+        if (timeworkInput) {
+            timeworkInput.value = data.timework ?? "";
+        }
+        if (facebookInput) {
+            facebookInput.value = data.facebook ?? "";
+        }
+        if (tiktokInput) {
+            tiktokInput.value = data.tiktok ?? "";
+        }
         if (longitudeInput) {
             longitudeInput.value = data.longitude ?? "";
         }
@@ -166,6 +178,9 @@
             contactEmail: contactEmailInput?.value.trim() || "",
             phone: phoneInput?.value.trim() || "",
             address: addressInput?.value.trim() || "",
+            timework: timeworkInput?.value.trim() || "",
+            facebook: facebookInput?.value.trim() || "",
+            tiktok: tiktokInput?.value.trim() || "",
             longitude: parseOptionalNumber(longitudeInput?.value),
             latitude: parseOptionalNumber(latitudeInput?.value)
         };

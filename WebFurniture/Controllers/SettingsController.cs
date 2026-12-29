@@ -37,7 +37,7 @@ public class SettingsController : Controller
             return Unauthorized(new { message = "Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại." });
         }
 
-        var storeInfoApiUrl = _configuration["AdminApi:StoreInformationUrl"] ?? "https://localhost:7279/api/StoreInformation";
+        var storeInfoApiUrl = _configuration["AdminApi:StoreInformationUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/StoreInformation";
 
         try
         {
@@ -86,7 +86,7 @@ public class SettingsController : Controller
             return BadRequest(new { message = "Dữ liệu cửa hàng không hợp lệ." });
         }
 
-        var storeInfoApiUrl = _configuration["AdminApi:StoreInformationUrl"] ?? "https://localhost:7279/api/StoreInformation";
+        var storeInfoApiUrl = _configuration["AdminApi:StoreInformationUrl"] ?? "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net/api/StoreInformation";
 
         try
         {
@@ -96,6 +96,9 @@ public class SettingsController : Controller
                 contactEmail = payload.ContactEmail,
                 phone = payload.Phone,
                 address = payload.Address,
+                timework = payload.Timework,
+                facebook = payload.Facebook,
+                tiktok = payload.Tiktok,
                 longitude = payload.Longitude,
                 latitude = payload.Latitude
             }, SerializerOptions);
@@ -148,6 +151,9 @@ public class SettingsController : Controller
         public string? ContactEmail { get; set; }
         public string? Phone { get; set; }
         public string? Address { get; set; }
+        public string? Timework { get; set; }
+        public string? Facebook { get; set; }
+        public string? Tiktok { get; set; }
         public double? Longitude { get; set; }
         public double? Latitude { get; set; }
     }

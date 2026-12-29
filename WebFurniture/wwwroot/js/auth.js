@@ -36,7 +36,7 @@
                 payload.name = formData.get("name");
             }
 
-            const apiBaseUrl = "https://localhost:7279";
+            const apiBaseUrl = "https://serverfurniture-dadca2f3c9hbf8h3.westus3-01.azurewebsites.net";
             const endpoint = formType === "login"
                 ? `${apiBaseUrl}/api/Auth/login`
                 : `${apiBaseUrl}/api/Auth/register`;
